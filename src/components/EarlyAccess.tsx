@@ -4,7 +4,7 @@ import {
   ShieldCheck,
   UserCheck,
   Clock,
-  CheckCircle2,
+  Briefcase,
   FileText,
   MessageSquare,
   Sparkles,
@@ -12,6 +12,8 @@ import {
   CheckSquare,
   Bell,
   Lock,
+  Search,
+  ArrowRight,
 } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
@@ -62,6 +64,33 @@ const applicationSteps = [
   },
 ];
 
+const paymentMilestones = [
+  {
+    number: '01',
+    title: 'No Upfront Payment',
+    description: 'No payment is required to begin. We evaluate and initiate your career support without upfront commitments.',
+    icon: ShieldCheck,
+    summary: '₹0',
+    summaryLabel: 'Upfront payment only',
+  },
+  {
+    number: '02',
+    title: 'First Qualifying Interview',
+    description: 'A small, pre-agreed contribution is payable only after your first qualifying interview occurs.',
+    icon: MessageSquare,
+    summary: 'Pre-agreed contribution',
+    summaryLabel: '',
+  },
+  {
+    number: '03',
+    title: 'Successful Hiring',
+    description: 'The remaining agreed service fee is payable only after you are successfully hired.',
+    icon: Briefcase,
+    summary: 'Remaining agreed service fee',
+    summaryLabel: '',
+  },
+];
+
 export const EarlyAccess: React.FC = () => {
   return (
     <>
@@ -81,14 +110,32 @@ export const EarlyAccess: React.FC = () => {
             </p>
           </div>
 
+          <div className="collaboration-overview" role="group" aria-label="Aagoi's groundwork and your participation">
+            <div className="collaboration-side">
+              <span className="collaboration-icon"><Search size={20} aria-hidden="true" /></span>
+              <div>
+                <h3>Aagoi&apos;s groundwork</h3>
+                <p>Research, preparation and coordination</p>
+              </div>
+            </div>
+            <div className="collaboration-connector" aria-hidden="true"><ArrowRight size={20} /></div>
+            <div className="collaboration-side collaboration-side-client">
+              <span className="collaboration-icon"><UserCheck size={20} aria-hidden="true" /></span>
+              <div>
+                <h3>Your participation</h3>
+                <p>Review opportunities, share feedback and respond when action is needed</p>
+              </div>
+            </div>
+          </div>
+
           {/* Clean 4 Participation Responsibility Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
+          <div className="participation-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 max-w-6xl mx-auto mb-12">
             {participationPoints.map((point, idx) => {
               const Icon = point.icon;
               return (
                 <div
                   key={idx}
-                  className="bg-[#F7F9FC] border border-[#E5EAF0] rounded-2xl p-6 shadow-2xs hover:shadow-xs hover:border-[#1269A8]/30 transition-all duration-300 flex flex-col justify-between"
+                  className="participation-card bg-[#F7F9FC] border border-[#E5EAF0] rounded-2xl p-6 shadow-2xs hover:shadow-xs hover:border-[#1269A8]/30 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-10 h-10 rounded-xl bg-white border border-[#E5EAF0] text-[#1269A8] flex items-center justify-center mb-4 shadow-2xs">
@@ -107,7 +154,7 @@ export const EarlyAccess: React.FC = () => {
           </div>
 
           {/* Daily Commitment — Clear Visual Emphasis */}
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-[#F0F6FB] via-[#F7F9FC] to-[#F0F6FB] border-2 border-[#1269A8]/30 rounded-2xl p-6 sm:p-8 shadow-xs mb-12">
+          <div className="commitment-panel max-w-5xl mx-auto bg-gradient-to-r from-[#F0F6FB] via-[#F7F9FC] to-[#F0F6FB] border-2 border-[#1269A8]/30 rounded-2xl p-6 sm:p-8 shadow-xs mb-12">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-[#17A6A0]/10 text-[#17A6A0] flex items-center justify-center shrink-0 mt-0.5">
                 <Clock className="w-5 h-5" />
@@ -121,83 +168,91 @@ export const EarlyAccess: React.FC = () => {
                 </p>
               </div>
             </div>
+            <div className="commitment-visual" aria-hidden="true">
+              <svg viewBox="0 0 170 128" fill="none">
+                <circle cx="85" cy="64" r="44" className="commitment-orbit" />
+                <circle cx="85" cy="64" r="32" className="commitment-clock-face" />
+                <path d="M85 43v22l15 9" className="commitment-clock-hands" />
+                <circle cx="85" cy="64" r="3" className="commitment-clock-center" />
+                <path d="M28 105h38M104 105h38" className="commitment-connection" />
+                <circle cx="22" cy="105" r="6" className="commitment-node" />
+                <circle cx="148" cy="105" r="6" className="commitment-node" />
+              </svg>
+            </div>
           </div>
 
-          {/* Transparent Payment Model — 3 Equal Columns on Desktop, >= 14px Text */}
-          <div className="max-w-4xl mx-auto bg-[#F7F9FC] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center gap-2.5 mb-3">
-              <ShieldCheck className="w-5 h-5 text-[#1269A8]" />
-              <h4 className="text-lg font-bold text-[#152D46]">
-                Transparent, Outcome-Aligned Payment Model
-              </h4>
-            </div>
-
-            <p className="text-sm sm:text-base text-[#526477] leading-relaxed mb-6">
-              We believe professional trust begins with clear, honest terms. Our payment structure is aligned with real milestones rather than speculative upfront costs:
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-              <div className="bg-white rounded-xl p-5 border border-[#E5EAF0] shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="font-bold text-[#152D46] text-base mb-2 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#17A6A0] shrink-0" />
-                    <span>No Upfront Payment</span>
-                  </div>
-                  <p className="text-sm text-[#526477] leading-relaxed">
-                    No payment is required to begin. We evaluate and initiate your career support without upfront commitments.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl p-5 border border-[#E5EAF0] shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="font-bold text-[#152D46] text-base mb-2 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#17A6A0] shrink-0" />
-                    <span>First Qualifying Interview</span>
-                  </div>
-                  <p className="text-sm text-[#526477] leading-relaxed">
-                    A small, pre-agreed contribution is payable only after your first qualifying interview occurs.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl p-5 border border-[#E5EAF0] shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="font-bold text-[#152D46] text-base mb-2 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#17A6A0] shrink-0" />
-                    <span>Successful Hiring</span>
-                  </div>
-                  <p className="text-sm text-[#526477] leading-relaxed">
-                    The remaining agreed service fee is payable only after you are successfully hired.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Disclaimer & Notice — Must be at least 14px (text-sm) */}
-            <div className="pt-6 border-t border-[#E5EAF0] space-y-3 text-sm text-[#526477] leading-relaxed">
+          <section id="payment-model" className="payment-journey" aria-labelledby="payment-journey-title">
+            <header className="payment-journey-header">
+              <span className="payment-journey-eyebrow">A clear, milestone-based approach</span>
+              <h3 id="payment-journey-title">Transparent, Outcome-Aligned Payment Model</h3>
               <p>
-                <strong className="text-[#152D46]">Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers, and applicable exceptions are explained and agreed upon before you decide to join.
+                We believe professional trust begins with clear, honest terms. Our payment structure is aligned with real milestones rather than speculative upfront costs:
               </p>
-              <p className="italic text-[#526477]">
-                <strong className="text-[#152D46] not-italic">Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
-              </p>
+            </header>
+
+            <div className="payment-timeline">
+              <div className="payment-timeline-track" aria-hidden="true">
+                <span className="payment-timeline-particle" />
+              </div>
+              <ol className="payment-grid" aria-label="Payment milestones">
+                {paymentMilestones.map((milestone) => {
+                  const Icon = milestone.icon;
+                  return (
+                    <li className="payment-card" key={milestone.number}>
+                      <span className="payment-journey-node" aria-hidden="true">
+                        {milestone.number}
+                      </span>
+                      <div className="payment-card-heading">
+                        <div className="payment-card-icon">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <span className="payment-card-stage">Milestone {milestone.number}</span>
+                          <h4>{milestone.title}</h4>
+                        </div>
+                      </div>
+                      <div className={`payment-card-summary${milestone.number === '01' ? ' payment-card-summary-upfront' : ''}`}>
+                        <span className="payment-card-summary-value">{milestone.summary}</span>
+                        {milestone.summaryLabel && (
+                          <span className="payment-card-summary-label">{milestone.summaryLabel}</span>
+                        )}
+                      </div>
+                      <p>{milestone.description}</p>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-          </div>
+
+            <aside className="payment-trust-area" aria-labelledby="payment-trust-title">
+              <div className="payment-trust-heading">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                <h4 id="payment-trust-title">Payment Terms &amp; Transparency</h4>
+              </div>
+              <div className="payment-trust-copy">
+                <p>
+                  <strong>Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers, and applicable exceptions are explained and agreed upon before you decide to join.
+                </p>
+                <p>
+                  <strong>Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
+                </p>
+              </div>
+            </aside>
+          </section>
         </div>
       </section>
 
       {/* ——— SECTION 08: FINAL APPLICATION CTA (OFF-WHITE BACKGROUND) ——— */}
-      <section className="py-24 bg-[#F7F9FC] border-t border-[#E5EAF0]">
+      <section className="application-section py-24 bg-[#F7F9FC] border-t border-[#E5EAF0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-white via-white to-[#F0F6FB] border-2 border-[#1269A8]/25 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-lg relative overflow-hidden text-center">
+          <div className="application-panel rounded-3xl p-5 sm:p-10 lg:p-14 shadow-lg relative overflow-hidden text-center">
             {/* Subtle accent glow */}
             <div
               aria-hidden="true"
               className="absolute top-0 right-0 w-80 h-80 bg-[#1269A8]/5 rounded-full blur-3xl pointer-events-none"
             />
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1269A8]/10 text-[#1269A8] mb-6">
+            <div className="inline-flex flex-wrap justify-center items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1269A8]/10 text-[#1269A8] mb-6">
               <span>Personalised Career Support</span>
               <span className="text-[#1269A8]/40">&bull;</span>
               <span className="text-[#1686D9] font-bold">EARLY ACCESS</span>
@@ -212,14 +267,16 @@ export const EarlyAccess: React.FC = () => {
             </p>
 
             {/* Three-step application flow */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 relative z-10 text-left">
+            <div className="application-grid grid grid-cols-1 xl:grid-cols-3 gap-4 mb-12 relative z-10 text-left">
+              <div className="application-journey-track" aria-hidden="true" />
               {applicationSteps.map((step) => {
                 const Icon = step.icon;
                 return (
                   <div
                     key={step.num}
-                    className="bg-white border border-[#E5EAF0] rounded-2xl p-6 shadow-xs flex flex-col justify-between"
+                    className="application-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
                   >
+                    <span className="application-step-node" aria-hidden="true">{step.num}</span>
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div className="w-10 h-10 rounded-xl bg-[#1269A8]/10 text-[#1269A8] flex items-center justify-center">
@@ -247,7 +304,7 @@ export const EarlyAccess: React.FC = () => {
                 href={siteConfig.forms.client}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1269A8] hover:bg-[#1686D9] text-white text-base font-semibold px-9 py-4 rounded-xl shadow-md hover:shadow-xl transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-[#1269A8] focus:ring-offset-2"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1269A8] hover:bg-[#1686D9] text-white text-base font-semibold px-4 sm:px-9 py-4 rounded-xl shadow-md hover:shadow-xl transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-[#1269A8] focus:ring-offset-2"
               >
                 <span>Apply for Career Support</span>
                 <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

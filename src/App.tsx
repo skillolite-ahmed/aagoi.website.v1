@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -12,13 +12,62 @@ import { EthicalFoundation } from './components/EthicalFoundation';
 import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+
+    const revealTargets = document.querySelectorAll(
+      'main > section:not(#home) h2, .service-card, .audience-card, .participation-card, .payment-card, .application-card, .contact-card',
+    );
+    const motionSectionSelector = '.hero-section, #approach, #problem, #values, #difference, .payment-journey';
+    const motionSections = document.querySelectorAll(motionSectionSelector);
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target.matches(motionSectionSelector)) {
+          const wasPaused = entry.target.classList.contains('motion-paused');
+          const shouldPause = !entry.isIntersecting || (
+            wasPaused ? entry.intersectionRatio < 0.02 : entry.intersectionRatio <= 0.005
+          );
+          entry.target.classList.toggle(
+            'motion-paused',
+            shouldPause,
+          );
+          continue;
+        }
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+          entry.target.classList.add('entered');
+        } else if (!entry.isIntersecting) {
+          entry.target.classList.remove('entered');
+        }
+      }
+    }, { threshold: [0, 0.005, 0.02, 0.12] });
+
+    for (const section of motionSections) {
+      section.classList.add('motion-paused');
+      observer.observe(section);
+    }
+    revealTargets.forEach((element) => observer.observe(element));
+
+    const updateDocumentVisibility = () => {
+      document.documentElement.classList.toggle('is-document-hidden', document.hidden);
+    };
+    updateDocumentVisibility();
+    document.addEventListener('visibilitychange', updateDocumentVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', updateDocumentVisibility);
+      document.documentElement.classList.remove('is-document-hidden');
+    };
+  }, []);
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#152D46] selection:bg-[#1269A8] selection:text-white">
       {/* 1. Navigation */}
       <Navbar />
 
       {/* Main Page Flow */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* 2. Hero (Navy) */}
         <Hero />
 

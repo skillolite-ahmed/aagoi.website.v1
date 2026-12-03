@@ -1,29 +1,57 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      const current = [...siteConfig.navItems].reverse().find(item =>
+        (document.querySelector(item.href)?.getBoundingClientRect().top ?? Infinity) <= 150);
+      setActive(current?.href ?? '');
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMobileMenuOpen(false); menuButton.current?.focus(); }
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMobileMenuOpen(false);
+    };
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    document.addEventListener('keydown', closeOnEscape);
+    document.addEventListener('pointerdown', closeOutside);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('pointerdown', closeOutside);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      ref={headerRef}
+      className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-[#E5EAF0]'
           : 'bg-white/80 backdrop-blur-sm border-b border-[#E5EAF0]/60'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between nav-row">
           {/* Brand Wordmark / Official Logo */}
           <a
             href="#home"
@@ -38,12 +66,13 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 xl:gap-2">
             {siteConfig.navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-[#526477] hover:text-[#152D46] px-3.5 py-2 rounded-lg transition-colors hover:bg-[#F7F9FC] focus:outline-none focus:ring-2 focus:ring-[#1269A8]/40"
+                aria-current={active === item.href ? 'location' : undefined}
+                className="nav-link text-sm font-medium text-[#526477] hover:text-[#152D46] px-3.5 py-2 rounded-lg transition-colors hover:bg-[#F7F9FC] focus:outline-none focus:ring-2 focus:ring-[#1269A8]/40"
               >
                 {item.label}
               </a>
@@ -51,7 +80,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Primary CTA Button */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <a
               href={siteConfig.forms.client}
               target="_blank"
@@ -64,11 +93,13 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex lg:hidden">
+          <div className="flex xl:hidden">
             <button
               type="button"
+              ref={menuButton}
+              aria-controls={mobileMenuOpen ? 'mobile-navigation' : undefined}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[#152D46] hover:bg-[#F7F9FC] focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
+              className="menu-toggle p-2 rounded-lg text-[#152D46] hover:bg-[#F7F9FC] focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
@@ -80,12 +111,13 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5EAF0] shadow-lg">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-drawer xl:hidden bg-white border-b border-[#E5EAF0] shadow-lg">
           <div className="px-4 pt-3 pb-6 space-y-2">
             {siteConfig.navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
+                aria-current={active === item.href ? 'location' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#152D46] hover:bg-[#F7F9FC] hover:text-[#1269A8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
               >
@@ -105,7 +137,7 @@ export const Navbar: React.FC = () => {
               </a>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
