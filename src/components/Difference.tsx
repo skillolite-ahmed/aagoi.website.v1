@@ -34,22 +34,25 @@ export const Difference: React.FC = () => {
             </p>
           </div>
 
-          {/* Right Column: Three ideas as large typographic rows separated by hairlines */}
-          <div className="lg:col-span-6 border-t border-[#E5EAF0] lg:border-t-0">
-            <div className="divide-y divide-[#E5EAF0]">
-              {pillars.map((pillar, idx) => {
+          {/* Right Column: Three connected principles around Aagoi */}
+          <div className="lg:col-span-6">
+            <div className="pillar-ecosystem" role="group" aria-label="Aagoi's three pillars">
+              <svg className="pillar-connections" viewBox="0 0 520 390" fill="none" aria-hidden="true">
+                <path d="M260 184 260 65M231 205 115 291M289 205 405 291" className="pillar-signal motion-animation" />
+                <circle cx="260" cy="65" r="4" className="pillar-signal-node motion-animation" />
+                <circle cx="115" cy="291" r="4" className="pillar-signal-node motion-animation" />
+                <circle cx="405" cy="291" r="4" className="pillar-signal-node motion-animation" />
+              </svg>
+              <div className="pillar-center">
+                <span>Aagoi</span>
+                <small>Career Support</small>
+              </div>
+              {pillars.map((pillar, index) => {
                 const Icon = pillar.icon;
                 return (
-                  <div
-                    key={idx}
-                    className="py-6 sm:py-8 flex items-center justify-between group"
-                  >
-                    <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#152D46] tracking-tight transition-colors group-hover:text-[#1269A8]">
-                      {pillar.title}
-                    </span>
-                    <div className="w-10 h-10 rounded-xl bg-[#F7F9FC] border border-[#E5EAF0] text-[#1269A8] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#1269A8]/10 group-hover:border-[#1269A8]/30">
-                      <Icon className="w-5 h-5" />
-                    </div>
+                  <div key={pillar.title} className={`pillar-card pillar-card-${index + 1}`}>
+                    <span className="pillar-card-icon"><Icon size={20} strokeWidth={1.8} /></span>
+                    <span>{pillar.title}</span>
                   </div>
                 );
               })}

@@ -1,8 +1,9 @@
 import React from 'react';
-import { CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, UserRound, UsersRound, Building2 } from 'lucide-react';
 
 const categories = [
   {
+    icon: UserRound,
     title: 'Experienced Professionals & Specialists',
     subtitle: 'Career Direction',
     description:
@@ -14,6 +15,7 @@ const categories = [
     ],
   },
   {
+    icon: UsersRound,
     title: 'Managers & Senior Managers',
     subtitle: 'Strategic Career Moves',
     description:
@@ -25,6 +27,7 @@ const categories = [
     ],
   },
   {
+    icon: Building2,
     title: 'Functional Heads & Business Leaders',
     subtitle: 'Senior-Level Direction',
     description:
@@ -55,40 +58,47 @@ export const Audience: React.FC = () => {
         </div>
 
         {/* 3 Audience Cards with Top Accent Border */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {categories.map((cat, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-[#E5EAF0] border-t-4 border-t-[#1269A8] rounded-2xl p-8 shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-xs font-semibold text-[#17A6A0] uppercase tracking-wider block mb-2">
-                  {cat.subtitle}
-                </span>
-                <h3 className="text-xl font-bold text-[#152D46] mb-3">
-                  {cat.title}
-                </h3>
-                <p className="text-sm text-[#526477] leading-relaxed mb-6">
-                  {cat.description}
-                </p>
-              </div>
-
-              <div className="pt-6 border-t border-[#E5EAF0] space-y-2.5">
-                {cat.points.map((point, pIdx) => (
-                  <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#526477]">
-                    <CheckCircle2 className="w-4 h-4 text-[#1269A8] shrink-0 mt-0.5" />
-                    <span>{point}</span>
+        <div className="audience-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          {categories.map((cat, idx) => {
+            const Icon = cat.icon;
+            return (
+              <div
+                key={idx}
+                className={`audience-card audience-card-${idx + 1} bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col justify-between`}
+              >
+                <div>
+                  <div className="audience-card-icon">
+                    <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
                   </div>
-                ))}
+                  <span className="text-xs font-semibold text-[#087871] uppercase tracking-wider block mb-2">
+                    {cat.subtitle}
+                  </span>
+                  <h3 className="text-xl font-bold text-[#152D46] mb-3">
+                    {cat.title}
+                  </h3>
+                  <p className="text-sm text-[#526477] leading-relaxed mb-6">
+                    {cat.description}
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-[#E5EAF0] space-y-2.5">
+                  {cat.points.map((point, pIdx) => (
+                    <div key={pIdx} className="flex items-start gap-2.5 text-sm text-[#526477]">
+                      <CheckCircle2 className="w-4 h-4 text-[#1269A8] shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Slim Full-Width Banner: Who Is Eligible? */}
-        <div className="bg-white border border-[#E5EAF0] rounded-xl px-6 py-5 sm:px-8 sm:py-6 shadow-2xs flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-          <div className="w-10 h-10 rounded-xl bg-[#1269A8]/10 text-[#1269A8] flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5" />
+        <div className="eligibility-banner bg-white border border-[#E5EAF0] rounded-xl px-5 py-5 sm:px-8 sm:py-6 shadow-2xs flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div className="eligibility-mark">
+            <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+            <strong>5+</strong>
           </div>
           <div className="flex-1">
             <h4 className="text-base font-bold text-[#152D46] mb-1">

@@ -1,8 +1,10 @@
 import React from 'react';
+import { Compass, Search, MessagesSquare } from 'lucide-react';
 
 const steps = [
   {
     num: '01',
+    icon: Compass,
     title: 'Understand Your Career Direction',
     description:
       'We learn about your professional experience, strengths, career ambitions, preferred roles, expectations and constraints to establish a clear direction for your search.',
@@ -10,6 +12,7 @@ const steps = [
   },
   {
     num: '02',
+    icon: Search,
     title: 'Research & Prepare',
     description:
       'We research relevant job openings and companies, identify potential HR, recruiter and referral contacts, and prepare personalised outreach messages and follow-ups. Opportunities and prepared next steps are organised for your review.',
@@ -17,6 +20,7 @@ const steps = [
   },
   {
     num: '03',
+    icon: MessagesSquare,
     title: 'Take the Next Step Together',
     description:
       'You review opportunities, send prepared messages through your own accounts, engage with contacts, share feedback and take part in agreed next steps. We continue coordinating and supporting your progress as your search evolves.',
@@ -52,19 +56,20 @@ export const Values: React.FC = () => {
         </div>
 
         {/* Desktop: Connected Horizontal Timeline (lg+) */}
-        <div className="hidden lg:block relative mb-16">
+        <div className="process-desktop hidden xl:block relative mb-16">
           {/* Horizontal connecting track line */}
           <div
             aria-hidden="true"
-            className="absolute top-7 left-[16.666%] right-[16.666%] h-0.5 bg-gradient-to-r from-[#1269A8] via-[#1686D9] to-[#17A6A0] opacity-40 z-0"
+            className="process-track absolute top-7 left-[16.666%] right-[16.666%] h-0.5 bg-gradient-to-r from-[#1269A8] via-[#1686D9] to-[#17A6A0] opacity-40 z-0"
           />
 
-          <div className="grid grid-cols-3 gap-10 relative z-10">
+          <div className="grid grid-cols-3 gap-5 relative z-10">
             {steps.map((step) => (
-              <div key={step.num} className="flex flex-col items-center text-center">
+              <div key={step.num} className="process-card flex flex-col items-center text-center">
                 {/* Numbered node */}
-                <div className="w-14 h-14 rounded-full bg-[#152D46] border-2 border-[#3DCCC7] text-[#3DCCC7] flex items-center justify-center font-extrabold text-lg mb-6 shadow-md shrink-0">
-                  {step.num}
+                <div className="process-node w-14 h-14 rounded-full bg-[#152D46] border-2 border-[#3DCCC7] text-[#3DCCC7] flex flex-col items-center justify-center font-extrabold text-sm mb-6 shadow-md shrink-0">
+                  <span>{step.num}</span>
+                  <step.icon size={15} aria-hidden="true" />
                 </div>
                 {/* Step title */}
                 <h3 className="text-xl font-bold text-white mb-3">
@@ -84,12 +89,13 @@ export const Values: React.FC = () => {
         </div>
 
         {/* Mobile & Tablet: Vertical Timeline (< lg) */}
-        <div className="lg:hidden relative pl-8 sm:pl-10 border-l-2 border-[#1269A8]/40 space-y-8 mb-10 ml-3 sm:ml-4">
+        <div className="process-mobile xl:hidden relative pl-8 sm:pl-10 border-l-2 border-[#1269A8]/40 space-y-8 mb-10 ml-3 sm:ml-4">
           {steps.map((step) => (
             <div key={step.num} className="relative">
               {/* Vertical node marker positioned on the rail */}
-              <div className="absolute -left-[41px] sm:-left-[49px] top-0 w-10 h-10 rounded-full bg-[#152D46] border-2 border-[#3DCCC7] text-[#3DCCC7] flex items-center justify-center font-bold text-sm shrink-0">
-                {step.num}
+              <div className="process-node process-node-mobile absolute -left-[41px] sm:-left-[49px] top-0 w-10 h-10 rounded-full bg-[#152D46] border-2 border-[#3DCCC7] text-[#3DCCC7] flex flex-col items-center justify-center font-bold text-xs shrink-0">
+                <span>{step.num}</span>
+                <step.icon size={11} aria-hidden="true" />
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
                 {step.title}

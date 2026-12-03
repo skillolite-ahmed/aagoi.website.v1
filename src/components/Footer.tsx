@@ -2,11 +2,11 @@ import React from 'react';
 import { Mail, Phone, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
-const currentYear = 2026;
+const currentYear = new Date().getFullYear();
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#152D46] text-white border-t border-white/10 pt-16 pb-12">
+    <footer className="site-footer bg-[#152D46] text-white border-t border-white/10 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
           {/* Brand Info */}
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               Personalised career support for experienced professionals — combining human guidance, structured opportunity research and coordinated execution.
             </p>
-            <div className="pt-2 text-xs text-[#17A6A0] font-medium">
+            <div className="pt-2 text-xs text-[#3DCCC7] font-medium">
               Progress with Purpose. Built on Trust.
             </div>
           </div>
@@ -47,6 +47,11 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#values" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
                   Our Process
+                </a>
+              </li>
+              <li>
+                <a href="#payment-model" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
+                  Payment Model
                 </a>
               </li>
               <li>
@@ -106,14 +111,14 @@ export const Footer: React.FC = () => {
             <div className="pt-3 border-t border-white/10 space-y-2">
               <a
                 href={siteConfig.contact.mailto}
-                className="flex items-center gap-2.5 text-xs text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded"
+                className="flex items-center gap-2.5 text-sm text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded"
               >
                 <Mail className="w-3.5 h-3.5 text-[#1686D9]" />
                 <span>{siteConfig.contact.email}</span>
               </a>
               <a
                 href={siteConfig.contact.tel}
-                className="flex items-center gap-2.5 text-xs text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#17A6A0] rounded"
+                className="flex items-center gap-2.5 text-sm text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#17A6A0] rounded"
               >
                 <Phone className="w-3.5 h-3.5 text-[#17A6A0]" />
                 <span>{siteConfig.contact.phoneDisplay}</span>

@@ -20,11 +20,11 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Contact Cards Grid */}
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <div className="contact-grid mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
           {/* Email Card */}
           <a
             href={siteConfig.contact.mailto}
-            className="group bg-[#F7F9FC] hover:bg-white border border-[#E5EAF0] hover:border-[#1269A8]/50 rounded-2xl p-8 transition-all duration-300 hover:shadow-lg flex flex-col justify-between"
+            className="contact-card group bg-[#F7F9FC] hover:bg-white border border-[#E5EAF0] hover:border-[#1269A8]/50 rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-lg flex flex-col justify-between"
           >
             <div>
               <div className="w-12 h-12 rounded-xl bg-[#1269A8]/10 text-[#1269A8] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
@@ -33,10 +33,10 @@ export const Contact: React.FC = () => {
               <span className="text-xs font-semibold uppercase tracking-wider text-[#526477]">
                 Official Email
               </span>
-              <h3 className="text-xl font-bold text-[#152D46] mt-1 mb-2 group-hover:text-[#1269A8] transition-colors break-all">
+              <h3 className="text-xl font-bold text-[#152D46] mt-1 mb-2 group-hover:text-[#1269A8] transition-colors break-words">
                 {siteConfig.contact.email}
               </h3>
-              <p className="text-xs text-[#526477] leading-relaxed">
+              <p className="text-sm text-[#526477] leading-relaxed">
                 Direct channel for general enquiries, advisory feedback, and strategic introductions.
               </p>
             </div>
@@ -49,7 +49,7 @@ export const Contact: React.FC = () => {
           {/* Phone Card */}
           <a
             href={siteConfig.contact.tel}
-            className="group bg-[#F7F9FC] hover:bg-white border border-[#E5EAF0] hover:border-[#17A6A0]/50 rounded-2xl p-8 transition-all duration-300 hover:shadow-lg flex flex-col justify-between"
+            className="contact-card group bg-[#F7F9FC] hover:bg-white border border-[#E5EAF0] hover:border-[#17A6A0]/50 rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:shadow-lg flex flex-col justify-between"
           >
             <div>
               <div className="w-12 h-12 rounded-xl bg-[#17A6A0]/10 text-[#17A6A0] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
@@ -61,11 +61,11 @@ export const Contact: React.FC = () => {
               <h3 className="text-xl font-bold text-[#152D46] mt-1 mb-2 group-hover:text-[#17A6A0] transition-colors">
                 {siteConfig.contact.phoneDisplay}
               </h3>
-              <p className="text-xs text-[#526477] leading-relaxed">
+              <p className="text-sm text-[#526477] leading-relaxed">
                 Direct telephone line for official corporate and foundational queries.
               </p>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#E5EAF0] flex items-center justify-between text-xs font-semibold text-[#17A6A0]">
+            <div className="mt-6 pt-4 border-t border-[#E5EAF0] flex items-center justify-between text-sm font-semibold text-[#087871]">
               <span>Place a call</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>

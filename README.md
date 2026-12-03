@@ -48,11 +48,12 @@ aagoi-website/
 │   │   ├── Navbar.tsx             # Responsive header with smooth navigation & CTA
 │   │   ├── Hero.tsx               # Two-column hero with animated ecosystem visual
 │   │   ├── About.tsx              # Brand mission & structured career approach
-│   │   ├── Approach.tsx           # 3 feature cards (AI, Human Support, Ecosystem)
+│   │   ├── Approach.tsx           # Four service cards in responsive bento layout
 │   │   ├── Audience.tsx           # Who We Help (Experienced professionals & inclusive vision)
-│   │   ├── Values.tsx             # Ethical values (Deep Navy section, trust & integrity)
+│   │   ├── Values.tsx             # Responsive career-support process timeline
 │   │   ├── EarlyAccess.tsx        # Client early-access pathway
-│   │   ├── Partnerships.tsx       # Partnership & collaboration spheres
+│   │   ├── Difference.tsx         # Technology, strategy and human understanding
+│   │   ├── EthicalFoundation.tsx  # Ethical principles and inclusivity
 │   │   ├── Contact.tsx            # Official verified email & phone channels
 │   │   └── Footer.tsx             # Deep Navy footer with dynamic copyright
 │   ├── config/
@@ -84,12 +85,12 @@ All enquiry pathways and contact points are managed centrally in `src/config/sit
 ## 5. Development & Local Testing
 
 ### Prerequisites
-- Node.js (v18+ or v20+)
+- Node.js 20.19+ (20.x) or 22.12+ (22.x or supported newer LTS)
 - npm (v9+)
 
 ### Installation
 ```bash
-npm install
+npm ci
 ```
 
 ### Start Development Server
@@ -146,6 +147,6 @@ git push -u origin main
    - **Framework Preset:** Vite
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-   - **Install Command:** `npm install`
+   - **Install Command:** `npm ci`
 5. Click **Deploy**.
 6. Under **Project Settings** → **Domains**, add `aagoi.in` or your designated custom domain and follow DNS CNAME/A record configuration.

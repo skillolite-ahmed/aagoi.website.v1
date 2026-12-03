@@ -32,6 +32,7 @@ export const siteConfig = {
     { label: 'Our Services', href: '#approach' },
     { label: 'Our Process', href: '#values' },
     { label: 'Who We Help', href: '#audience' },
+    { label: 'Payment Model', href: '#payment-model' },
     { label: 'Contact', href: '#contact' },
   ] as NavItem[],
 
