@@ -14,13 +14,40 @@ import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
+    const motionSectionSelector = '.hero-section, #approach, #problem, #values, #difference, .payment-journey';
+    const motionSections = [...document.querySelectorAll(motionSectionSelector)];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const synchronizeSvgMotion = (section: Element) => {
+      const shouldPause = document.hidden || reducedMotion.matches || section.classList.contains('motion-paused');
+      section.querySelectorAll<SVGSVGElement>('svg[data-motion-svg]').forEach((svg) => {
+        if (shouldPause) {
+          svg.pauseAnimations();
+        } else {
+          svg.unpauseAnimations();
+        }
+      });
+    };
+
+    const updateDocumentMotion = () => {
+      document.documentElement.classList.toggle('is-document-hidden', document.hidden);
+      motionSections.forEach(synchronizeSvgMotion);
+    };
+    updateDocumentMotion();
+    document.addEventListener('visibilitychange', updateDocumentMotion);
+    reducedMotion.addEventListener('change', updateDocumentMotion);
+
+    if (!('IntersectionObserver' in window)) {
+      return () => {
+        document.removeEventListener('visibilitychange', updateDocumentMotion);
+        reducedMotion.removeEventListener('change', updateDocumentMotion);
+        document.documentElement.classList.remove('is-document-hidden');
+      };
+    }
 
     const revealTargets = document.querySelectorAll(
       'main > section:not(#home) h2, .service-card, .audience-card, .right-fit-card, .participation-card, .payment-card, .application-card, .contact-card',
     );
-    const motionSectionSelector = '.hero-section, #approach, #problem, #values, #difference, .payment-journey';
-    const motionSections = document.querySelectorAll(motionSectionSelector);
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -33,6 +60,7 @@ export const App: React.FC = () => {
             'motion-paused',
             shouldPause,
           );
+          synchronizeSvgMotion(entry.target);
           continue;
         }
 
@@ -46,19 +74,15 @@ export const App: React.FC = () => {
 
     for (const section of motionSections) {
       section.classList.add('motion-paused');
+      synchronizeSvgMotion(section);
       observer.observe(section);
     }
     revealTargets.forEach((element) => observer.observe(element));
 
-    const updateDocumentVisibility = () => {
-      document.documentElement.classList.toggle('is-document-hidden', document.hidden);
-    };
-    updateDocumentVisibility();
-    document.addEventListener('visibilitychange', updateDocumentVisibility);
-
     return () => {
       observer.disconnect();
-      document.removeEventListener('visibilitychange', updateDocumentVisibility);
+      document.removeEventListener('visibilitychange', updateDocumentMotion);
+      reducedMotion.removeEventListener('change', updateDocumentMotion);
       document.documentElement.classList.remove('is-document-hidden');
     };
   }, []);
