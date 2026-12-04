@@ -2,6 +2,13 @@ import React from 'react';
 import { ArrowUpRight, ArrowDown, ShieldCheck, Users, Search, Network, MessageSquare, Workflow } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
+const ecosystemConnections = [
+  'M240 210 C205 180 165 98 100 74',
+  'M240 210 C275 180 315 98 380 74',
+  'M240 210 C205 240 165 322 100 346',
+  'M240 210 C275 240 315 322 380 346',
+];
+
 export const Hero: React.FC = () => {
   return (
     <section
@@ -111,7 +118,7 @@ export const Hero: React.FC = () => {
           {/* Decorative service ecosystem; labels repeat the existing service names. */}
           <div className="hero-visual" aria-hidden="true">
             <div className="ecosystem">
-              <svg className="ecosystem-lines" viewBox="0 0 480 420" fill="none" preserveAspectRatio="none">
+              <svg className="ecosystem-lines" viewBox="0 0 480 420" fill="none" preserveAspectRatio="none" data-motion-svg>
                 <defs>
                   <linearGradient id="eco-line" x1="0" y1="0" x2="480" y2="420" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#60AADE"/><stop offset="1" stopColor="#3DCCC7"/>
@@ -119,21 +126,49 @@ export const Hero: React.FC = () => {
                 </defs>
                 <circle cx="240" cy="210" r="112" stroke="#60AADE" strokeOpacity=".18" strokeDasharray="3 8"/>
                 <circle cx="240" cy="210" r="76" stroke="#60AADE" strokeOpacity=".28"/>
-                <circle className="eco-orbit eco-orbit-one motion-animation" cx="240" cy="210" r="148" stroke="#60AADE" strokeOpacity=".16" strokeDasharray="2 12"/>
+                <circle id="eco-orbit-track" className="eco-orbit eco-orbit-one motion-animation" cx="240" cy="210" r="148" stroke="#60AADE" strokeOpacity=".16" strokeDasharray="2 12"/>
                 <circle className="eco-orbit eco-orbit-two motion-animation" cx="240" cy="210" r="91" stroke="#3DCCC7" strokeOpacity=".14" strokeDasharray="1 9"/>
-                {['M100 74 H185 Q205 74 205 95 V170 Q205 185 240 210', 'M380 74 H295 Q275 74 275 95 V170 Q275 185 240 210', 'M100 346 H185 Q205 346 205 325 V250 Q205 235 240 210', 'M380 346 H295 Q275 346 275 325 V250 Q275 235 240 210'].map((d) => (
-                  <g key={d}><path d={d} stroke="#365b78" strokeWidth="1.5"/><path d={d} className="eco-flow motion-animation" stroke="url(#eco-line)" strokeWidth="2" strokeDasharray="7 17"/></g>
+                <circle className="eco-orbit-particle" r="2.5">
+                  <animateMotion dur="26s" repeatCount="indefinite">
+                    <mpath href="#eco-orbit-track" />
+                  </animateMotion>
+                </circle>
+                {ecosystemConnections.map((d, index) => (
+                  <g key={d}>
+                    <path id={`eco-path-${index + 1}`} d={d} className="eco-path-base" />
+                    <path d={d} className="eco-flow" />
+                    <circle className="eco-signal motion-animation" r="3.2" opacity="0">
+                      <animateMotion
+                        dur="12s"
+                        begin={`${index * 3}s`}
+                        repeatCount="indefinite"
+                        keyPoints="0;1;1"
+                        keyTimes="0;0.25;1"
+                        calcMode="linear"
+                      >
+                        <mpath href={`#eco-path-${index + 1}`} />
+                      </animateMotion>
+                      <animate
+                        attributeName="opacity"
+                        values="0;1;1;0;0"
+                        keyTimes="0;0.03;0.18;0.25;1"
+                        dur="12s"
+                        begin={`${index * 3}s`}
+                        repeatCount="indefinite"
+                      />
+                    </circle>
+                  </g>
                 ))}
               </svg>
-              <div className="eco-core"><img src="/aagoi-logo-white.png" alt=""/><span>CAREER SUPPORT</span></div>
+              <div className="eco-core motion-animation"><img src="/aagoi-logo-white.png" alt=""/><span>CAREER SUPPORT</span></div>
               {[
                 { icon: Search, title: 'Opportunity Research' },
                 { icon: Network, title: 'Company & Contact Discovery' },
                 { icon: MessageSquare, title: 'Personalised Outreach Preparation' },
                 { icon: Workflow, title: 'Career Search Coordination' },
               ].map(({icon: Icon, title}, i) => (
-                <div key={title} className={`eco-node eco-node-${i + 1}`}>
-                  <span className="eco-icon"><Icon size={19} strokeWidth={1.7}/></span>
+                <div key={title} className={`eco-node eco-node-${i + 1} motion-animation`}>
+                  <span className="eco-icon motion-animation"><Icon size={19} strokeWidth={1.7}/></span>
                   <span className="eco-node-label">{title}</span>
                   <span className="eco-dot motion-animation"/>
                 </div>
