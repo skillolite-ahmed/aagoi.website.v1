@@ -6,6 +6,7 @@ import { Approach } from './components/Approach';
 import { Values } from './components/Values';
 import { Difference } from './components/Difference';
 import { Audience } from './components/Audience';
+import { RightFit } from './components/RightFit';
 import { EarlyAccess } from './components/EarlyAccess';
 import { Contact } from './components/Contact';
 import { EthicalFoundation } from './components/EthicalFoundation';
@@ -16,7 +17,7 @@ export const App: React.FC = () => {
     if (!('IntersectionObserver' in window)) return;
 
     const revealTargets = document.querySelectorAll(
-      'main > section:not(#home) h2, .service-card, .audience-card, .participation-card, .payment-card, .application-card, .contact-card',
+      'main > section:not(#home) h2, .service-card, .audience-card, .right-fit-card, .participation-card, .payment-card, .application-card, .contact-card',
     );
     const motionSectionSelector = '.hero-section, #approach, #problem, #values, #difference, .payment-journey';
     const motionSections = document.querySelectorAll(motionSectionSelector);
@@ -86,17 +87,20 @@ export const App: React.FC = () => {
         {/* 7. Who We Help (Off-white) */}
         <Audience />
 
-        {/* 8. Participation & Trust (White) and Final Application CTA (Off-white) */}
+        {/* 8. Right Fit */}
+        <RightFit />
+
+        {/* 9. Participation & Trust (White) and Final Application CTA (Off-white) */}
         <EarlyAccess />
 
-        {/* 9. Contact (White) */}
+        {/* 10. Contact (White) */}
         <Contact />
 
-        {/* 10. Our Ethical Foundation (Light Teal Tint) */}
+        {/* 11. Our Ethical Foundation (Light Teal Tint) */}
         <EthicalFoundation />
       </main>
 
-      {/* 11. Footer (Navy) */}
+      {/* 12. Footer (Navy) */}
       <Footer />
     </div>
   );
