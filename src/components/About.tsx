@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 
 const leftPoints = [
@@ -13,56 +13,265 @@ const rightPoints = [
   'Personalised guidance and coordinated support as you move forward.',
 ];
 
-const ComparisonIllustration: React.FC<{ structured: boolean }> = ({ structured }) => {
-  if (structured) {
-    return (
-      <svg viewBox="0 0 440 128" className="comparison-illustration" aria-hidden="true">
-        <path d="M56 64h328" className="comparison-workflow-track" />
-        <path d="M56 64h328" className="comparison-flow motion-animation" />
-        <rect x="22" y="29" width="104" height="70" rx="13" className="comparison-workflow-card" />
-        <rect x="168" y="29" width="104" height="70" rx="13" className="comparison-workflow-card comparison-workflow-card-featured" />
-        <rect x="314" y="29" width="104" height="70" rx="13" className="comparison-workflow-card" />
-        <circle cx="45" cy="51" r="8" className="comparison-blue-node" />
-        <path d="M42 51h6M45 48v6" className="comparison-node-mark" />
-        <path d="M61 49h47M38 68h74M38 78h54" className="comparison-workflow-detail" />
-        <circle cx="191" cy="51" r="8" className="comparison-teal-node" />
-        <path d="m187 51 3 3 5-6" className="comparison-node-check" />
-        <path d="M207 49h48M184 68h74M184 78h52" className="comparison-workflow-detail" />
-        <circle cx="337" cy="51" r="8" className="comparison-blue-node" />
-        <path d="M334 51h6M337 48v6" className="comparison-node-mark" />
-        <path d="M353 49h48M330 68h74M330 78h54" className="comparison-workflow-detail" />
-      </svg>
-    );
-  }
+const illustrationDocuments = {
+  volume: [
+    { x: 2, y: 30, rotation: -8, fromX: -38, fromY: 28 },
+    { x: 15, y: 8, rotation: 6, fromX: 24, fromY: -35 },
+    { x: 29, y: 38, rotation: -4, fromX: -25, fromY: 32 },
+    { x: 39, y: 4, rotation: 8, fromX: 34, fromY: -28 },
+    { x: 51, y: 34, rotation: -7, fromX: -32, fromY: 24 },
+    { x: 63, y: 9, rotation: 5, fromX: 22, fromY: -38 },
+    { x: 75, y: 37, rotation: -5, fromX: -30, fromY: 31 },
+    { x: 84, y: 4, rotation: 7, fromX: 36, fromY: -24 },
+    { x: 7, y: 14, rotation: 4, fromX: -20, fromY: -34 },
+    { x: 23, y: 33, rotation: -6, fromX: 27, fromY: 30 },
+    { x: 42, y: 18, rotation: 5, fromX: -32, fromY: -28 },
+    { x: 56, y: 38, rotation: -3, fromX: 31, fromY: 26 },
+    { x: 70, y: 14, rotation: -7, fromX: -28, fromY: -35 },
+    { x: 82, y: 32, rotation: 4, fromX: 30, fromY: 29 },
+  ],
+  relevant: Array.from({ length: 10 }, (_, index) => index),
+};
+
+const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const easeOut = (value: number) => 1 - (1 - value) ** 3;
+const digitCycles = Array.from({ length: 11 }, (_, cycle) =>
+  Array.from({ length: 10 }, (_, digit) => ({ key: `${cycle}-${digit}`, digit })),
+).flat();
+
+const RollingDigits: React.FC<{ volume: boolean }> = ({ volume }) => {
+  const places = volume ? [100, 10, 1] : [10, 1];
 
   return (
-    <svg viewBox="0 0 440 128" className="comparison-illustration" aria-hidden="true">
-      <path d="m72 75 37-41m15 50 42 17m25-61 34 31m28 30 39-48m34 7 37 29m18-47 32 22" className="comparison-scatter-path" />
-      <g transform="rotate(-7 71 67)">
-        <rect x="36" y="38" width="72" height="58" rx="8" className="comparison-document" />
-        <rect x="47" y="49" width="27" height="4" rx="2" className="comparison-document-accent" />
-        <path d="M47 61h49M47 70h40M47 80h32" className="comparison-document-line" />
-      </g>
-      <g transform="rotate(5 163 48)">
-        <rect x="128" y="18" width="72" height="58" rx="8" className="comparison-document" />
-        <rect x="139" y="29" width="30" height="4" rx="2" className="comparison-document-accent" />
-        <path d="M139 41h49M139 50h39M139 60h31" className="comparison-document-line" />
-      </g>
-      <g transform="rotate(-4 255 81)">
-        <rect x="220" y="52" width="72" height="58" rx="8" className="comparison-document" />
-        <rect x="231" y="63" width="27" height="4" rx="2" className="comparison-document-accent" />
-        <path d="M231 75h49M231 84h38M231 94h32" className="comparison-document-line" />
-      </g>
-      <g transform="rotate(6 353 49)">
-        <rect x="319" y="19" width="68" height="57" rx="8" className="comparison-document" />
-        <rect x="330" y="30" width="28" height="4" rx="2" className="comparison-document-accent" />
-        <path d="M330 42h45M330 51h36M330 61h27" className="comparison-document-line" />
-      </g>
-      <circle cx="119" cy="88" r="3" className="comparison-scatter-node" />
-      <circle cx="211" cy="65" r="3" className="comparison-scatter-node" />
-      <circle cx="307" cy="80" r="3" className="comparison-scatter-node" />
-    </svg>
+    <span className="challenge-counter" data-value="1" aria-hidden="true">
+      {places.map((place) => (
+        <span
+          className={`challenge-digit ${volume && place === 100 ? 'challenge-digit-hundreds' : ''}`}
+          data-place={place}
+          key={place}
+        >
+          <span className="challenge-digit-reel">
+            {digitCycles.map(({ key, digit }) => <span className="challenge-digit-cell" key={key}>{digit}</span>)}
+          </span>
+        </span>
+      ))}
+      {volume && <span className="challenge-counter-plus">+</span>}
+    </span>
   );
+};
+
+const ChallengeIllustration: React.FC<{ structured: boolean }> = ({ structured }) => {
+  const volume = !structured;
+  const documents = volume ? illustrationDocuments.volume : illustrationDocuments.relevant;
+  const label = volume ? 'Applications' : 'Relevant Opportunities';
+  const description = volume
+    ? 'Illustrative comparison: a conceptual volume-driven search with 100 or more applications.'
+    : 'Illustrative comparison: a conceptual, considered search with 10 relevant opportunities.';
+
+  return (
+    <div
+      className={`challenge-illustration ${volume ? 'challenge-illustration-volume' : 'challenge-illustration-relevant'}`}
+      role="img"
+      aria-label={description}
+    >
+      <div className="challenge-illustration-category" aria-hidden="true">
+        {volume ? 'VOLUME-DRIVEN SEARCH' : 'RELEVANCE-DRIVEN SEARCH'}
+      </div>
+      <div className="challenge-illustration-layout" aria-hidden="true">
+        <div className="challenge-counter-group">
+          <RollingDigits volume={volume} />
+          <span className="challenge-counter-label">{label}</span>
+          <span className="challenge-illustration-disclosure">Illustrative comparison</span>
+        </div>
+        <div className="challenge-documents" data-document-kind={volume ? 'volume' : 'relevant'}>
+          {documents.map((document, index) => {
+            const position = typeof document === 'number' ? null : document;
+            return (
+              <span
+                className="challenge-document"
+                data-from-x={position?.fromX ?? 0}
+                data-from-y={position?.fromY ?? 0}
+                data-rotation={position?.rotation ?? 0}
+                key={index}
+                style={position ? { left: `${position.x}%`, top: `${position.y}%`, zIndex: index + 1 } : undefined}
+              >
+                <span className="challenge-document-fold" />
+                <span className="challenge-document-accent" />
+                <span className="challenge-document-line" />
+                <span className="challenge-document-line challenge-document-line-short" />
+                <span className="challenge-document-line" />
+                {!volume && <span className="challenge-document-relevance" />}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+      <span className="challenge-progress" aria-hidden="true"><span className="challenge-progress-fill" /></span>
+    </div>
+  );
+};
+
+const useChallengeIllustrations = () => {
+  const firstPanel = useRef<HTMLDivElement>(null);
+  const secondPanel = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+
+  useEffect(() => {
+    const panels = [firstPanel, secondPanel];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = window.matchMedia('(min-width: 880px)');
+    const startedAt: Array<number | null> = [null, null];
+    const visible = [false, false];
+    const completed = [false, false];
+    const setDigits = (panel: HTMLElement, value: number, volume: boolean, elapsed: number) => {
+      const counter = panel.querySelector<HTMLElement>('.challenge-counter');
+      if (!counter) return;
+      counter.dataset.value = String(value);
+      panel.querySelectorAll<HTMLElement>('.challenge-digit').forEach((digit) => {
+        const place = Number(digit.dataset.place);
+        const slot = place === 100 ? Math.floor(value / 100) : place === 10 ? Math.floor(value / 10) : value;
+        const reel = digit.firstElementChild as HTMLElement | null;
+        if (reel) reel.style.transform = `translateY(-${slot * (100 / 110)}%)`;
+      });
+      if (volume) {
+        const plus = panel.querySelector<HTMLElement>('.challenge-counter-plus');
+        if (plus) plus.style.opacity = String(clamp((elapsed - 2400) / 260));
+      }
+    };
+
+    const updateIllustration = (index: number, now: number, forceFinal = false) => {
+      const panel = panels[index]?.current;
+      if (!panel) return;
+      const volume = index === 0;
+      const max = volume ? 100 : 10;
+      const countDuration = volume ? 2400 : 4000;
+      const elapsed = forceFinal ? (volume ? 2660 : 5500) : Math.max(0, now - (startedAt[index] ?? now));
+      const progress = forceFinal ? 1 : clamp(elapsed / countDuration);
+      const value = forceFinal ? max : Math.round(1 + (max - 1) * easeOut(progress));
+      setDigits(panel, value, volume, elapsed);
+
+      const documents = panel.querySelectorAll<HTMLElement>('.challenge-document');
+      documents.forEach((document, documentIndex) => {
+        let entrance: number;
+        if (volume) {
+          const timeline = clamp(elapsed / 2400);
+          entrance = easeOut(clamp((timeline - (documentIndex / documents.length) * 0.76) / 0.2));
+          const fromX = Number(document.dataset.fromX);
+          const fromY = Number(document.dataset.fromY);
+          const rotation = Number(document.dataset.rotation);
+          document.style.transform = `translate3d(${fromX * (1 - entrance)}px, ${fromY * (1 - entrance)}px, 0) rotate(${rotation}deg) scale(${0.94 + entrance * 0.06})`;
+        } else {
+          const threshold = documentIndex / (documents.length - 1);
+          entrance = easeOut(clamp((progress - threshold * 0.86) / 0.14));
+          document.style.transform = `translate3d(0, ${(1 - entrance) * 8}px, 0) scale(${0.96 + entrance * 0.04})`;
+          const illumination = forceFinal ? 1 : easeOut(clamp((elapsed - 4200 - documentIndex * 130) / 260));
+          document.style.setProperty('--document-glow', String(illumination * 0.7));
+        }
+        document.style.opacity = String(entrance);
+      });
+
+      const fill = panel.querySelector<HTMLElement>('.challenge-progress-fill');
+      if (fill) fill.style.transform = `scaleX(${forceFinal ? 1 : clamp(elapsed / (volume ? 2660 : 5500))})`;
+    };
+
+    const stopFrame = () => {
+      if (frame.current) cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    };
+
+    const animate = (now: number) => {
+      frame.current = 0;
+      let active = false;
+      for (let index = 0; index < panels.length; index += 1) {
+        if (visible[index] && startedAt[index] !== null && !completed[index]) {
+          updateIllustration(index, now);
+          const duration = index === 0 ? 2660 : 5500;
+          if (now - (startedAt[index] ?? now) >= duration) {
+            completed[index] = true;
+            updateIllustration(index, now, true);
+          } else {
+            active = true;
+          }
+        }
+      }
+      if (active) frame.current = requestAnimationFrame(animate);
+    };
+
+    const schedule = () => {
+      if (!frame.current) frame.current = requestAnimationFrame(animate);
+    };
+
+    const start = (index: number, now: number) => {
+      if (startedAt[index] !== null || completed[index]) return;
+      startedAt[index] = now;
+      updateIllustration(index, now);
+      schedule();
+    };
+
+    const startVisiblePanels = () => {
+      const now = performance.now();
+      if (desktop.matches) {
+        if (visible[0] && visible[1]) {
+          start(0, now);
+          start(1, now);
+        }
+      } else {
+        visible.forEach((isVisible, index) => {
+          if (isVisible) start(index, now);
+        });
+      }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const index = Number((entry.target as HTMLElement).dataset.illustrationIndex);
+        visible[index] = entry.isIntersecting;
+        if (entry.isIntersecting && !desktop.matches) start(index, performance.now());
+        if (entry.isIntersecting && startedAt[index] !== null && !completed[index]) {
+          updateIllustration(index, performance.now());
+        }
+      });
+      startVisiblePanels();
+      if (!visible.some(Boolean)) stopFrame();
+      else schedule();
+    }, { threshold: 0.2 });
+
+    panels.forEach((panelRef) => {
+      const panel = panelRef.current;
+      if (panel) {
+        observer.observe(panel);
+        updateIllustration(Number(panel.dataset.illustrationIndex), 0);
+      }
+    });
+
+    const handleReducedMotion = () => {
+      if (!reducedMotion.matches) return;
+      stopFrame();
+      for (let index = 0; index < panels.length; index += 1) {
+        completed[index] = true;
+        updateIllustration(index, performance.now(), true);
+      }
+    };
+    const handleResize = () => startVisiblePanels();
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') stopFrame();
+      else if (visible.some(Boolean)) schedule();
+    };
+
+    reducedMotion.addEventListener('change', handleReducedMotion);
+    window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', handleVisibility);
+    handleReducedMotion();
+
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener('change', handleReducedMotion);
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      stopFrame();
+    };
+  }, [firstPanel, secondPanel]);
+  return [firstPanel, secondPanel];
 };
 
 const ComparisonCard: React.FC<{
@@ -72,7 +281,9 @@ const ComparisonCard: React.FC<{
   points: string[];
   note: string;
   structured: boolean;
-}> = ({ label, context, title, points, note, structured }) => (
+  illustrationIndex: number;
+  illustrationRef: React.Ref<HTMLDivElement>;
+}> = ({ label, context, title, points, note, structured, illustrationIndex, illustrationRef }) => (
   <article className={`comparison-card ${structured ? 'comparison-focused' : 'comparison-unfocused'}`}>
     <div className="comparison-content">
       <div className="comparison-labels">
@@ -81,7 +292,13 @@ const ComparisonCard: React.FC<{
       </div>
       <h3 className="comparison-title">{title}</h3>
       <div className={`comparison-visual ${structured ? 'comparison-visual-structured' : 'comparison-visual-unfocused'}`}>
-        <ComparisonIllustration structured={structured} />
+        <div
+          className="comparison-visual-content"
+          data-illustration-index={illustrationIndex}
+          ref={illustrationRef}
+        >
+          <ChallengeIllustration structured={structured} />
+        </div>
       </div>
       <ul className="comparison-points">
         {points.map((point) => (
@@ -99,6 +316,8 @@ const ComparisonCard: React.FC<{
 );
 
 export const About: React.FC = () => {
+  const illustrationPanels = useChallengeIllustrations();
+
   return (
     <section id="problem" className="py-24 bg-white border-t border-[#E5EAF0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,6 +341,8 @@ export const About: React.FC = () => {
             points={leftPoints}
             note="Effort matters. Direction makes it more purposeful."
             structured={false}
+            illustrationIndex={0}
+            illustrationRef={illustrationPanels[0]}
           />
           <ComparisonCard
             label="WITH AAGOI"
@@ -130,6 +351,8 @@ export const About: React.FC = () => {
             points={rightPoints}
             note="Relevance over volume. Progress with purpose."
             structured
+            illustrationIndex={1}
+            illustrationRef={illustrationPanels[1]}
           />
         </div>
       </div>
