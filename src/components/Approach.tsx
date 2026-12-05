@@ -137,7 +137,7 @@ const services: Service[] = [
     num: '04',
     title: 'Career Search Coordination',
     description:
-      'We organise opportunities, contacts and follow-ups, prepare tailored resumes for client-approved vacancies, and provide profile and application support where relevant.',
+      'We research relevant opportunities, identify hiring contacts, coordinate outreach and follow-ups, tailor resumes to individual job descriptions, and provide personalised profile and application support throughout your career search.',
     note: 'An organised search. A clearer path forward.',
     kind: 'coordination',
     Icon: Workflow,
