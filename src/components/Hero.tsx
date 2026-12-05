@@ -59,17 +59,12 @@ export const Hero: React.FC = () => {
 
             {/* Supporting copy */}
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-4">
-              Personalised career support for experienced professionals ready to make their next move.
+              Personalised career support to help experienced professionals plan, prepare and pursue their next career move.
             </p>
 
             {/* Eligibility line */}
             <p className="text-base sm:text-lg font-medium text-slate-200 leading-relaxed max-w-xl">
               For professionals with 5+ years of total professional work experience.
-            </p>
-
-            {/* Subheading below eligibility line */}
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl mb-8">
-              From experienced specialists and managers to senior leaders, including professionals with 15+ years of experience.
             </p>
 
             {/* Trust indicators (2 chips: no upfront payment & personalised human support) */}
@@ -110,8 +105,8 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Supporting note at bottom of hero */}
-            <p className="mt-6 text-xs sm:text-sm text-slate-300">
-              Aagoi is opening applications for its personalised career-support service while continuing to develop its broader career-technology ecosystem.
+            <p className="hero-development-note mt-5 text-xs sm:text-sm text-slate-300">
+              Our career-support service is open for early access as we develop our broader career-technology ecosystem.
             </p>
           </div>
 

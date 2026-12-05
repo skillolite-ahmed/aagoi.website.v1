@@ -110,7 +110,7 @@ const services: Service[] = [
     num: '01',
     title: 'Opportunity Research',
     description:
-      'We actively research job opportunities aligned with your experience, career goals, preferences and target roles focusing on relevance rather than simply collecting vacancies.',
+      'We research relevant job opportunities based on your experience, career goals, preferences and target roles.',
     note: 'Relevant opportunities, thoughtfully identified.',
     kind: 'opportunity',
     Icon: Search,
@@ -119,7 +119,7 @@ const services: Service[] = [
     num: '02',
     title: 'Company & Contact Discovery',
     description:
-      'Beyond job listings, we explore suitable companies and identify relevant HR professionals, recruiters and potential referral connections to help you approach opportunities more strategically.',
+      'We identify suitable companies, relevant HR professionals, recruiters and potential referral connections to support a more targeted search.',
     note: 'Know where to look and whom to approach.',
     kind: 'discovery',
     Icon: Network,
@@ -128,7 +128,7 @@ const services: Service[] = [
     num: '03',
     title: 'Personalised Outreach Preparation',
     description:
-      'We prepare tailored outreach messages based on the opportunity and contact. You receive ready-to-use messages to review and send through your own professional accounts.',
+      'We prepare personalised outreach and follow-up messages for you to review and send through your own professional accounts.',
     note: 'The groundwork prepared. The connection remains yours.',
     kind: 'outreach',
     Icon: MessageSquare,
@@ -137,7 +137,7 @@ const services: Service[] = [
     num: '04',
     title: 'Career Search Coordination',
     description:
-      'We organise opportunities, contacts, outreach progress and follow-up actions, while providing profile, resume and application support where relevant throughout your career search.',
+      'We organise opportunities, contacts and follow-ups, prepare tailored resumes for client-approved vacancies, and provide profile and application support where relevant.',
     note: 'An organised search. A clearer path forward.',
     kind: 'coordination',
     Icon: Workflow,
@@ -180,7 +180,7 @@ export const Approach: React.FC = () => {
             We Do the Groundwork. You Take the Next Step.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            Aagoi takes care of the time-consuming groundwork behind your career move from researching relevant opportunities and companies to identifying professional contacts and preparing personalised outreach. We bring the research, preparation and coordination together, so you can focus on reviewing opportunities, building connections and moving forward.
+            We handle the research, preparation and coordination behind your career search, so you can focus on the opportunities that matter.
           </p>
         </div>
 

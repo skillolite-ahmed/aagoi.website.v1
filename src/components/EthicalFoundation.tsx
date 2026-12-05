@@ -12,7 +12,7 @@ export const EthicalFoundation: React.FC = () => {
   return (
     <section id="ethics" className="py-20 bg-[#17A6A0]/[0.06] border-t border-[#E5EAF0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="ethics-panel max-w-3xl mx-auto text-center space-y-6">
+        <div className="ethics-panel max-w-3xl mx-auto text-center space-y-4 sm:space-y-5">
           {/* Thin teal rule above heading */}
           <div className="w-12 h-0.5 bg-[#17A6A0] mx-auto mb-6" aria-hidden="true" />
 
@@ -28,7 +28,7 @@ export const EthicalFoundation: React.FC = () => {
 
           {/* Paragraph 2 */}
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            These principles guide our business decisions, operations, partnerships and the solutions we build. We believe that trust, responsibility and integrity are fundamental to building something meaningful and lasting.
+            These principles guide our business decisions, operations, partnerships and the solutions we build.
           </p>
 
           <ul className="ethics-principles" aria-label="Aagoi's guiding principles">

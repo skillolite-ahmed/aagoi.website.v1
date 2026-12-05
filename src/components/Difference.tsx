@@ -38,7 +38,7 @@ export const Difference: React.FC = () => {
               What Makes Aagoi Different?
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-xl">
-              We go beyond conventional job-search approaches by connecting intelligent technology, strategic guidance and human understanding. Our focus is on relevance over volume, meaningful progress over random applications and long-term professional growth.
+              We combine intelligent technology, strategic guidance and human understanding to support a more considered career search, with a focus on relevant opportunities and long-term professional growth.
             </p>
           </div>
 

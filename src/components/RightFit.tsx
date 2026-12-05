@@ -8,12 +8,12 @@ const fitCards = [
     icon: Check,
     pointIcon: CheckCircle2,
     points: [
-      'You have 5+ years of professional work experience.',
+      'You have 5+ years of total professional work experience.',
       'You are planning your next career move and are ready to take the necessary steps.',
-      'You want a structured and focused approach rather than randomly applying to jobs.',
-      'You value relevant opportunities over a high volume of applications.',
-      'You can dedicate a few minutes each working day to reviewing opportunities and taking necessary actions.',
-      'You are open to personalised support, consistent coordination and a collaborative job-search process.',
+      'You prefer a structured, focused career search.',
+      'You value relevance over application volume.',
+      'You can spare a few minutes each working day to review opportunities and act when needed.',
+      'You value personalised support, consistent coordination and collaboration.',
     ],
   },
   {
@@ -22,11 +22,11 @@ const fitCards = [
     icon: X,
     pointIcon: XCircle,
     points: [
-      'You are exploring career options but are not yet ready to take meaningful steps towards your next career move.',
+      'You are not yet ready to take meaningful career steps.',
       'You expect someone to apply to hundreds of jobs on your behalf.',
-      'You are looking for shortcuts, instant results or guaranteed employment.',
-      'You are unwilling to review relevant vacancies, approve opportunities or participate in the process.',
-      'You are not ready to invest time and consistency in your job search.',
+      'You expect shortcuts, instant results or guaranteed employment.',
+      'You do not wish to review or approve opportunities or participate in the process.',
+      'You cannot commit time and consistent effort to your career search.',
     ],
   },
 ];
@@ -40,7 +40,7 @@ export const RightFit: React.FC = () => (
           Is Aagoi the <span className="right-fit-highlight">Right Fit</span> for You?
         </h2>
         <p className="right-fit-subtitle">
-          We work best with experienced professionals who are serious about their next career move and willing to take an active role in a structured job search.
+          For experienced professionals ready to plan their next career move and take an active role in the process.
         </p>
       </header>
 
@@ -85,10 +85,7 @@ export const RightFit: React.FC = () => (
         </p>
         <div className="right-fit-closing-copy">
           <p>
-            We believe an effective career move requires more than sending applications. It requires direction, research, preparation and consistent action.
-          </p>
-          <p>
-            Our approach is designed for professionals who are ready to participate in that process.
+            An effective career move requires direction, research, preparation and consistent action. Our approach is designed for professionals ready to participate in that process.
           </p>
         </div>
       </div>

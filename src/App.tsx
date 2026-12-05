@@ -46,24 +46,38 @@ export const App: React.FC = () => {
     }
 
     const revealTargets = document.querySelectorAll(
-      'main > section:not(#home) h2, .service-card, .audience-card, .right-fit-card, .participation-card, .payment-card, .application-card, .contact-card',
+      [
+        'main > section:not(#home) h2',
+        '#problem .comparison-heading > p',
+        '.comparison-card',
+        '#approach > div > div:first-child > p',
+        '.service-card',
+        '#values > div > div:first-child > p',
+        '.process-card',
+        '.process-mobile > div',
+        '#difference .difference-copy > p',
+        '#audience > div > div:first-child > p',
+        '.audience-card',
+        '#right-fit .right-fit-subtitle',
+        '.right-fit-card',
+        '#early-access > div > div:first-child > p',
+        '.collaboration-overview',
+        '.participation-card',
+        '.commitment-panel',
+        '.payment-journey-header',
+        '.payment-card',
+        '.payment-trust-area',
+        '.application-panel > p',
+        '.application-card',
+        '#contact > div > div:first-child > p',
+        '.contact-card',
+        '.ethics-panel > p',
+        '.ethics-principles',
+      ].join(', '),
     );
 
-    const observer = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target.matches(motionSectionSelector)) {
-          const wasPaused = entry.target.classList.contains('motion-paused');
-          const shouldPause = !entry.isIntersecting || (
-            wasPaused ? entry.intersectionRatio < 0.02 : entry.intersectionRatio <= 0.005
-          );
-          entry.target.classList.toggle(
-            'motion-paused',
-            shouldPause,
-          );
-          synchronizeSvgMotion(entry.target);
-          continue;
-        }
-
         if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
           entry.target.classList.add('entered');
         } else if (!entry.isIntersecting) {
@@ -72,15 +86,27 @@ export const App: React.FC = () => {
       }
     }, { threshold: [0, 0.005, 0.02, 0.12] });
 
+    const motionObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const wasPaused = entry.target.classList.contains('motion-paused');
+        const shouldPause = !entry.isIntersecting || (
+          wasPaused ? entry.intersectionRatio < 0.02 : entry.intersectionRatio <= 0.005
+        );
+        entry.target.classList.toggle('motion-paused', shouldPause);
+        synchronizeSvgMotion(entry.target);
+      }
+    }, { threshold: [0.005, 0.02] });
+
     for (const section of motionSections) {
       section.classList.add('motion-paused');
       synchronizeSvgMotion(section);
-      observer.observe(section);
+      motionObserver.observe(section);
     }
-    revealTargets.forEach((element) => observer.observe(element));
+    revealTargets.forEach((element) => revealObserver.observe(element));
 
     return () => {
-      observer.disconnect();
+      motionObserver.disconnect();
+      revealObserver.disconnect();
       document.removeEventListener('visibilitychange', updateDocumentMotion);
       reducedMotion.removeEventListener('change', updateDocumentMotion);
       document.documentElement.classList.remove('is-document-hidden');

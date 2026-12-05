@@ -7,7 +7,7 @@ const steps = [
     icon: Compass,
     title: 'Understand Your Career Direction',
     description:
-      'We learn about your professional experience, strengths, career ambitions, preferred roles, expectations and constraints to establish a clear direction for your search.',
+      'We understand your experience, strengths, career goals, preferred roles and constraints to establish a clear search direction.',
     detail: 'Your goals shape the search.',
   },
   {
@@ -15,7 +15,7 @@ const steps = [
     icon: Search,
     title: 'Research & Prepare',
     description:
-      'We research relevant job openings and companies, identify potential HR, recruiter and referral contacts, and prepare personalised outreach messages and follow-ups. Opportunities and prepared next steps are organised for your review.',
+      'We research relevant opportunities, identify contacts and prepare tailored outreach and application materials for your review.',
     detail: 'We prepare the groundwork. You review what matters.',
   },
   {
@@ -23,7 +23,7 @@ const steps = [
     icon: MessagesSquare,
     title: 'Take the Next Step Together',
     description:
-      'You review opportunities, send prepared messages through your own accounts, engage with contacts, share feedback and take part in agreed next steps. We continue coordinating and supporting your progress as your search evolves.',
+      'You approve relevant vacancies, connect and apply through your own accounts, and share feedback. We continue coordinating and supporting your progress.',
     detail: 'Aagoi handles the groundwork. You remain in control.',
   },
 ];
@@ -51,7 +51,7 @@ export const Values: React.FC = () => {
             Research. Preparation. Progress.
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            A structured career-support process where Aagoi handles the groundwork, you take the next step, and both sides work together towards your career goals.
+            Aagoi handles the groundwork while you remain actively involved in your career decisions.
           </p>
         </div>
 
