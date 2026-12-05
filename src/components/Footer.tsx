@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
               {siteConfig.tagline}
             </p>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Personalised career support for experienced professionals — combining human guidance, structured opportunity research and coordinated execution.
+              Personalised career support for experienced professionals.
             </p>
             <div className="pt-2 text-xs text-[#3DCCC7] font-medium">
               Progress with Purpose. Built on Trust.
@@ -50,11 +50,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#payment-model" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
-                  Payment Model
-                </a>
-              </li>
-              <li>
                 <a href="#difference" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
                   What Makes Us Different
                 </a>
@@ -65,13 +60,23 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href="#right-fit" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
+                  Right Fit
+                </a>
+              </li>
+              <li>
                 <a href="#early-access" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
-                  Participation &amp; Trust
+                  How We Work Together
+                </a>
+              </li>
+              <li>
+                <a href="#payment-model" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
+                  Payment Model
                 </a>
               </li>
               <li>
                 <a href="#ethics" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
-                  Our Ethical Foundation
+                  Our Principles
                 </a>
               </li>
               <li>
@@ -85,7 +90,7 @@ export const Footer: React.FC = () => {
           {/* Dedicated Enquiries & Verified Contacts */}
           <div className="lg:col-span-4 space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-              Direct Enquiry Pathways
+              Connect With Us
             </h4>
             <div className="space-y-2.5">
               <a
@@ -133,7 +138,7 @@ export const Footer: React.FC = () => {
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </div>
           <div className="text-center sm:text-right text-slate-400">
-            Our values are rooted in principles. Our doors are open to everyone.
+            Our values are rooted in Islamic principles, while our services and vision are open to everyone, regardless of background or belief.
           </div>
         </div>
       </div>

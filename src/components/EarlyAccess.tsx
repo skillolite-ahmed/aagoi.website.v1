@@ -21,22 +21,22 @@ const participationPoints = [
   {
     icon: CheckSquare,
     title: 'Review Opportunities',
-    description: 'Review the opportunities we share and let us know which ones align with your goals.',
+    description: 'Review and approve opportunities that align with your goals.',
   },
   {
     icon: MessageCircle,
     title: 'Share Feedback',
-    description: 'Your feedback helps us refine our search and focus on what matters to you.',
+    description: 'Share feedback and updates so we can refine your search.',
   },
   {
     icon: Bell,
     title: 'Stay Connected',
-    description: 'Keep in touch through WhatsApp for important updates, discussions and next steps.',
+    description: 'Stay connected through WhatsApp for updates and next steps.',
   },
   {
     icon: Lock,
     title: 'Keep Your Information Updated',
-    description: 'Share accurate information and let us know about relevant changes to your experience, preferences or career goals.',
+    description: 'Keep your experience, preferences and career goals accurate and up to date.',
   },
 ];
 
@@ -45,21 +45,21 @@ const applicationSteps = [
     num: '01',
     title: 'Submit Application',
     description:
-      'Complete a short application to introduce your professional background, experience and career goals.',
+      'Share your professional background, experience and career goals through our application form.',
     icon: FileText,
   },
   {
     num: '02',
     title: 'Personal Discussion',
     description:
-      'Our team reviews your application and contacts you personally through WhatsApp to understand your goals, explain the service, clarify participation expectations and discuss payment terms.',
+      'We review your application and connect via WhatsApp to discuss your goals, our service, participation expectations and payment terms.',
     icon: MessageSquare,
   },
   {
     num: '03',
     title: 'Detailed Assessment & Onboarding',
     description:
-      'If you decide to proceed, we privately share a detailed career assessment. After reviewing your profile and confirming alignment, we move forward with onboarding where appropriate.',
+      'If you decide to proceed, we privately share a detailed career assessment. Onboarding follows where your profile and goals align with our service.',
     icon: Sparkles,
   },
 ];
@@ -68,7 +68,7 @@ const paymentMilestones = [
   {
     number: '01',
     title: 'No Upfront Payment',
-    description: 'No payment is required to begin. We evaluate and initiate your career support without upfront commitments.',
+    description: 'No payment is required to begin your career support.',
     icon: ShieldCheck,
     summary: '₹0',
     summaryLabel: 'Upfront payment only',
@@ -106,7 +106,7 @@ export const EarlyAccess: React.FC = () => {
               A partnership built around your goals.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-              Aagoi takes care of the research, preparation and coordination. Your involvement helps us keep the search aligned with your goals and move forward when relevant opportunities arise.
+              We handle the groundwork. Your involvement keeps the search aligned with your goals and helps us act on relevant opportunities.
             </p>
           </div>
 
@@ -123,7 +123,7 @@ export const EarlyAccess: React.FC = () => {
               <span className="collaboration-icon"><UserCheck size={20} aria-hidden="true" /></span>
               <div>
                 <h3>Your participation</h3>
-                <p>Review opportunities, share feedback and respond when action is needed</p>
+                <p>Review, approve and act on opportunities through your own accounts.</p>
               </div>
             </div>
           </div>
@@ -161,10 +161,11 @@ export const EarlyAccess: React.FC = () => {
               </div>
               <div className="space-y-2">
                 <h4 className="text-lg font-bold text-[#152D46]">
-                  A Little Involvement. A More Focused Career Move.
+                  Your Daily Involvement
                 </h4>
                 <p className="text-sm sm:text-base text-[#526477] leading-relaxed">
-                  Your involvement is designed to fit around your existing professional commitments. Simply review relevant updates, share feedback and respond when action is needed. A few minutes on most working days can help keep things moving, although the time required may vary depending on opportunities and ongoing discussions.
+                  A few minutes on most working days.
+                  {' '}Review updates, share feedback and act when needed. The time required may vary depending on opportunities and ongoing discussions.
                 </p>
               </div>
             </div>
@@ -186,7 +187,7 @@ export const EarlyAccess: React.FC = () => {
               <span className="payment-journey-eyebrow">A clear, milestone-based approach</span>
               <h3 id="payment-journey-title">Transparent, Outcome-Aligned Payment Model</h3>
               <p>
-                We believe professional trust begins with clear, honest terms. Our payment structure is aligned with real milestones rather than speculative upfront costs:
+                Our fees are linked to agreed milestones, with no upfront payment to begin.
               </p>
             </header>
 
@@ -231,10 +232,10 @@ export const EarlyAccess: React.FC = () => {
               </div>
               <div className="payment-trust-copy">
                 <p>
-                  <strong>Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers, and applicable exceptions are explained and agreed upon before you decide to join.
+                  <strong>Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers and applicable exceptions are explained and agreed upon before you decide to join.
                 </p>
                 <p>
-                  <strong>Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
+                  <strong>Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers or specific hiring outcomes. We provide structured career support, profile positioning and personalised guidance.
                 </p>
               </div>
             </aside>
@@ -259,11 +260,11 @@ export const EarlyAccess: React.FC = () => {
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight mb-6 relative z-10">
-              Ready to approach your next career move differently?
+              Ready for Your Next Career Move?
             </h2>
 
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-2xl mx-auto mb-12 relative z-10">
-              Introduce yourself through Aagoi&apos;s career-support application. Our team reviews each application individually and connects personally via WhatsApp to understand your career goals, explain how our support works, and discuss expectations before you decide to proceed.
+              Tell us about your career goals. We&apos;ll review your application and connect with you personally to discuss how we can help.
             </p>
 
             {/* Three-step application flow */}
@@ -315,7 +316,7 @@ export const EarlyAccess: React.FC = () => {
             <div className="relative z-10 mt-10 pt-8 border-t border-[#E5EAF0] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-[#526477] text-center">
               <div className="flex items-center justify-center gap-2">
                 <Clock className="w-4 h-4 text-[#17A6A0]" />
-                <span>A Few Minutes Each Working Day</span>
+                <span>A Few Minutes on Most Working Days</span>
               </div>
               <div className="flex items-center justify-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#1686D9]" />

@@ -7,11 +7,10 @@ const categories = [
     title: 'Experienced Professionals & Specialists',
     subtitle: 'Career Direction',
     description:
-      'For professionals with established experience who want a clearer, more focused approach to their next career move.',
+      'For experienced professionals seeking a more focused career move.',
     points: [
-      'Established professional experience.',
-      'Seeking stronger alignment with career goals.',
-      'Ready for a structured, supported approach.',
+      'Opportunities aligned with your expertise.',
+      'Structured support for your next step.',
     ],
   },
   {
@@ -19,11 +18,10 @@ const categories = [
     title: 'Managers & Senior Managers',
     subtitle: 'Strategic Career Moves',
     description:
-      'For professionals leading teams or functions and considering their next level of responsibility or a strategic career move.',
+      'For managers considering greater responsibilities or new career opportunities.',
     points: [
-      'Experience managing teams or responsibilities.',
-      'Considering leadership or functional opportunities.',
-      'Seeking a more considered career transition.',
+      'Leadership and functional opportunities.',
+      'Support for a considered career transition.',
     ],
   },
   {
@@ -31,11 +29,10 @@ const categories = [
     title: 'Functional Heads & Business Leaders',
     subtitle: 'Senior-Level Direction',
     description:
-      'For senior professionals considering leadership opportunities or a new professional direction at the next stage of their careers.',
+      'For senior professionals exploring leadership opportunities or a new career direction.',
     points: [
-      'Evaluating senior-level opportunities.',
-      'Aligning experience with leadership goals.',
-      'Seeking personalised, considered support.',
+      'Relevant senior-level opportunities.',
+      'Personalised support aligned with leadership goals.',
     ],
   },
 ];
@@ -53,7 +50,7 @@ export const Audience: React.FC = () => {
             Career Support for Experienced Professionals.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            Aagoi&apos;s personalised career support is designed for professionals with 5+ years of total professional work experience who are ready to take a more considered approach to their next career move.
+            Personalised career support for professionals with 5+ years of total professional work experience.
           </p>
         </div>
 
@@ -105,7 +102,7 @@ export const Audience: React.FC = () => {
               Who Is Eligible?
             </h4>
             <p className="text-sm text-[#526477] leading-relaxed">
-              Aagoi&apos;s current personalised career-support service is for professionals with 5+ years of total professional work experience. This includes experienced specialists, managers and senior leaders, including those with 15+ years of experience.
+              Professionals with at least 5 years of total professional work experience, including those with 15+ years of experience.
             </p>
           </div>
         </div>

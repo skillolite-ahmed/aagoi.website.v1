@@ -4,13 +4,13 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 const leftPoints = [
   'Applying across platforms without a clear focus.',
   'Spending time on opportunities that may not fit your experience.',
-  'Managing disconnected steps without a consistent plan.',
+  'Managing disconnected steps without a clear plan.',
 ];
 
 const rightPoints = [
   'Opportunities considered against your experience and career goals.',
-  'A clearer basis for deciding which opportunities to pursue.',
-  'Personalised guidance and coordinated support as you move forward.',
+  'Clearer decisions about which opportunities to pursue.',
+  'Personalised guidance and coordinated support.',
 ];
 
 const illustrationDocuments = {
@@ -326,10 +326,10 @@ export const About: React.FC = () => {
             The Challenge
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight">
-            More Applications Do Not Always Mean Better Opportunities.
+            More Applications Don&apos;t Always Mean Better Opportunities.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            A job search can become a cycle of activity without clear direction. Aagoi helps bring greater relevance, structure and personal support to your next career move.
+            A focused career search starts with relevant opportunities, clear direction and the right support.
           </p>
         </div>
 
