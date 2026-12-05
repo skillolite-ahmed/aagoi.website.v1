@@ -113,44 +113,44 @@ export const App: React.FC = () => {
     };
   }, []);
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#152D46] selection:bg-[#1269A8] selection:text-white">
-      {/* 1. Navigation */}
+    <div className="obsidian-app-shell min-h-screen flex flex-col selection:bg-[#1269A8] selection:text-white">
+      {/* Navigation */}
       <Navbar />
 
-      {/* Main Page Flow */}
+      {/* Main page flow */}
       <main id="main-content" className="flex-1">
-        {/* 2. Hero (Navy) */}
+        {/* Hero (preserved gradient) */}
         <Hero />
 
-        {/* 3. The Challenge (White) */}
+        {/* The Challenge (Midnight to Obsidian) */}
         <About />
 
-        {/* 4. Our Services (Off-white) */}
+        {/* Our Services (Deep Sapphire) */}
         <Approach />
 
-        {/* 5. The Process (Navy) */}
+        {/* The Process (Sapphire to Ocean Obsidian) */}
         <Values />
 
-        {/* 6. What Makes Aagoi Different? (White) */}
+        {/* What Makes Aagoi Different? (Obsidian) */}
         <Difference />
 
-        {/* 7. Who We Help (Off-white) */}
+        {/* Who We Help (Deep Sapphire) */}
         <Audience />
 
         {/* 8. Right Fit */}
         <RightFit />
 
-        {/* 9. Participation & Trust (White) and Final Application CTA (Off-white) */}
+        {/* Participation & Trust (Ocean Obsidian) and Final Application CTA (Midnight) */}
         <EarlyAccess />
 
-        {/* 10. Contact (White) */}
+        {/* Contact (Obsidian) */}
         <Contact />
 
-        {/* 11. Our Ethical Foundation (Light Teal Tint) */}
+        {/* Our Ethical Foundation (Deep Ocean Obsidian) */}
         <EthicalFoundation />
       </main>
 
-      {/* 12. Footer (Navy) */}
+      {/* Footer (Obsidian) */}
       <Footer />
     </div>
   );

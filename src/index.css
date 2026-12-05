@@ -55,6 +55,25 @@ h1, h2, h3, h4, h5, h6 {
   --brand-midnight: #0b1929;
   --brand-blue: #1269a8;
   --brand-teal: #17a6a0;
+  --obsidian-primary: #080f1b;
+  --obsidian-midnight: #0b1929;
+  --obsidian-sapphire: #0d1b2b;
+  --obsidian-ocean: #0b1c24;
+  --obsidian-metallic: #20394c;
+  --obsidian-metallic-highlight: #294458;
+  --obsidian-card-surface: #1b3042;
+  --obsidian-card-deep: #122434;
+  --obsidian-sapphire-light: #193d57;
+  --obsidian-ocean-light: #103941;
+  --obsidian-border: #3b5065;
+  --obsidian-border-refined: #49657b;
+  --obsidian-accent-blue: #60aade;
+  --obsidian-accent-teal: #3dccc7;
+  --obsidian-text-primary: #f8fafc;
+  --obsidian-text-body: #d5e2ee;
+  --obsidian-text-support: #bccddd;
+  --obsidian-card-gradient: linear-gradient(145deg, #294458 0%, #1b3042 40%, #122434 100%);
+  --obsidian-card-gradient-secondary: linear-gradient(145deg, #20394c 0%, #122434 100%);
   --ink-muted: #526477;
   --line: #dce6ef;
   --surface: #f7f9fc;
@@ -790,4 +809,550 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
   :is(.service-card,.audience-card,.comparison-card,.participation-card,.application-card,.payment-journey .payment-card,.contact-card,.process-card,.process-mobile > div).entered:nth-child(2) { animation-delay:40ms; }
   :is(.service-card,.audience-card,.comparison-card,.participation-card,.application-card,.payment-journey .payment-card,.contact-card,.process-card,.process-mobile > div).entered:nth-child(3) { animation-delay:80ms; }
   :is(.service-card,.audience-card,.comparison-card,.participation-card,.application-card,.payment-journey .payment-card,.contact-card,.process-card,.process-mobile > div).entered:nth-child(4) { animation-delay:120ms; }
+}
+
+/* Obsidian Signature — surface-only theme layer; illustration and motion rules stay intact. */
+html,
+body {
+  background-color: var(--obsidian-primary);
+  color: var(--obsidian-text-body);
+}
+
+html {
+  color: var(--obsidian-text-body);
+}
+
+.obsidian-app-shell,
+main {
+  color: var(--obsidian-text-body);
+  background: var(--obsidian-primary);
+}
+
+#problem {
+  border-top-color: var(--obsidian-border);
+  background: linear-gradient(180deg, var(--obsidian-midnight) 0%, var(--obsidian-primary) 100%);
+}
+
+#problem .comparison-heading > div:first-child,
+#approach > div > div:first-child > div,
+#difference .difference-copy > div:first-child,
+#audience > div > div:first-child > div,
+#early-access > div > div:first-child > div,
+#contact > div > div:first-child > div {
+  border: 1px solid rgb(96 170 222 / 20%);
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 10%);
+}
+
+#problem .comparison-heading h2,
+#approach h2,
+#difference .difference-copy h2,
+#audience h2,
+#early-access h2,
+#contact h2 {
+  color: var(--obsidian-text-primary);
+}
+
+#problem .comparison-heading p,
+#approach > div > div:first-child > p,
+#difference .difference-copy > p,
+#audience > div > div:first-child > p,
+#early-access > div > div:first-child > p,
+#contact > div > div:first-child > p {
+  color: var(--obsidian-text-support);
+}
+
+#problem .comparison-card,
+#approach .service-card,
+.audience-card,
+.eligibility-banner,
+.participation-card,
+.collaboration-overview,
+.contact-card {
+  border-color: var(--obsidian-border);
+  background: var(--obsidian-card-gradient);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%);
+}
+
+#problem .comparison-card {
+  color: var(--obsidian-text-body);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+#problem .comparison-card .comparison-label,
+#problem .comparison-card .comparison-context {
+  color: var(--obsidian-text-support);
+}
+
+#problem .comparison-card.comparison-focused .comparison-label,
+#problem .comparison-card.comparison-focused .comparison-context {
+  color: var(--obsidian-accent-blue);
+}
+
+#problem .comparison-card .comparison-title,
+#approach .service-title,
+.audience-card h3,
+.eligibility-banner h4,
+.participation-card h4,
+.collaboration-side h3,
+.contact-card h3 {
+  color: var(--obsidian-text-primary);
+}
+
+#problem .comparison-card .comparison-points li,
+#problem .comparison-card .comparison-note,
+#approach .service-description,
+.audience-card p,
+.audience-card .flex.items-start,
+.eligibility-banner p,
+.participation-card p,
+.collaboration-side p,
+.contact-card p,
+.contact-card > div > span {
+  color: var(--obsidian-text-body);
+}
+
+#problem .comparison-card .comparison-note {
+  border-top-color: var(--obsidian-border);
+}
+
+#problem .comparison-card.comparison-focused .comparison-note {
+  color: var(--obsidian-accent-blue);
+}
+
+#problem .comparison-point-neutral {
+  color: var(--obsidian-text-support);
+}
+
+#problem .comparison-point-positive,
+#approach .service-note,
+.audience-card > div:first-child > span {
+  color: var(--obsidian-accent-teal);
+}
+
+#problem .comparison-focused {
+  border-color: rgb(61 204 199 / 45%);
+}
+
+#approach {
+  border-top-color: var(--obsidian-border);
+  background: radial-gradient(ellipse at 90% 20%, rgb(25 61 87 / 35%), transparent 65%), var(--obsidian-sapphire);
+}
+
+#approach .service-card {
+  border-color: var(--obsidian-border);
+}
+
+#approach .service-top .service-icon {
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 14%);
+}
+
+#approach .service-number {
+  color: var(--obsidian-text-support);
+}
+
+#approach .service-footer {
+  border-top-color: var(--obsidian-border);
+}
+
+#values {
+  background: linear-gradient(180deg, var(--obsidian-sapphire) 0%, var(--obsidian-ocean) 100%);
+}
+
+#values .process-card {
+  background: linear-gradient(180deg, transparent 0 28px, rgb(255 255 255 / 5%) 28px);
+}
+
+#values .process-card > div:first-child {
+  background: var(--obsidian-sapphire);
+  box-shadow: 0 0 0 6px var(--obsidian-sapphire), 0 0 22px rgb(61 204 199 / 15%);
+}
+
+#values .process-mobile {
+  border-color: rgb(96 170 222 / 42%);
+}
+
+#values .process-mobile > div > h3 {
+  color: var(--obsidian-text-primary);
+}
+
+#values .process-mobile > div > p,
+#values > div > div:first-child > p {
+  color: var(--obsidian-text-body);
+}
+
+#values .process-mobile > div > div:last-child {
+  color: var(--obsidian-accent-blue);
+}
+
+#difference {
+  border-top-color: var(--obsidian-border);
+  background: radial-gradient(ellipse at 18% 0%, rgb(25 61 87 / 24%), transparent 58%), var(--obsidian-primary);
+}
+
+#difference .pillar-ecosystem {
+  border-color: var(--obsidian-border-refined);
+}
+
+#difference .pillar-node {
+  border-color: var(--obsidian-border-refined);
+  background: linear-gradient(145deg, var(--obsidian-metallic-highlight), var(--obsidian-card-deep));
+}
+
+#difference .pillar-node-icon {
+  border-color: rgb(96 170 222 / 35%);
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 12%);
+}
+
+#difference .pillar-node-human .pillar-node-icon {
+  border-color: rgb(61 204 199 / 35%);
+  color: var(--obsidian-accent-teal);
+  background: rgb(61 204 199 / 12%);
+}
+
+#audience {
+  border-top-color: var(--obsidian-border);
+  background: var(--obsidian-sapphire);
+}
+
+.audience-card {
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.audience-card-icon,
+.audience-card-2 .audience-card-icon,
+.audience-card-3 .audience-card-icon {
+  border-color: rgb(96 170 222 / 35%);
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 12%);
+}
+
+.audience-card-2 .audience-card-icon {
+  border-color: rgb(61 204 199 / 35%);
+  color: var(--obsidian-accent-teal);
+  background: rgb(61 204 199 / 12%);
+}
+
+.audience-card-3 .audience-card-icon {
+  border-color: var(--obsidian-border-refined);
+  color: var(--obsidian-text-support);
+  background: rgb(188 205 221 / 9%);
+}
+
+.audience-card .pt-6 {
+  border-top-color: var(--obsidian-border);
+}
+
+.eligibility-banner {
+  border-color: var(--obsidian-border-refined);
+  background: var(--obsidian-card-gradient-secondary);
+}
+
+.eligibility-mark {
+  border-color: var(--obsidian-accent-blue);
+  color: var(--obsidian-text-primary);
+  background: linear-gradient(145deg, #1269a8, #103d57);
+}
+
+#right-fit {
+  border-top-color: var(--obsidian-border);
+  background: var(--obsidian-midnight);
+}
+
+#early-access {
+  border-top-color: var(--obsidian-border);
+  background: var(--obsidian-ocean);
+}
+
+#early-access > div > div:first-child > p {
+  color: var(--obsidian-text-support);
+}
+
+.participation-card {
+  border-color: var(--obsidian-border);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.participation-card > div > div:first-child {
+  border-color: var(--obsidian-border-refined);
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 12%);
+  box-shadow: none;
+}
+
+.collaboration-overview {
+  border-color: var(--obsidian-border);
+  background: linear-gradient(115deg, var(--obsidian-metallic) 0%, var(--obsidian-card-surface) 52%, var(--obsidian-card-deep) 100%);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%);
+}
+
+.collaboration-icon {
+  border-color: var(--obsidian-border-refined);
+  color: var(--obsidian-accent-blue);
+  background: var(--obsidian-card-deep);
+}
+
+.collaboration-side-client .collaboration-icon {
+  border-color: rgb(61 204 199 / 40%);
+  color: var(--obsidian-accent-teal);
+  background: rgb(61 204 199 / 10%);
+}
+
+.collaboration-side h3 {
+  color: var(--obsidian-text-primary);
+}
+
+.collaboration-side p {
+  color: var(--obsidian-text-support);
+}
+
+.collaboration-connector {
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 12%);
+}
+
+.commitment-panel {
+  border-color: var(--obsidian-border-refined);
+  background: linear-gradient(110deg, var(--obsidian-metallic) 0%, var(--obsidian-card-surface) 52%, var(--obsidian-card-deep) 100%);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%);
+}
+
+.commitment-panel > .flex > div:first-child {
+  color: var(--obsidian-accent-teal);
+  background: rgb(61 204 199 / 12%);
+}
+
+.commitment-panel h4 {
+  color: var(--obsidian-text-primary);
+}
+
+.commitment-panel p {
+  color: var(--obsidian-text-body);
+}
+
+.payment-journey {
+  border-color: var(--obsidian-border-refined);
+  background: radial-gradient(ellipse at 8% 0%, #1d4564 0%, transparent 42%), radial-gradient(ellipse at 96% 100%, #12454b 0%, transparent 38%), linear-gradient(145deg, var(--obsidian-midnight), var(--obsidian-sapphire));
+}
+
+.payment-journey .payment-card {
+  border-color: var(--obsidian-border);
+  color: var(--obsidian-text-body);
+  background: var(--obsidian-card-gradient);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%);
+}
+
+.payment-card-icon {
+  border-color: var(--obsidian-border-refined);
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 12%);
+}
+
+.payment-card-stage {
+  color: var(--obsidian-accent-blue);
+}
+
+.payment-card-heading h4 {
+  color: var(--obsidian-text-primary);
+}
+
+.payment-card-summary {
+  border-color: var(--obsidian-border);
+  color: var(--obsidian-text-primary);
+  background: var(--obsidian-card-deep);
+}
+
+.payment-card-summary-upfront {
+  border-color: var(--obsidian-border-refined);
+  background: linear-gradient(115deg, #173b55, #1b3042);
+}
+
+.payment-card-summary-upfront .payment-card-summary-value {
+  color: var(--obsidian-accent-blue);
+}
+
+.payment-card-summary-label,
+.payment-journey .payment-card p {
+  color: var(--obsidian-text-body);
+}
+
+.payment-journey .payment-card:hover {
+  border-color: var(--obsidian-border-refined);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%), 0 18px 40px -28px rgb(96 170 222 / 45%);
+}
+
+.application-section {
+  border-top-color: var(--obsidian-border);
+  background: radial-gradient(ellipse at 12% 0%, rgb(25 61 87 / 32%), transparent 58%), var(--obsidian-midnight);
+}
+
+.application-panel {
+  border-color: var(--obsidian-border-refined);
+  background: radial-gradient(ellipse at 90% 0%, #26577b, transparent 65%), radial-gradient(ellipse at 0% 100%, #16464d, transparent 50%), var(--obsidian-midnight);
+}
+
+.application-panel > div:first-of-type + div {
+  border-color: rgb(96 170 222 / 25%);
+  color: var(--obsidian-text-support);
+  background: rgb(96 170 222 / 10%);
+}
+
+.application-panel > div:first-of-type + div .text-\[\#1269A8\] {
+  color: var(--obsidian-accent-blue);
+}
+
+.application-panel > div:first-of-type + div .text-\[\#1686D9\] {
+  color: var(--obsidian-accent-blue);
+}
+
+.application-card {
+  border-color: var(--obsidian-border);
+  background: linear-gradient(145deg, rgb(41 68 88 / 70%), rgb(18 36 52 / 88%));
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%);
+}
+
+.application-card h3 {
+  color: var(--obsidian-text-primary);
+}
+
+.application-card p {
+  color: var(--obsidian-text-body);
+}
+
+.application-panel > div:last-child {
+  border-top-color: var(--obsidian-border-refined);
+  color: var(--obsidian-text-support);
+}
+
+.application-panel > div:last-child svg:nth-of-type(1) {
+  color: var(--obsidian-accent-teal);
+}
+
+.application-panel > div:last-child svg:nth-of-type(2) {
+  color: var(--obsidian-accent-blue);
+}
+
+.application-panel > div:last-child svg:nth-of-type(3) {
+  color: var(--obsidian-accent-blue);
+}
+
+#contact {
+  border-top-color: var(--obsidian-border);
+  background: radial-gradient(ellipse at 88% 0%, rgb(25 61 87 / 20%), transparent 55%), var(--obsidian-primary);
+}
+
+.contact-card {
+  border-color: var(--obsidian-border);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.contact-card > div:first-child > div:first-child {
+  border: 1px solid var(--obsidian-border-refined);
+  color: var(--obsidian-accent-blue);
+  background: rgb(96 170 222 / 12%);
+}
+
+.contact-card:nth-child(2) > div:first-child > div:first-child {
+  border-color: rgb(61 204 199 / 40%);
+  color: var(--obsidian-accent-teal);
+  background: rgb(61 204 199 / 10%);
+}
+
+.contact-card > div:first-child > span {
+  color: var(--obsidian-text-support);
+}
+
+.contact-card h3 {
+  color: var(--obsidian-text-primary);
+}
+
+.contact-card:nth-child(1) h3 {
+  transition: color .2s ease;
+}
+
+.contact-card:nth-child(2) h3 {
+  transition: color .2s ease;
+}
+
+.contact-card p {
+  color: var(--obsidian-text-body);
+}
+
+.contact-card > div:last-child {
+  border-top-color: var(--obsidian-border);
+  color: var(--obsidian-accent-blue);
+}
+
+.contact-card:nth-child(2) > div:last-child {
+  color: var(--obsidian-accent-teal);
+}
+
+.contact-card:hover {
+  border-color: var(--obsidian-border-refined);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%), 0 18px 42px -28px rgb(96 170 222 / 32%);
+}
+
+.contact-card:nth-child(1):hover h3 {
+  color: var(--obsidian-accent-blue);
+}
+
+.contact-card:nth-child(2):hover h3 {
+  color: var(--obsidian-accent-teal);
+}
+
+#ethics {
+  border-top-color: var(--obsidian-border);
+  background: radial-gradient(ellipse at 80% 10%, rgb(23 166 160 / 12%), transparent 58%), var(--obsidian-ocean);
+}
+
+.ethics-panel {
+  border-color: var(--obsidian-border);
+  background: linear-gradient(145deg, var(--obsidian-metallic) 0%, var(--obsidian-card-surface) 48%, var(--obsidian-card-deep) 100%);
+  box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%);
+}
+
+.ethics-panel h2,
+.ethics-panel > div:last-child p {
+  color: var(--obsidian-text-primary);
+}
+
+.ethics-panel > p {
+  color: var(--obsidian-text-body);
+}
+
+.ethics-principles li {
+  border-color: var(--obsidian-border);
+  color: var(--obsidian-accent-blue);
+  background: var(--obsidian-card-deep);
+}
+
+.ethics-principles li svg {
+  color: var(--obsidian-accent-teal);
+}
+
+.ethics-principles + div {
+  border-top-color: var(--obsidian-border);
+}
+
+.site-footer {
+  border-top-color: var(--obsidian-border);
+  background: radial-gradient(ellipse at 0% 0%, rgb(25 61 87 / 38%), transparent 62%), var(--obsidian-primary);
+}
+
+main :where(a, button):focus-visible {
+  outline-color: var(--obsidian-accent-blue) !important;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #problem .comparison-card:hover,
+  #approach .service-card:hover,
+  .audience-card:hover,
+  .participation-card:hover,
+  .contact-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--obsidian-border-refined);
+    box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%), 0 18px 40px -28px rgb(96 170 222 / 34%);
+  }
 }
