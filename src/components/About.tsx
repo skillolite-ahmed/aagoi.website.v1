@@ -1,16 +1,34 @@
 import React, { useEffect, useRef } from 'react';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { BriefcaseBusiness, Building2, CheckCircle2, Compass, XCircle } from 'lucide-react';
 
 const leftPoints = [
-  'Applying across platforms without a clear focus.',
-  'Spending time on opportunities that may not fit your experience.',
-  'Managing disconnected steps without a clear plan.',
+  'Applying without sufficient company or role research.',
+  'Spending time on opportunities that may not align with your goals or values.',
+  'Managing the career search without coordinated support.',
 ];
 
 const rightPoints = [
-  'Opportunities considered against your experience and career goals.',
-  'Clearer decisions about which opportunities to pursue.',
-  'Personalised guidance and coordinated support.',
+  'Opportunities researched around your experience and career goals.',
+  'Company and role research informed by your halal employment preferences.',
+  'Strategic networking, personalised preparation and coordinated career support.',
+];
+
+const researchDimensions = [
+  {
+    icon: Compass,
+    title: 'Career Fit',
+    points: 'Technical experience · Career goals · Professional preferences',
+  },
+  {
+    icon: Building2,
+    title: 'Company Research',
+    points: 'Business activities · Revenue sources · Potential areas of concern',
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: 'Role Research',
+    points: 'Job responsibilities · Products and projects · Direct involvement',
+  },
 ];
 
 const illustrationDocuments = {
@@ -326,10 +344,10 @@ export const About: React.FC = () => {
             The Challenge
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight">
-            More Applications Don&apos;t Always Mean Better Opportunities.
+            Finding a Job Is One Thing. Finding the Right One Is Another.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            A focused career search starts with relevant opportunities, clear direction and the right support.
+            For professionals seeking halal employment, a career decision involves more than skills, salary and designation. It also involves understanding where you work and what your work contributes to.
           </p>
         </div>
 
@@ -347,13 +365,35 @@ export const About: React.FC = () => {
           <ComparisonCard
             label="WITH AAGOI"
             context="A MORE FOCUSED APPROACH"
-            title="Relevant. Considered. Supported."
+            title="Relevant. Researched. Purposefully prepared."
             points={rightPoints}
-            note="Relevance over volume. Progress with purpose."
+            note="Relevance. Values. Direction."
             structured
             illustrationIndex={1}
             illustrationRef={illustrationPanels[1]}
           />
+        </div>
+
+        <p className="challenge-disclosure">
+          Illustrative comparison only. Actual opportunity availability and screening outcomes vary.
+        </p>
+
+        <div className="research-dimensions">
+          <header className="research-dimensions-heading">
+            <span>Three dimensions of opportunity research</span>
+            <h3>Informed Career Decisions</h3>
+          </header>
+          <div className="research-dimensions-grid">
+            {researchDimensions.map(({ icon: Icon, title, points }, index) => (
+              <article className="research-dimension-card" key={title}>
+                <span className="research-dimension-number">0{index + 1}</span>
+                <span className="research-dimension-icon" aria-hidden="true"><Icon size={20} /></span>
+                <h4>{title}</h4>
+                <p>{points}</p>
+              </article>
+            ))}
+          </div>
+          <p className="research-dimensions-note">Research <span>·</span> Relevance <span>·</span> Values</p>
         </div>
       </div>
     </section>

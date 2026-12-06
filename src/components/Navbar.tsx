@@ -29,7 +29,7 @@ export const Navbar: React.FC = () => {
     const closeOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMobileMenuOpen(false);
     };
-    const desktop = window.matchMedia('(min-width: 1280px)');
+    const desktop = window.matchMedia('(min-width: 1680px)');
     const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
     document.addEventListener('keydown', closeOnEscape);
     document.addEventListener('pointerdown', closeOutside);
@@ -66,7 +66,7 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 xl:gap-2">
+          <nav aria-label="Main navigation" className="desktop-navigation">
             {siteConfig.navItems.map((item) => (
               <a
                 key={item.label}
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Primary CTA Button */}
-          <div className="hidden xl:flex items-center">
+          <div className="desktop-cta">
             <a
               href={siteConfig.forms.client}
               target="_blank"
@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex xl:hidden">
+          <div className="mobile-menu-control">
             <button
               type="button"
               ref={menuButton}
@@ -111,18 +111,19 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-drawer xl:hidden bg-white border-b border-[#E5EAF0] shadow-lg">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-drawer bg-white border-b border-[#E5EAF0] shadow-lg">
           <div className="px-4 pt-3 pb-6 space-y-2">
             {siteConfig.navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-current={active === item.href ? 'location' : undefined}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#152D46] hover:bg-[#F7F9FC] hover:text-[#1269A8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
-              >
-                {item.label}
-              </a>
+              <React.Fragment key={item.label}>
+                <a
+                  href={item.href}
+                  aria-current={active === item.href ? 'location' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#152D46] hover:bg-[#F7F9FC] hover:text-[#1269A8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
+                >
+                  {item.label}
+                </a>
+              </React.Fragment>
             ))}
             <div className="pt-4 border-t border-[#E5EAF0] mt-3">
               <a

@@ -1,10 +1,10 @@
 import React from 'react';
-import { Compass, Cpu, HeartHandshake } from 'lucide-react';
+import { Compass, Search, HeartHandshake } from 'lucide-react';
 
 const pillars = [
   {
-    title: 'Intelligent Technology',
-    icon: Cpu,
+    title: 'Halal Career Research',
+    icon: Search,
     className: 'pillar-node-tech',
   },
   {
@@ -13,7 +13,7 @@ const pillars = [
     className: 'pillar-node-guidance',
   },
   {
-    title: 'Human Understanding',
+    title: 'Personalised Human Support',
     icon: HeartHandshake,
     className: 'pillar-node-human',
   },
@@ -35,10 +35,10 @@ export const Difference: React.FC = () => {
               The Difference
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight">
-              What Makes Aagoi Different?
+              More Than a Conventional Job Search.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-xl">
-              We combine intelligent technology, strategic guidance and human understanding to support a more considered career search, with a focus on relevant opportunities and long-term professional growth.
+              We bring together halal-focused research, strategic career guidance and personalised human support to help professionals pursue opportunities that align with their experience, ambitions and values.
             </p>
           </div>
 

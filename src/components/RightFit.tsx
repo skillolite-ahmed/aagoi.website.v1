@@ -9,11 +9,12 @@ const fitCards = [
     pointIcon: CheckCircle2,
     points: [
       'You have 5+ years of total professional work experience.',
+      'You are an IT or technology professional.',
+      'You value halal or ethically aligned employment.',
       'You are planning your next career move and are ready to take the necessary steps.',
-      'You prefer a structured, focused career search.',
-      'You value relevance over application volume.',
+      'You prefer a structured and personalised career search.',
+      'You value strategic networking and coordinated support.',
       'You can spare a few minutes each working day to review opportunities and act when needed.',
-      'You value personalised support, consistent coordination and collaboration.',
     ],
   },
   {
@@ -22,10 +23,11 @@ const fitCards = [
     icon: X,
     pointIcon: XCircle,
     points: [
-      'You are not yet ready to take meaningful career steps.',
+      'You are seeking roles outside our current technology focus.',
       'You expect someone to apply to hundreds of jobs on your behalf.',
       'You expect shortcuts, instant results or guaranteed employment.',
-      'You do not wish to review or approve opportunities or participate in the process.',
+      'You expect Aagoi to issue definitive religious rulings.',
+      'You do not wish to participate in your career search.',
       'You cannot commit time and consistent effort to your career search.',
     ],
   },
@@ -40,7 +42,7 @@ export const RightFit: React.FC = () => (
           Is Aagoi the <span className="right-fit-highlight">Right Fit</span> for You?
         </h2>
         <p className="right-fit-subtitle">
-          For experienced professionals ready to plan their next career move and take an active role in the process.
+          For experienced technology professionals seeking a career move that aligns with their goals and values.
         </p>
       </header>
 
@@ -85,7 +87,7 @@ export const RightFit: React.FC = () => (
         </p>
         <div className="right-fit-closing-copy">
           <p>
-            An effective career move requires direction, research, preparation and consistent action. Our approach is designed for professionals ready to participate in that process.
+            An effective career move requires direction, research, preparation and consistent action. Our approach is designed for experienced technology professionals ready to participate in that process.
           </p>
         </div>
       </div>

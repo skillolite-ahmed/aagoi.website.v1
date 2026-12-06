@@ -2,10 +2,10 @@ import React from 'react';
 import { Eye, BadgeCheck, Scale, ClipboardCheck } from 'lucide-react';
 
 const principles = [
-  { title: 'Honesty', icon: Eye },
-  { title: 'Integrity', icon: BadgeCheck },
-  { title: 'Fairness', icon: Scale },
-  { title: 'Accountability', icon: ClipboardCheck },
+  { title: 'Honesty', description: 'Clear communication and transparent research.', icon: Eye },
+  { title: 'Integrity', description: 'Remaining true to our commitments and principles.', icon: BadgeCheck },
+  { title: 'Fairness', description: 'Respectful treatment and transparent service terms.', icon: Scale },
+  { title: 'Accountability', description: 'Taking responsibility for the work we undertake.', icon: ClipboardCheck },
 ];
 
 export const EthicalFoundation: React.FC = () => {
@@ -18,7 +18,7 @@ export const EthicalFoundation: React.FC = () => {
 
           {/* Heading */}
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#152D46] tracking-tight">
-            Our Principles
+            Our Values Guide Everything We Do.
           </h2>
 
           {/* Paragraph 1 */}
@@ -28,14 +28,17 @@ export const EthicalFoundation: React.FC = () => {
 
           {/* Paragraph 2 */}
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            These principles guide our business decisions, operations, partnerships and the solutions we build.
+            These principles guide our business decisions, operations, partnerships and the support we provide.
           </p>
 
           <ul className="ethics-principles" aria-label="Aagoi's guiding principles">
-            {principles.map(({ title, icon: Icon }) => (
+            {principles.map(({ title, description, icon: Icon }) => (
               <li key={title}>
                 <Icon size={19} aria-hidden="true" />
-                <span>{title}</span>
+                <span>
+                  <strong>{title}</strong>
+                  <small>{description}</small>
+                </span>
               </li>
             ))}
           </ul>

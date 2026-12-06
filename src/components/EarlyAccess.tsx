@@ -21,12 +21,12 @@ const participationPoints = [
   {
     icon: CheckSquare,
     title: 'Review Opportunities',
-    description: 'Review and approve opportunities that align with your goals.',
+    description: 'Review relevant career opportunities and the accompanying research findings.',
   },
   {
     icon: MessageCircle,
     title: 'Share Feedback',
-    description: 'Share feedback and updates so we can refine your search.',
+    description: 'Help us understand your preferences, progress and any concerns.',
   },
   {
     icon: Bell,
@@ -36,7 +36,7 @@ const participationPoints = [
   {
     icon: Lock,
     title: 'Keep Your Information Updated',
-    description: 'Keep your experience, preferences and career goals accurate and up to date.',
+    description: 'Keep your experience, career goals and employment preferences accurate and up to date.',
   },
 ];
 
@@ -45,21 +45,21 @@ const applicationSteps = [
     num: '01',
     title: 'Submit Application',
     description:
-      'Share your professional background, experience and career goals through our application form.',
+      'Share your technology background, professional experience and career goals through our application form.',
     icon: FileText,
   },
   {
     num: '02',
     title: 'Personal Discussion',
     description:
-      'We review your application and connect via WhatsApp to discuss your goals, our service, participation expectations and payment terms.',
+      'We review your application and connect with you via WhatsApp to discuss your goals, halal-screening preferences, participation expectations and service terms.',
     icon: MessageSquare,
   },
   {
     num: '03',
     title: 'Detailed Assessment & Onboarding',
     description:
-      'If you decide to proceed, we privately share a detailed career assessment. Onboarding follows where your profile and goals align with our service.',
+      'If you decide to proceed, we privately share a detailed career assessment. Onboarding follows where your experience, career goals and readiness to participate align with the service.',
     icon: Sparkles,
   },
 ];
@@ -106,7 +106,7 @@ export const EarlyAccess: React.FC = () => {
               A partnership built around your goals.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-              We handle the groundwork. Your involvement keeps the search aligned with your goals and helps us act on relevant opportunities.
+              Aagoi handles halal-focused research, networking guidance, preparation and career-search coordination. You review research, make informed decisions, and connect and apply through your own accounts.
             </p>
           </div>
 
@@ -115,7 +115,7 @@ export const EarlyAccess: React.FC = () => {
               <span className="collaboration-icon"><Search size={20} aria-hidden="true" /></span>
               <div>
                 <h3>Aagoi&apos;s groundwork</h3>
-                <p>Research, preparation and coordination</p>
+                <p>Halal-focused research, networking guidance, preparation and coordination</p>
               </div>
             </div>
             <div className="collaboration-connector" aria-hidden="true"><ArrowRight size={20} /></div>
@@ -123,7 +123,7 @@ export const EarlyAccess: React.FC = () => {
               <span className="collaboration-icon"><UserCheck size={20} aria-hidden="true" /></span>
               <div>
                 <h3>Your participation</h3>
-                <p>Review, approve and act on opportunities through your own accounts.</p>
+                <p>Review research, make informed decisions, and connect, apply and send messages through your own accounts.</p>
               </div>
             </div>
           </div>
@@ -254,17 +254,17 @@ export const EarlyAccess: React.FC = () => {
             />
 
             <div className="inline-flex flex-wrap justify-center items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1269A8]/10 text-[#1269A8] mb-6">
-              <span>Personalised Career Support</span>
+              <span>Halal-Focused IT Career Support</span>
               <span className="text-[#1269A8]/40">&bull;</span>
               <span className="text-[#1686D9] font-bold">EARLY ACCESS</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight mb-6 relative z-10">
-              Ready for Your Next Career Move?
+              Ready for a Career That Aligns With Your Values?
             </h2>
 
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-2xl mx-auto mb-12 relative z-10">
-              Tell us about your career goals. We&apos;ll review your application and connect with you personally to discuss how we can help.
+              Tell us about your professional experience, career aspirations and employment preferences. We&apos;ll review your application and connect with you personally.
             </p>
 
             {/* Three-step application flow */}
