@@ -12,7 +12,7 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
-      const current = [...siteConfig.navItems].reverse().find(item =>
+      const current = [...siteConfig.navItems, { label: 'Our Principles', href: '#ethics' }].reverse().find(item =>
         (document.querySelector(item.href)?.getBoundingClientRect().top ?? Infinity) <= 150);
       setActive(current?.href ?? '');
     };
@@ -114,15 +114,26 @@ export const Navbar: React.FC = () => {
         <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-drawer xl:hidden bg-white border-b border-[#E5EAF0] shadow-lg">
           <div className="px-4 pt-3 pb-6 space-y-2">
             {siteConfig.navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-current={active === item.href ? 'location' : undefined}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#152D46] hover:bg-[#F7F9FC] hover:text-[#1269A8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
-              >
-                {item.label}
-              </a>
+              <React.Fragment key={item.label}>
+                {item.href === '#contact' && (
+                  <a
+                    href="#ethics"
+                    aria-current={active === '#ethics' ? 'location' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#152D46] hover:bg-[#F7F9FC] hover:text-[#1269A8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
+                  >
+                    Our Principles
+                  </a>
+                )}
+                <a
+                  href={item.href}
+                  aria-current={active === item.href ? 'location' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#152D46] hover:bg-[#F7F9FC] hover:text-[#1269A8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#1269A8]"
+                >
+                  {item.label}
+                </a>
+              </React.Fragment>
             ))}
             <div className="pt-4 border-t border-[#E5EAF0] mt-3">
               <a
