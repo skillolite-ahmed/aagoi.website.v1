@@ -15,15 +15,6 @@ export const Hero: React.FC = () => {
       id="home"
       className="hero-section relative overflow-hidden"
     >
-      {/* Background gradient layer */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 60% 20%, rgba(18,105,168,0.18) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 20% 80%, rgba(23,166,160,0.12) 0%, transparent 70%)',
-        }}
-      />
       {/* Subtle dot pattern */}
       <div
         aria-hidden="true"
@@ -36,12 +27,12 @@ export const Hero: React.FC = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="hero-layout">
-          {/* Left Column: Text & CTA */}
-          <div className="hero-copy text-left">
+          {/* Centered text & CTA */}
+          <div className="hero-copy text-center">
             {/* Status badges */}
-            <div className="inline-flex flex-wrap items-center gap-2.5 mb-6">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#1269A8]/20 text-[#60AADE] border border-[#1269A8]/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#60AADE] animate-pulse motion-animation" />
+            <div className="hero-badges inline-flex flex-wrap items-center justify-center gap-2.5 mb-6">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase hero-status border">
+                <span className="w-1.5 h-1.5 rounded-full animate-pulse motion-animation" />
                 EARLY ACCESS
               </span>
               <span className="text-xs font-semibold tracking-wider uppercase text-slate-300 bg-white/5 px-3 py-1 rounded-full border border-white/10">
@@ -52,7 +43,7 @@ export const Hero: React.FC = () => {
             {/* Main headline */}
             <h1 className="hero-heading font-extrabold text-white mb-6">
               Advance Your Career.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#60AADE] via-[#4DB8E8] to-[#3DCCC7]">
+              <span className="hero-heading-accent">
                 Stay True to Your Values.
               </span>
             </h1>
@@ -72,7 +63,7 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Trust indicators (2 chips: no upfront payment & personalised human support) */}
-            <div className="flex flex-wrap gap-3 mb-8">
+            <div className="hero-trust flex flex-wrap justify-center gap-3 mb-8">
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10">
                 <ShieldCheck className="w-4 h-4 text-[#3DCCC7]" />
                 <span className="text-xs sm:text-sm font-medium text-slate-200">
@@ -88,7 +79,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* CTA buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="hero-actions flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
               <a
                 href={siteConfig.forms.client}
                 target="_blank"

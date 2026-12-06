@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { MessageSquare, Network, Search, Workflow } from 'lucide-react';
 
 type ServiceKind = 'opportunity' | 'discovery' | 'outreach' | 'coordination';
@@ -462,12 +462,10 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
 };
 
 export const Approach: React.FC = () => {
-  const [motionPaused, setMotionPaused] = useState(false);
-
   return (
-    <section id="approach" data-motion-paused={motionPaused} className="py-16 sm:py-20 lg:py-24 bg-[#F4F8FC] border-t border-[#E5EAF0]">
+    <section id="approach" className="py-16 sm:py-20 lg:py-24 bg-[#F4F8FC] border-t border-[#E5EAF0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl space-y-4 mb-10 sm:mb-12 lg:mb-16 text-left">
+        <div className="max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12 lg:mb-16 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider bg-[#1269A8]/10 text-[#1269A8]">
             Our Services
           </div>
@@ -479,15 +477,6 @@ export const Approach: React.FC = () => {
           </p>
         </div>
 
-        <div className="service-motion-control">
-          <button
-            type="button"
-            className="service-motion-toggle"
-            onClick={() => setMotionPaused((paused) => !paused)}
-          >
-            {motionPaused ? 'Resume illustrations' : 'Pause illustrations'}
-          </button>
-        </div>
         <div className="service-grid">
           {services.map((service) => (
             <ServiceCard key={service.num} service={service} />

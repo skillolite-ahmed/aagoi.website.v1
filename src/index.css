@@ -55,25 +55,29 @@ h1, h2, h3, h4, h5, h6 {
   --brand-midnight: #0b1929;
   --brand-blue: #1269a8;
   --brand-teal: #17a6a0;
-  --obsidian-primary: #080f1b;
-  --obsidian-midnight: #0b1929;
-  --obsidian-sapphire: #0d1b2b;
-  --obsidian-ocean: #0b1c24;
+  --obsidian-primary: #070d16;
+  --obsidian-midnight: #08111c;
+  --obsidian-sapphire: #0a1622;
+  --obsidian-ocean: #09191d;
   --obsidian-metallic: #20394c;
   --obsidian-metallic-highlight: #294458;
-  --obsidian-card-surface: #1b3042;
-  --obsidian-card-deep: #122434;
-  --obsidian-sapphire-light: #193d57;
+  --obsidian-card-surface: #152a3b;
+  --obsidian-card-deep: #112334;
+  --obsidian-sapphire-light: #163d57;
   --obsidian-ocean-light: #103941;
-  --obsidian-border: #3b5065;
+  --emerald-light: #123b34;
+  --emerald-accent: #55d8b0;
+  --hero-base: #060d16;
+  --hero-lighting: radial-gradient(ellipse at 90% 15%, #153d56, transparent 65%), radial-gradient(ellipse at 0% 100%, #123e35, transparent 65%);
+  --obsidian-border: #36566a;
   --obsidian-border-refined: #49657b;
   --obsidian-accent-blue: #60aade;
   --obsidian-accent-teal: #3dccc7;
   --obsidian-text-primary: #f8fafc;
   --obsidian-text-body: #d5e2ee;
   --obsidian-text-support: #bccddd;
-  --obsidian-card-gradient: linear-gradient(145deg, #294458 0%, #1b3042 40%, #122434 100%);
-  --obsidian-card-gradient-secondary: linear-gradient(145deg, #20394c 0%, #122434 100%);
+  --obsidian-card-gradient: linear-gradient(145deg, #294458 0%, #152a3b 45%, #112334 100%);
+  --obsidian-card-gradient-secondary: linear-gradient(145deg, #20394c 0%, #112334 100%);
   --ink-muted: #526477;
   --line: #dce6ef;
   --surface: #f7f9fc;
@@ -110,11 +114,17 @@ a { overflow-wrap: anywhere; }
 .site-header a[href^="https://forms"], #home a[href^="https://forms"], .application-panel a[href^="https://forms"] { background: linear-gradient(115deg,#1269a8,#167ab5); border: 1px solid #ffffff20; min-height: 46px; box-shadow: 0 8px 22px -10px #1269a8aa; transition: background .2s, box-shadow .2s, transform .2s; }
 @media (hover: hover) { .site-header a[href^="https://forms"]:hover, #home a[href^="https://forms"]:hover, .application-panel a[href^="https://forms"]:hover { background: #0d598e; box-shadow: 0 10px 24px -8px #1686d988; transform: translateY(-2px); } }
 /* Hero */
-.hero-section { --hero-header-height:73px; --hero-visible-gap:clamp(32px,3vw,40px); background: radial-gradient(ellipse at 87% 38%, #193d57 0%, transparent 54%), radial-gradient(ellipse at 10% 100%, #103941 0%, transparent 48%), #0b1929; padding: calc(var(--hero-header-height) + var(--hero-visible-gap)) 0 clamp(3.5rem, 7vw, 6.5rem); }
-.hero-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(2rem,4vw,4.5rem); align-items: center; }
+.hero-section { --hero-header-height:73px; --hero-visible-gap:clamp(32px,3vw,40px); background-color: var(--hero-base, #060d16); background-image: var(--hero-lighting); padding: calc(var(--hero-header-height) + var(--hero-visible-gap)) 0 clamp(3.5rem, 7vw, 6.5rem); }
+.hero-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(2rem,4vw,3.5rem); align-items: center; justify-items: center; }
 .hero-heading { font-size: clamp(2rem, 8vw, 2.5rem); line-height: 1.1; letter-spacing: -.052em; text-wrap: balance; }
-.hero-copy { max-width: 46rem; }
-.hero-copy > p { max-width: 40rem; }
+.hero-copy { width: 100%; max-width: 58rem; margin-inline: auto; text-align: center; }
+.hero-copy > p { max-width: 43rem; margin-inline: auto; }
+.hero-heading-accent { display:block; color:var(--emerald-accent); }
+.hero-badges, .hero-trust, .hero-actions { justify-content:center; }
+.hero-trust { margin-top:1.5rem; }
+.hero-status { color:#82e6c4; background:rgb(18 59 52 / 55%); border-color:#376658; }
+.hero-status .motion-animation { background-color:var(--emerald-accent); }
+.hero-actions { width:100%; max-width:32rem; margin-inline:auto; }
 .hero-copy > p:first-of-type { font-size:clamp(1rem,1.35vw,1.125rem); line-height:1.6; }
 .hero-copy > p:nth-of-type(2) { font-size:clamp(.9375rem,1.15vw,1rem); line-height:1.55; }
 .hero-copy > div:first-child { gap: .5rem; }
@@ -147,7 +157,7 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
 @keyframes eco-orbit { to { transform:rotate(360deg); } }
 @media (min-width: 640px) { main h2 { font-size:clamp(2.25rem,3.05vw,2.75rem); } }
 @media (min-width: 640px) and (max-width: 1023px) { .hero-heading { font-size:clamp(2.5rem,5vw,3rem); } }
-@media (min-width: 1024px) { .hero-layout { grid-template-columns: minmax(0,1.23fr) minmax(0,1fr); } .hero-heading { font-size:clamp(3rem,4.2vw,4rem); } }
+@media (min-width: 1024px) { .hero-heading { font-size:clamp(3rem,4.2vw,4rem); } }
 @media (min-width: 1440px) { .hero-section { --hero-visible-gap:clamp(39px,2.5vw,47px); } }
 @media (min-width: 481px) and (max-width: 1023px) { .hero-section { --hero-visible-gap:clamp(27px,3vw,31px); } }
 @media (max-width: 480px) { .hero-section { --hero-visible-gap:clamp(19px,5vw,23px); } .eco-node { flex-direction: column; align-items: flex-start; gap:.25rem; width: 43%; padding: .48rem .55rem; } .eco-icon { width: 23px; height:23px; border-radius:5px; } .eco-icon svg { width:15px; height:15px; } .eco-node-label { font-size: .65rem; } .eco-core { width: 25%; } .hero-copy > div:first-child { margin-bottom:1.15rem; } }
@@ -318,10 +328,6 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
 #approach .service-footer { display:flex; align-items:center; justify-content:space-between; gap:.75rem; border-top:1px solid #D5E3ED; padding-top:.75rem; }
 #approach .service-note { min-width:0; color:#087871; font-size:.91rem; font-weight:650; line-height:1.45; }
 /* One shared accessible control, outside the service cards. */
-#approach .service-motion-control { display:flex; justify-content:flex-end; margin:0 0 .5rem; }
-#approach .service-motion-toggle { display:inline-flex; align-items:center; gap:.5rem; min-height:32px; padding:.15rem .25rem; border:0; border-radius:4px; background:transparent; color:#BCCDDD; font-size:.8125rem; font-weight:600; cursor:pointer; }
-#approach .service-motion-toggle:hover { color:#F8FAFC; text-decoration:underline; }
-#approach .service-motion-toggle:focus-visible { outline:2px solid #82E6DF; outline-offset:3px; }
 #approach.motion-paused .service-art *,
 #approach[data-motion-paused="true"] .service-art * { animation-play-state:paused !important; }
 /* Keep only networking labels proportionate to the compact illustration. */
@@ -368,7 +374,6 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
   #approach .service-card { animation:none !important; transition:none !important; }
   #approach .service-message-row { display:none; }
   #approach .service-message-static { display:block; }
-  #approach .service-motion-control { display:none; }
   html { scroll-behavior:auto; }
 }
 /* Process */
@@ -465,7 +470,7 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
   color:var(--obsidian-text-body);
 }
 #purpose {
-  background:radial-gradient(ellipse at 82% 0%,rgb(23 87 101 / 24%),transparent 50%),linear-gradient(180deg,#0b1929,#080f1b);
+  background:radial-gradient(ellipse at 50% 0%,rgb(18 59 52 / 70%),transparent 75%),var(--obsidian-primary);
 }
 .purpose-container,
 .halal-screening-container {
@@ -653,7 +658,7 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
 .research-dimensions-note { margin:.9rem 0 0; color:#82e6df; font-size:.77rem; font-weight:750; letter-spacing:.05em; text-align:center; }
 
 #halal-screening {
-  background:radial-gradient(ellipse at 10% 12%,rgb(23 87 101 / 21%),transparent 55%),linear-gradient(180deg,#0d1b2b,#0b1c24);
+  background:radial-gradient(ellipse at 50% 70%,rgb(18 59 52 / 72%),transparent 80%),#081510;
 }
 .halal-screening-header { margin-bottom:1.5rem; }
 .halal-screening-header p {
@@ -736,7 +741,7 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
   padding:clamp(1.1rem,3vw,2rem);
   background:radial-gradient(ellipse at 100% 0%,rgb(96 170 222 / 12%),transparent 55%),linear-gradient(145deg,#1b3042,#0d1b2b);
 }
-.action-kit-section { padding:2rem 1rem 3.5rem; border-top:1px solid var(--obsidian-border); background:linear-gradient(180deg,#0b1c24,#0b1929); }
+.action-kit-section { padding:2rem 1rem 3.5rem; border-top:1px solid var(--obsidian-border); background:linear-gradient(180deg,#081510,var(--obsidian-midnight)); }
 .action-kit-section-container { width:min(100%,72rem); margin-inline:auto; }
 .action-kit-section .action-kit { margin-top:0; }
 .action-kit-copy h3 { margin:.7rem 0 .55rem; color:#f8fafc; font-size:clamp(1.4rem,2.8vw,1.9rem); font-weight:800; letter-spacing:-.035em; }
@@ -1386,7 +1391,7 @@ main {
 
 #approach {
   border-top-color: var(--obsidian-border);
-  background: radial-gradient(ellipse at 90% 20%, rgb(25 61 87 / 35%), transparent 65%), var(--obsidian-sapphire);
+  background: radial-gradient(ellipse at 90% 20%, rgb(18 59 52 / 35%), transparent 65%), radial-gradient(ellipse at 0% 60%, rgb(22 61 87 / 32%), transparent 65%), var(--obsidian-primary);
 }
 
 #approach .service-card {
@@ -1407,7 +1412,7 @@ main {
 }
 
 #values {
-  background: linear-gradient(180deg, var(--obsidian-sapphire) 0%, var(--obsidian-ocean) 100%);
+  background: radial-gradient(ellipse at 90% 0%, rgb(22 61 87 / 20%), transparent 65%), var(--obsidian-midnight);
 }
 
 #values .process-card {
@@ -1438,7 +1443,7 @@ main {
 
 #difference {
   border-top-color: var(--obsidian-border);
-  background: radial-gradient(ellipse at 18% 0%, rgb(25 61 87 / 24%), transparent 58%), var(--obsidian-primary);
+  background: radial-gradient(ellipse at 50% 50%, rgb(22 61 87 / 45%), transparent 80%), var(--obsidian-primary);
 }
 
 #difference .pillar-ecosystem {
@@ -1584,7 +1589,7 @@ main {
 
 .payment-journey {
   border-color: var(--obsidian-border-refined);
-  background: radial-gradient(ellipse at 8% 0%, #1d4564 0%, transparent 42%), radial-gradient(ellipse at 96% 100%, #12454b 0%, transparent 38%), linear-gradient(145deg, var(--obsidian-midnight), var(--obsidian-sapphire));
+  background: var(--obsidian-primary);
 }
 
 .payment-journey .payment-card {
@@ -1635,12 +1640,14 @@ main {
 
 .application-section {
   border-top-color: var(--obsidian-border);
-  background: radial-gradient(ellipse at 12% 0%, rgb(25 61 87 / 32%), transparent 58%), var(--obsidian-midnight);
+  background-color: var(--hero-base, #060d16);
+  background-image: var(--hero-lighting);
 }
 
 .application-panel {
   border-color: var(--obsidian-border-refined);
-  background: radial-gradient(ellipse at 90% 0%, #26577b, transparent 65%), radial-gradient(ellipse at 0% 100%, #16464d, transparent 50%), var(--obsidian-midnight);
+  background-color: var(--hero-base, #060d16);
+  background-image: var(--hero-lighting);
 }
 
 .application-panel > div:first-of-type + div {
@@ -1690,7 +1697,7 @@ main {
 
 #contact {
   border-top-color: var(--obsidian-border);
-  background: radial-gradient(ellipse at 88% 0%, rgb(25 61 87 / 20%), transparent 55%), var(--obsidian-primary);
+  background: var(--obsidian-midnight);
 }
 
 .contact-card {
@@ -1754,7 +1761,7 @@ main {
 
 #ethics {
   border-top-color: var(--obsidian-border);
-  background: radial-gradient(ellipse at 80% 10%, rgb(23 166 160 / 12%), transparent 58%), var(--obsidian-ocean);
+  background: radial-gradient(ellipse at 50% 40%, rgb(18 59 52 / 65%), transparent 85%), var(--obsidian-primary);
 }
 
 .ethics-panel {
@@ -1788,7 +1795,7 @@ main {
 
 .site-footer {
   border-top-color: var(--obsidian-border);
-  background: radial-gradient(ellipse at 0% 0%, rgb(25 61 87 / 38%), transparent 62%), var(--obsidian-primary);
+  background: #040910;
 }
 
 main :where(a, button):focus-visible {
@@ -1806,3 +1813,15 @@ main :where(a, button):focus-visible {
     box-shadow: inset 0 1px 0 rgb(175 215 240 / 8%), 0 18px 40px -28px rgb(96 170 222 / 34%);
   }
 }
+
+/* Obsidian Emerald: selected ambient surfaces and reading alignment. */
+#right-fit { background: var(--obsidian-primary); }
+#early-access { background: radial-gradient(ellipse at 90% 50%, rgb(22 61 87 / 30%), transparent 70%), var(--obsidian-midnight); }
+#purpose .purpose-eyebrow, #halal-screening .halal-screening-eyebrow { color: var(--emerald-accent); border-color: rgb(85 216 176 / 25%); background: rgb(85 216 176 / 9%); }
+.purpose-reference, .screening-research-card, .screening-track-card, .ethics-panel { background: linear-gradient(145deg, #203d37, #142b30 45%, #102421); border-color: #365b50; }
+.purpose-welcome { background: rgb(18 59 52 / 48%); }
+.ethics-principles li { background: #102421; border-color: #365b50; color: var(--emerald-accent); }
+.action-kit { background: var(--obsidian-card-gradient); }
+#difference .difference-copy { justify-items: center; text-align: center; }
+#difference .difference-copy > p { text-align: center; }
+.purpose-introduction { text-align: left; }
