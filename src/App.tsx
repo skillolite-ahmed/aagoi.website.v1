@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { Purpose } from './components/Purpose';
 import { About } from './components/About';
 import { Approach } from './components/Approach';
+import { HalalScreening } from './components/HalalScreening';
 import { Values } from './components/Values';
 import { Difference } from './components/Difference';
 import { Audience } from './components/Audience';
@@ -14,7 +16,7 @@ import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
   useEffect(() => {
-    const motionSectionSelector = '.hero-section, #approach, #problem, #values, #difference, .payment-journey';
+    const motionSectionSelector = '.hero-section, #approach, #problem, #halal-screening, #values, #difference, .payment-journey';
     const motionSections = [...document.querySelectorAll(motionSectionSelector)];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -122,11 +124,15 @@ export const App: React.FC = () => {
         {/* Hero (preserved gradient) */}
         <Hero />
 
+        <Purpose />
+
         {/* The Challenge (Midnight to Obsidian) */}
         <About />
 
         {/* Our Services (Deep Sapphire) */}
         <Approach />
+
+        <HalalScreening />
 
         {/* The Process (Sapphire to Ocean Obsidian) */}
         <Values />

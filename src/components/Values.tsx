@@ -5,25 +5,25 @@ const steps = [
   {
     num: '01',
     icon: Compass,
-    title: 'Understand Your Career Direction',
+    title: 'Understand Your Career & Values',
     description:
-      'We understand your experience, strengths, career goals, preferred roles and constraints to establish a clear search direction.',
-    detail: 'Your goals shape the search.',
+      'We understand your technical experience, career aspirations, preferred roles, employment requirements and halal-screening preferences.',
+    detail: 'Your goals and values shape the search.',
   },
   {
     num: '02',
     icon: Search,
-    title: 'Research & Prepare',
+    title: 'Research, Screen & Prepare',
     description:
-      'We research relevant opportunities, identify contacts and prepare tailored outreach and application materials for your review.',
-    detail: 'We prepare the groundwork. You review what matters.',
+      'We research relevant opportunities, consider company activities and role responsibilities, identify professional contacts and prepare personalised application and outreach materials.',
+    detail: 'Relevant research. Personalised preparation.',
   },
   {
     num: '03',
     icon: MessagesSquare,
     title: 'Take the Next Step Together',
     description:
-      'You approve relevant vacancies, connect and apply through your own accounts, and share feedback. We continue coordinating and supporting your progress.',
+      'You review research, approve suitable opportunities, connect and apply through your own accounts. We continue supporting your progress, follow-ups and interview preparation.',
     detail: 'Aagoi handles the groundwork. You remain in control.',
   },
 ];

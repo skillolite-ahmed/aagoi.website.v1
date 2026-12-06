@@ -45,26 +45,30 @@ export const Hero: React.FC = () => {
                 EARLY ACCESS
               </span>
               <span className="text-xs font-semibold tracking-wider uppercase text-slate-300 bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                PERSONALISED CAREER SUPPORT
+                IT &amp; TECHNOLOGY
               </span>
             </div>
 
             {/* Main headline */}
             <h1 className="hero-heading font-extrabold text-white mb-6">
-              Your Next Career Move{' '}
+              Advance Your Career.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#60AADE] via-[#4DB8E8] to-[#3DCCC7]">
-                Deserves More Than Another Application.
+                Stay True to Your Values.
               </span>
             </h1>
 
             {/* Supporting copy */}
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-4">
-              Personalised career support to help experienced professionals plan, prepare and pursue their next career move.
+              Personalised career support for experienced IT professionals seeking halal employment and meaningful career growth.
             </p>
 
             {/* Eligibility line */}
             <p className="text-base sm:text-lg font-medium text-slate-200 leading-relaxed max-w-xl">
               For professionals with 5+ years of total professional work experience.
+            </p>
+
+            <p className="text-base sm:text-lg font-medium text-slate-200 leading-relaxed max-w-xl mt-3">
+              Built with Muslim professionals in mind. Open to everyone, regardless of faith or background.
             </p>
 
             {/* Trust indicators (2 chips: no upfront payment & personalised human support) */}
@@ -99,15 +103,11 @@ export const Hero: React.FC = () => {
                 href="#problem"
                 className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/15 hover:border-white/25 text-base font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/20"
               >
-                <span>See how it works</span>
+                <span>See How It Works</span>
                 <ArrowDown className="w-4 h-4 text-slate-400" />
               </a>
             </div>
 
-            {/* Supporting note at bottom of hero */}
-            <p className="hero-development-note mt-5 text-xs sm:text-sm text-slate-300">
-              Our career-support service is open for early access as we develop our broader career-technology ecosystem.
-            </p>
           </div>
 
           {/* Decorative service ecosystem; labels repeat the existing service names. */}
@@ -157,10 +157,10 @@ export const Hero: React.FC = () => {
               </svg>
               <div className="eco-core motion-animation"><img src="/aagoi-logo-white.png" alt=""/><span>CAREER SUPPORT</span></div>
               {[
-                { icon: Search, title: 'Opportunity Research' },
-                { icon: Network, title: 'Company & Contact Discovery' },
-                { icon: MessageSquare, title: 'Personalised Outreach Preparation' },
-                { icon: Workflow, title: 'Career Search Coordination' },
+                { icon: Search, title: 'Halal Research' },
+                { icon: Network, title: 'Career Direction' },
+                { icon: MessageSquare, title: 'Strategic Networking' },
+                { icon: Workflow, title: 'Personalised Support' },
               ].map(({icon: Icon, title}, i) => (
                 <div key={title} className={`eco-node eco-node-${i + 1} motion-animation`}>
                   <span className="eco-icon motion-animation"><Icon size={19} strokeWidth={1.7}/></span>

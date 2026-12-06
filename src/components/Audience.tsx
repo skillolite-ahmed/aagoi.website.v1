@@ -1,38 +1,41 @@
 import React from 'react';
-import { CheckCircle2, ShieldCheck, UserRound, UsersRound, Building2 } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Code2, Database, UsersRound } from 'lucide-react';
 
 const categories = [
   {
-    icon: UserRound,
-    title: 'Experienced Professionals & Specialists',
-    subtitle: 'Career Direction',
-    description:
-      'For experienced professionals seeking a more focused career move.',
+    icon: Code2,
+    title: 'Software & Engineering Professionals',
+    subtitle: 'Technical Expertise',
+    description: 'Experienced engineers seeking relevant opportunities and considered career growth.',
     points: [
-      'Opportunities aligned with your expertise.',
-      'Structured support for your next step.',
+      'Software Engineers & Developers.',
+      'Frontend, Backend & Full Stack Engineers.',
+      'QA & Automation Engineers.',
+      'Software Architects.',
+    ],
+  },
+  {
+    icon: Database,
+    title: 'Data, Cloud & IT Specialists',
+    subtitle: 'Specialised Technology Roles',
+    description: 'Technology specialists exploring roles across a range of industries.',
+    points: [
+      'Data, Analytics & AI Professionals.',
+      'Cloud & DevOps Engineers.',
+      'Cybersecurity Professionals.',
+      'IT Infrastructure & Support Specialists.',
     ],
   },
   {
     icon: UsersRound,
-    title: 'Managers & Senior Managers',
+    title: 'Technology Managers & Leaders',
     subtitle: 'Strategic Career Moves',
-    description:
-      'For managers considering greater responsibilities or new career opportunities.',
+    description: 'Experienced leaders considering their next technology career move.',
     points: [
-      'Leadership and functional opportunities.',
-      'Support for a considered career transition.',
-    ],
-  },
-  {
-    icon: Building2,
-    title: 'Functional Heads & Business Leaders',
-    subtitle: 'Senior-Level Direction',
-    description:
-      'For senior professionals exploring leadership opportunities or a new career direction.',
-    points: [
-      'Relevant senior-level opportunities.',
-      'Personalised support aligned with leadership goals.',
+      'Engineering Managers.',
+      'Technical Product Managers.',
+      'IT Project & Delivery Managers.',
+      'Technology Heads & Senior Leaders.',
     ],
   },
 ];
@@ -47,10 +50,10 @@ export const Audience: React.FC = () => {
             Who We Help
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight">
-            Career Support for Experienced Professionals.
+            Career Support for Experienced IT Professionals.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            Personalised career support for professionals with 5+ years of total professional work experience.
+            Supporting technology professionals seeking halal employment, career advancement and meaningful professional opportunities.
           </p>
         </div>
 
@@ -102,10 +105,13 @@ export const Audience: React.FC = () => {
               Who Is Eligible?
             </h4>
             <p className="text-sm text-[#526477] leading-relaxed">
-              Professionals with at least 5 years of total professional work experience, including those with 15+ years of experience.
+              5+ years of total professional work experience. Welcoming experienced technology specialists, managers and senior leaders, including professionals with 15+ years of experience.
             </p>
           </div>
         </div>
+        <p className="audience-inclusivity">
+          Professionals from every faith, background and community are welcome. Role examples are illustrative, not exhaustive.
+        </p>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 # Aagoi — Official Website (Early Access)
 
 > **Official Tagline:** Moving Your Career Forward.  
-> **Brand Identity:** Aagoi is an early-stage career technology initiative building a more intelligent, structured, and personalised approach to career growth.
+> **Brand Identity:** Aagoi provides personalised halal-focused career intelligence and job-search support for experienced IT and technology professionals. Our services welcome everyone, regardless of faith or background.
 
 ---
 
@@ -47,10 +47,13 @@ aagoi-website/
 │   ├── components/
 │   │   ├── Navbar.tsx             # Responsive header with smooth navigation & CTA
 │   │   ├── Hero.tsx               # Two-column hero with animated ecosystem visual
-│   │   ├── About.tsx              # Brand mission & structured career approach
-│   │   ├── Approach.tsx           # Four service cards in responsive bento layout
+│   │   ├── Purpose.tsx            # Purpose and Islamic source references
+│   │   ├── About.tsx              # Career-search challenge and comparison
+│   │   ├── Approach.tsx           # Four illustrated career-support services
+│   │   ├── HalalScreening.tsx     # Proposed screening research approach
 │   │   ├── Audience.tsx           # Who We Help (Experienced professionals & inclusive vision)
 │   │   ├── Values.tsx             # Responsive career-support process timeline
+│   │   ├── ActionKit.tsx          # Integrated career-support deliverables
 │   │   ├── EarlyAccess.tsx        # Client early-access pathway
 │   │   ├── Difference.tsx         # Technology, strategy and human understanding
 │   │   ├── EthicalFoundation.tsx  # Ethical principles and inclusivity
@@ -124,7 +127,7 @@ git init
 git add .
 
 # 3. Create initial commit
-git commit -m "Initial commit: Aagoi Coming Soon official website"
+git commit -m "Initial commit: Aagoi career-support website"
 
 # 4. Set default branch to main
 git branch -M main

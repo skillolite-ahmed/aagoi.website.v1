@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
               {siteConfig.tagline}
             </p>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Personalised career support for experienced professionals.
+              Personalised halal-focused career support for experienced IT professionals.
             </p>
             <div className="pt-2 text-xs text-[#3DCCC7] font-medium">
               Progress with Purpose. Built on Trust.
@@ -40,8 +40,18 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
+                <a href="#purpose" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
+                  Why We Built Aagoi
+                </a>
+              </li>
+              <li>
                 <a href="#approach" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
                   Our Services
+                </a>
+              </li>
+              <li>
+                <a href="#halal-screening" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
+                  Halal Screening
                 </a>
               </li>
               <li>
@@ -51,7 +61,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="#difference" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
-                  What Makes Us Different
+                  What Makes Aagoi Different
                 </a>
               </li>
               <li>
