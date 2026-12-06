@@ -26,7 +26,7 @@ const fitCards = [
       'You are seeking roles outside our current technology focus.',
       'You expect someone to apply to hundreds of jobs on your behalf.',
       'You expect shortcuts, instant results or guaranteed employment.',
-      'You expect Aagoi to issue definitive religious rulings.',
+      'You expect Aagoi to provide certified halal assessments or formal religious rulings.',
       'You do not wish to participate in your career search.',
       'You cannot commit time and consistent effort to your career search.',
     ],
