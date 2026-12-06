@@ -81,7 +81,7 @@ export const HalalScreening: React.FC = () => (
       <aside className="screening-transparency">
         <CircleHelp size={20} aria-hidden="true" />
         <p>
-          <strong>Early-access transparency.</strong> This is a proposed research approach under development; our screening rubric, initial company coverage and expert review are not yet established. Research may be incomplete and does not determine religious permissibility. Aagoi does not issue fatwas or religious certifications. Scholarly opinions may differ, and a qualified Islamic scholar may be needed where uncertainty remains.
+          <strong>Early-access transparency.</strong> Our team follows a structured research and verification process, consulting qualified Islamic advisors where specialised guidance or clarification is needed. Our research supports informed career decisions but does not constitute a fatwa or religious certification. Scholarly opinions may differ.
         </p>
       </aside>
       </div>
