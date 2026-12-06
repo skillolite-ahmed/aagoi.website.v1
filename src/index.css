@@ -317,10 +317,15 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
 #approach .service-illustration-desktop { display:block; }
 #approach .service-footer { display:flex; align-items:center; justify-content:space-between; gap:.75rem; border-top:1px solid #D5E3ED; padding-top:.75rem; }
 #approach .service-note { min-width:0; color:#087871; font-size:.91rem; font-weight:650; line-height:1.45; }
-#approach .service-motion-toggle { display:grid; width:40px; height:40px; flex:0 0 40px; place-items:center; border:1px solid #53758B; border-radius:10px; color:#B9D3E3; background:#112C40; transition:color .2s,border-color .2s,background .2s; }
-#approach .service-motion-toggle:hover { border-color:#638FA5; color:#F8FAFC; background:#18384D; }
+/* One shared accessible control, outside the service cards. */
+#approach .service-motion-control { display:flex; justify-content:flex-end; margin:0 0 .5rem; }
+#approach .service-motion-toggle { display:inline-flex; align-items:center; gap:.5rem; min-height:32px; padding:.15rem .25rem; border:0; border-radius:4px; background:transparent; color:#BCCDDD; font-size:.8125rem; font-weight:600; cursor:pointer; }
+#approach .service-motion-toggle:hover { color:#F8FAFC; text-decoration:underline; }
+#approach .service-motion-toggle:focus-visible { outline:2px solid #82E6DF; outline-offset:3px; }
 #approach.motion-paused .service-art *,
-#approach .service-card[data-motion-paused="true"] .service-art * { animation-play-state:paused !important; }
+#approach[data-motion-paused="true"] .service-art * { animation-play-state:paused !important; }
+/* Keep only networking labels proportionate to the compact illustration. */
+#approach .service-art-discovery .service-svg-stage { font-size:13px; }
 @keyframes service-signal-flow { 0%,100% { stroke-dashoffset:0; opacity:.35; } 45%,65% { opacity:.95; } 50% { stroke-dashoffset:-42; } }
 @keyframes service-consideration { 0%,12%,100% { fill:#112C40; stroke:#53758B; } 22%,38% { fill:#18384D; stroke:#82E6DF; } }
 @keyframes service-result-highlight { 0%,34%,100% { stroke:#53758B; opacity:.72; } 42%,66% { stroke:#82E6DF; opacity:1; } }
@@ -346,6 +351,9 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
   #approach .service-svg-profile-direction { font-size:15px; }
   #approach .service-svg-copy-halal { font-size:13px; }
   #approach .service-svg-input-label { font-size:14px; }
+  #approach .service-art-discovery .service-svg-stage { font-size:12.5px; letter-spacing:.04em; }
+  #approach .service-art-discovery .service-svg-copy { font-size:12px; }
+  #approach .service-art-discovery .service-svg-support { font-size:11px; }
 }
 @media (min-width:720px) { #approach .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; } }
 @media (min-width:720px) and (max-width:899px) {
@@ -360,7 +368,7 @@ html.is-document-hidden *, html.is-document-hidden *::before, html.is-document-h
   #approach .service-card { animation:none !important; transition:none !important; }
   #approach .service-message-row { display:none; }
   #approach .service-message-static { display:block; }
-  #approach .service-motion-toggle { display:none; }
+  #approach .service-motion-control { display:none; }
   html { scroll-behavior:auto; }
 }
 /* Process */
