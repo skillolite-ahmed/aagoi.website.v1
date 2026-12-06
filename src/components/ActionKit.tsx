@@ -50,7 +50,7 @@ export const ActionKit: React.FC = () => (
         ))}
       </div>
       <p className="action-kit-disclosure">
-        Illustrative deliverables. Materials depend on the opportunity, available information and agreed service scope. ATS outcomes are not guaranteed.
+        Illustrative deliverables. Materials depend on the opportunity, available information and agreed service scope.
       </p>
     </div>
   </section>
