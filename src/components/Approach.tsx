@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageSquare, Network, Pause, Play, Search, Workflow } from 'lucide-react';
+import { MessageSquare, Network, Search, Workflow } from 'lucide-react';
 
 type ServiceKind = 'opportunity' | 'discovery' | 'outreach' | 'coordination';
 
@@ -98,8 +98,8 @@ const DiscoveryIllustration: React.FC = () => (
       <text x="66" y="17" textAnchor="middle" className="service-svg-stage">DISCOVER</text>
       <text x="220" y="17" textAnchor="middle" className="service-svg-stage">STRATEGISE</text>
       <text x="374" y="17" textAnchor="middle" className="service-svg-stage">CONNECT</text>
-      <path d="M126 53H150M126 85H150M126 117H150M290 85H321" className="service-connection" />
-      <path d="M126 53H150M126 85H150M126 117H150M290 85H321" className="service-signal service-signal-discovery" />
+      <path d="M126 49H137L150 53.5M126 85H150M126 121H137L150 117.5M290 86H342" className="service-connection" />
+      <path d="M126 49H137L150 53.5M126 85H150M126 121H137L150 117.5M290 86H342" className="service-signal service-signal-discovery" />
       <rect x="6" y="35" width="120" height="28" rx="7" fill="url(#service-discovery-node-desktop)" className="service-node service-discovery-chip service-discovery-chip-one" />
       <rect x="6" y="71" width="120" height="28" rx="7" fill="url(#service-discovery-node-desktop)" className="service-node service-discovery-chip service-discovery-chip-two" />
       <rect x="6" y="107" width="120" height="28" rx="7" fill="url(#service-discovery-node-desktop)" className="service-node service-discovery-chip service-discovery-chip-three" />
@@ -113,13 +113,13 @@ const DiscoveryIllustration: React.FC = () => (
       <text x="220" y="58" textAnchor="middle" className="service-svg-copy">Right people</text>
       <text x="220" y="90" textAnchor="middle" className="service-svg-copy">Right approach</text>
       <text x="220" y="122" textAnchor="middle" className="service-svg-copy">Right context</text>
-      <path d="M340 50 365 37l27 20-14 26-31-1zM365 37v46M340 50l38 33 14-26" className="service-network-line" />
-      <path d="M340 50 365 37l27 20-14 26-31-1zM365 37v46M340 50l38 33 14-26" className="service-network-signal" />
-      <circle cx="340" cy="50" r="6" className="service-network-node service-network-node-one" />
-      <circle cx="365" cy="37" r="6" className="service-network-node service-network-node-two" />
-      <circle cx="392" cy="57" r="6" className="service-network-node service-network-node-three" />
-      <circle cx="378" cy="83" r="6" className="service-network-node service-network-node-four" />
-      <circle cx="347" cy="82" r="6" className="service-network-node service-network-node-five" />
+      <path d="M348 86L374 61L400 86L391 111L357 111Z M374 61L391 111M348 86H400" className="service-network-line" />
+      <path d="M348 86L374 61L400 86L391 111L357 111Z M374 61L391 111M348 86H400" className="service-network-signal" />
+      <circle cx="348" cy="86" r="6" className="service-network-node service-network-node-one" />
+      <circle cx="374" cy="61" r="6" className="service-network-node service-network-node-two" />
+      <circle cx="400" cy="86" r="6" className="service-network-node service-network-node-three" />
+      <circle cx="391" cy="111" r="6" className="service-network-node service-network-node-four" />
+      <circle cx="357" cy="111" r="6" className="service-network-node service-network-node-five" />
       <text x="220" y="166" textAnchor="middle" className="service-svg-support">Building meaningful professional connections.</text>
     </svg>
     <svg className="service-illustration service-illustration-mobile" viewBox="0 0 320 190" role="img" aria-label="Discover companies, hiring teams and referrals; strategise around the right people, approach and context; connect through a meaningful professional network.">
@@ -131,8 +131,8 @@ const DiscoveryIllustration: React.FC = () => (
       <text x="50" y="17" textAnchor="middle" className="service-svg-stage">DISCOVER</text>
       <text x="160" y="17" textAnchor="middle" className="service-svg-stage">STRATEGISE</text>
       <text x="270" y="17" textAnchor="middle" className="service-svg-stage">CONNECT</text>
-      <path d="M92 52h12M92 83h12M92 114h12M216 83h13" className="service-connection" />
-      <path d="M92 52h12M92 83h12M92 114h12M216 83h13" className="service-signal service-signal-discovery" />
+      <path d="M92 49.5L104 51.5M92 83.5H104M92 117.5L104 115.5M216 84H237.5" className="service-connection" />
+      <path d="M92 49.5L104 51.5M92 83.5H104M92 117.5L104 115.5M216 84H237.5" className="service-signal service-signal-discovery" />
       <rect x="8" y="36" width="84" height="27" rx="6" fill="url(#service-discovery-node-mobile)" className="service-node service-discovery-chip service-discovery-chip-one" />
       <rect x="8" y="70" width="84" height="27" rx="6" fill="url(#service-discovery-node-mobile)" className="service-node service-discovery-chip service-discovery-chip-two" />
       <rect x="8" y="104" width="84" height="27" rx="6" fill="url(#service-discovery-node-mobile)" className="service-node service-discovery-chip service-discovery-chip-three" />
@@ -146,13 +146,13 @@ const DiscoveryIllustration: React.FC = () => (
       <text x="160" y="56" textAnchor="middle" className="service-svg-copy">Right people</text>
       <text x="160" y="88" textAnchor="middle" className="service-svg-copy">Right approach</text>
       <text x="160" y="120" textAnchor="middle" className="service-svg-copy">Right context</text>
-      <path d="M245 57 270 42l27 19-16 30-29-1zM270 42v48M245 57l36 33 16-29" className="service-network-line" />
-      <path d="M245 57 270 42l27 19-16 30-29-1zM270 42v48M245 57l36 33 16-29" className="service-network-signal" />
-      <circle cx="245" cy="57" r="5.5" className="service-network-node service-network-node-one" />
-      <circle cx="270" cy="42" r="5.5" className="service-network-node service-network-node-two" />
-      <circle cx="297" cy="61" r="5.5" className="service-network-node service-network-node-three" />
-      <circle cx="281" cy="91" r="5.5" className="service-network-node service-network-node-four" />
-      <circle cx="252" cy="90" r="5.5" className="service-network-node service-network-node-five" />
+      <path d="M243 84L270 60L297 84L286 108L254 108Z M270 60L286 108M243 84H297" className="service-network-line" />
+      <path d="M243 84L270 60L297 84L286 108L254 108Z M270 60L286 108M243 84H297" className="service-network-signal" />
+      <circle cx="243" cy="84" r="5.5" className="service-network-node service-network-node-one" />
+      <circle cx="270" cy="60" r="5.5" className="service-network-node service-network-node-two" />
+      <circle cx="297" cy="84" r="5.5" className="service-network-node service-network-node-three" />
+      <circle cx="286" cy="108" r="5.5" className="service-network-node service-network-node-four" />
+      <circle cx="254" cy="108" r="5.5" className="service-network-node service-network-node-five" />
       <text x="160" y="170" textAnchor="middle" className="service-svg-support">Building meaningful professional connections.</text>
     </svg>
   </>
@@ -438,10 +438,9 @@ const services: Service[] = [
 
 const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
   const { Icon } = service;
-  const [motionPaused, setMotionPaused] = useState(false);
 
   return (
-    <article className="service-card group" data-motion-paused={motionPaused}>
+    <article className="service-card group">
       <div className="service-body">
         <div className="service-top">
           <span className="service-icon" aria-hidden="true">
@@ -457,23 +456,16 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
       </div>
       <div className="service-footer">
         <span className="service-note">{service.note}</span>
-        <button
-          type="button"
-          className="service-motion-toggle"
-          aria-label={`${motionPaused ? 'Resume' : 'Pause'} ${service.title} illustration animation`}
-          aria-pressed={motionPaused}
-          onClick={() => setMotionPaused((paused) => !paused)}
-        >
-          {motionPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-        </button>
       </div>
     </article>
   );
 };
 
 export const Approach: React.FC = () => {
+  const [motionPaused, setMotionPaused] = useState(false);
+
   return (
-    <section id="approach" className="py-16 sm:py-20 lg:py-24 bg-[#F4F8FC] border-t border-[#E5EAF0]">
+    <section id="approach" data-motion-paused={motionPaused} className="py-16 sm:py-20 lg:py-24 bg-[#F4F8FC] border-t border-[#E5EAF0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-4 mb-10 sm:mb-12 lg:mb-16 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider bg-[#1269A8]/10 text-[#1269A8]">
@@ -487,6 +479,15 @@ export const Approach: React.FC = () => {
           </p>
         </div>
 
+        <div className="service-motion-control">
+          <button
+            type="button"
+            className="service-motion-toggle"
+            onClick={() => setMotionPaused((paused) => !paused)}
+          >
+            {motionPaused ? 'Resume illustrations' : 'Pause illustrations'}
+          </button>
+        </div>
         <div className="service-grid">
           {services.map((service) => (
             <ServiceCard key={service.num} service={service} />
