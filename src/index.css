@@ -1835,3 +1835,36 @@ main :where(a, button):focus-visible {
   #approach, #difference, #audience, #early-access, #contact, #ethics { padding-block:clamp(3.75rem,6vw,5rem); }
   #approach > div > div:first-child, #audience > div > div:first-child, #early-access > div > div:first-child { margin-bottom:clamp(2rem,3.5vw,3rem); }
 }
+
+/* Value-focused service illustrations: compact, static by default, brief reveal only. */
+#approach .service-card .service-body { flex: 1; }
+#approach .service-art.service-value-art {
+  height: 9.75rem;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: .35rem .6rem .65rem;
+  gap: .2rem;
+}
+#approach .service-value-visual { min-height: 0; overflow: hidden; }
+#approach .service-value-label {
+  position: relative;
+  z-index: 1;
+  color: #B9D3E3;
+  font: 700 .72rem/1.3 Manrope, Inter, system-ui, sans-serif;
+  letter-spacing: .075em;
+  text-align: center;
+  max-width: 100%;
+}
+#approach .service-value-glow { opacity: .65; }
+@media (min-width: 900px) {
+  #approach .service-art.service-value-art { height: 10.25rem; }
+  #approach .service-value-label { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #approach .service-card.entered .service-value-glow {
+    animation: service-value-reveal 1.8s ease-in-out 1;
+  }
+}
+@keyframes service-value-reveal {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
