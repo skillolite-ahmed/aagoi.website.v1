@@ -11,9 +11,7 @@ const fitCards = [
       'You have 5+ years of total professional work experience.',
       'You are an IT or technology professional.',
       'You value halal or ethically aligned employment.',
-      'You are planning your next career move and are ready to take the necessary steps.',
-      'You prefer a structured and personalised career search.',
-      'You value strategic networking and coordinated support.',
+      'You prefer structured, personalised career support.',
       'You can spare a few minutes each working day to review opportunities and act when needed.',
     ],
   },
@@ -26,9 +24,8 @@ const fitCards = [
       'You are seeking roles outside our current technology focus.',
       'You expect someone to apply to hundreds of jobs on your behalf.',
       'You expect shortcuts, instant results or guaranteed employment.',
-      'You expect Aagoi to provide certified halal assessments or formal religious rulings.',
-      'You do not wish to participate in your career search.',
-      'You cannot commit time and consistent effort to your career search.',
+      'You require certified halal assessments or formal religious rulings as part of the service.',
+      'You are unable or unwilling to participate consistently in your career search.',
     ],
   },
 ];
@@ -87,7 +84,7 @@ export const RightFit: React.FC = () => (
         </p>
         <div className="right-fit-closing-copy">
           <p>
-            An effective career move requires direction, research, preparation and consistent action. Our approach is designed for experienced technology professionals ready to participate in that process.
+            A meaningful career move takes preparation and consistent action.
           </p>
         </div>
       </div>

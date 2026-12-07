@@ -21,22 +21,22 @@ const participationPoints = [
   {
     icon: CheckSquare,
     title: 'Review Opportunities',
-    description: 'Review relevant career opportunities and the accompanying research findings.',
+    description: 'Review opportunities and research findings.',
   },
   {
     icon: MessageCircle,
     title: 'Share Feedback',
-    description: 'Help us understand your preferences, progress and any concerns.',
+    description: 'Share your preferences, progress and concerns.',
   },
   {
     icon: Bell,
     title: 'Stay Connected',
-    description: 'Stay connected through WhatsApp for updates and next steps.',
+    description: 'Use WhatsApp for updates and next steps.',
   },
   {
     icon: Lock,
     title: 'Keep Your Information Updated',
-    description: 'Keep your experience, career goals and employment preferences accurate and up to date.',
+    description: 'Keep your profile, goals and preferences up to date.',
   },
 ];
 
@@ -70,7 +70,7 @@ const paymentMilestones = [
     title: 'No Upfront Payment',
     description: 'No payment is required to begin your career support.',
     icon: ShieldCheck,
-    summary: '₹0',
+    summary: 'Zero',
     summaryLabel: 'Upfront payment only',
   },
   {
@@ -106,7 +106,7 @@ export const EarlyAccess: React.FC = () => {
               A partnership built around your goals.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-              Aagoi handles halal-focused research, networking guidance, preparation and career-search coordination. You review research, make informed decisions, and connect and apply through your own accounts.
+              We do the groundwork while you remain in control of your career decisions.
             </p>
           </div>
 
@@ -264,7 +264,7 @@ export const EarlyAccess: React.FC = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-2xl mx-auto mb-12 relative z-10">
-              Tell us about your professional experience, career aspirations and employment preferences. We&apos;ll review your application and connect with you personally.
+              Share your experience, career goals and employment preferences. We&apos;ll review your application and connect personally.
             </p>
 
             {/* Three-step application flow */}
