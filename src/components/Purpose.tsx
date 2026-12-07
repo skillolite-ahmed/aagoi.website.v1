@@ -55,16 +55,28 @@ export const Purpose: React.FC = () => (
               </span>
               <span>{reference.type}</span>
             </div>
+
             {reference.arabic && (
               <p className="purpose-arabic" lang="ar" dir="rtl">
                 {reference.arabic}
               </p>
             )}
+
+            {!reference.arabic && (
+              <div className="purpose-citation">
+                <span>{reference.reference}</span>
+              </div>
+            )}
+
             <blockquote>{reference.translation}</blockquote>
+
             <div className="purpose-citation">
-              <span>{reference.reference}</span>
+              {reference.arabic && (
+                <span>{reference.reference}</span>
+              )}
               <span>{reference.translationBy}</span>
             </div>
+
             <a href={reference.source} target="_blank" rel="noopener noreferrer">
               Read the source
               <span className="sr-only"> for {reference.reference}</span>
