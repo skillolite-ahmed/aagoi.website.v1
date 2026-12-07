@@ -33,42 +33,44 @@ const researchDimensions = [
 
 const illustrationDocuments = {
   volume: [
-    { x: 2, y: 30, rotation: -8, fromX: -38, fromY: 28 },
-    { x: 15, y: 8, rotation: 6, fromX: 24, fromY: -35 },
-    { x: 29, y: 38, rotation: -4, fromX: -25, fromY: 32 },
-    { x: 39, y: 4, rotation: 8, fromX: 34, fromY: -28 },
-    { x: 51, y: 34, rotation: -7, fromX: -32, fromY: 24 },
-    { x: 63, y: 9, rotation: 5, fromX: 22, fromY: -38 },
-    { x: 75, y: 37, rotation: -5, fromX: -30, fromY: 31 },
-    { x: 84, y: 4, rotation: 7, fromX: 36, fromY: -24 },
-    { x: 7, y: 14, rotation: 4, fromX: -20, fromY: -34 },
-    { x: 23, y: 33, rotation: -6, fromX: 27, fromY: 30 },
-    { x: 42, y: 18, rotation: 5, fromX: -32, fromY: -28 },
-    { x: 56, y: 38, rotation: -3, fromX: 31, fromY: 26 },
-    { x: 70, y: 14, rotation: -7, fromX: -28, fromY: -35 },
-    { x: 82, y: 32, rotation: 4, fromX: 30, fromY: 29 },
+    { x: 5, y: 38, rotation: -18, fromX: -24, fromY: 16 },
+    { x: 18, y: 6, rotation: 13, fromX: -14, fromY: -22 },
+    { x: 34, y: 40, rotation: -10, fromX: -17, fromY: 20 },
+    { x: 46, y: 5, rotation: 16, fromX: 12, fromY: -20 },
+    { x: 64, y: 38, rotation: -13, fromX: 17, fromY: 22 },
+    { x: 79, y: 9, rotation: 12, fromX: 21, fromY: -15 },
+    { x: 12, y: 15, rotation: 8, fromX: -21, fromY: -10 },
+    { x: 25, y: 47, rotation: -12, fromX: -12, fromY: 13 },
+    { x: 38, y: 18, rotation: 7, fromX: 8, fromY: -19 },
+    { x: 53, y: 44, rotation: -8, fromX: 13, fromY: 16 },
+    { x: 67, y: 12, rotation: -12, fromX: 21, fromY: -17 },
+    { x: 76, y: 45, rotation: 10, fromX: 16, fromY: 12 },
+    { x: 29, y: 13, rotation: -7, fromX: -12, fromY: -18 },
+    { x: 58, y: 20, rotation: 9, fromX: 16, fromY: -13 },
   ],
   relevant: Array.from({ length: 10 }, (_, index) => index),
 };
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const easeOut = (value: number) => 1 - (1 - value) ** 3;
+const CHALLENGE_DURATION = 4200;
 const digitCycles = Array.from({ length: 11 }, (_, cycle) =>
   Array.from({ length: 10 }, (_, digit) => ({ key: `${cycle}-${digit}`, digit })),
 ).flat();
 
 const RollingDigits: React.FC<{ volume: boolean }> = ({ volume }) => {
   const places = volume ? [100, 10, 1] : [10, 1];
+  const finalValue = volume ? 100 : 10;
 
   return (
-    <span className="challenge-counter" data-value="1" aria-hidden="true">
+    <span className="challenge-counter" data-value={finalValue} aria-hidden="true">
       {places.map((place) => (
         <span
           className={`challenge-digit ${volume && place === 100 ? 'challenge-digit-hundreds' : ''}`}
           data-place={place}
           key={place}
         >
-          <span className="challenge-digit-reel">
+          <span className="challenge-digit-reel" style={{ transform: `translateY(-${Math.floor(finalValue / place) * (100 / 110)}%)` }}>
             {digitCycles.map(({ key, digit }) => <span className="challenge-digit-cell" key={key}>{digit}</span>)}
           </span>
         </span>
@@ -111,7 +113,7 @@ const ChallengeIllustration: React.FC<{ structured: boolean }> = ({ structured }
                 data-from-y={position?.fromY ?? 0}
                 data-rotation={position?.rotation ?? 0}
                 key={index}
-                style={position ? { left: `${position.x}%`, top: `${position.y}%`, zIndex: index + 1 } : undefined}
+                style={position ? { left: `${position.x}%`, top: `${position.y}%`, zIndex: index + 1, transform: `rotate(${position.rotation}deg)` } : undefined}
               >
                 <span className="challenge-document-fold" />
                 <span className="challenge-document-accent" />
@@ -124,7 +126,6 @@ const ChallengeIllustration: React.FC<{ structured: boolean }> = ({ structured }
           })}
         </div>
       </div>
-      <span className="challenge-progress" aria-hidden="true"><span className="challenge-progress-fill" /></span>
     </div>
   );
 };
@@ -135,160 +136,131 @@ const useChallengeIllustrations = () => {
   const frame = useRef(0);
 
   useEffect(() => {
-    const panels = [firstPanel, secondPanel];
+    const panels = [firstPanel.current, secondPanel.current];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desktop = window.matchMedia('(min-width: 880px)');
     const startedAt: Array<number | null> = [null, null];
     const visible = [false, false];
     const completed = [false, false];
-    const setDigits = (panel: HTMLElement, value: number, volume: boolean, elapsed: number) => {
+    const setDigits = (panel: HTMLElement, value: number, volume: boolean) => {
       const counter = panel.querySelector<HTMLElement>('.challenge-counter');
       if (!counter) return;
-      counter.dataset.value = String(value);
+      counter.dataset.value = String(Math.floor(value));
       panel.querySelectorAll<HTMLElement>('.challenge-digit').forEach((digit) => {
         const place = Number(digit.dataset.place);
-        const slot = place === 100 ? Math.floor(value / 100) : place === 10 ? Math.floor(value / 10) : value;
+        // Roll higher places only as their preceding digit approaches a carry.
+        const slot = place === 1 ? value : Math.floor(value / place) + Math.max(0, value % place - (place - 1));
         const reel = digit.firstElementChild as HTMLElement | null;
         if (reel) reel.style.transform = `translateY(-${slot * (100 / 110)}%)`;
       });
       if (volume) {
         const plus = panel.querySelector<HTMLElement>('.challenge-counter-plus');
-        if (plus) plus.style.opacity = String(clamp((elapsed - 2400) / 260));
+        if (plus) plus.style.opacity = value >= 100 ? '1' : '0';
       }
     };
 
-    const updateIllustration = (index: number, now: number, forceFinal = false) => {
-      const panel = panels[index]?.current;
+    const updateIllustration = (index: number, elapsed: number) => {
+      const panel = panels[index];
       if (!panel) return;
       const volume = index === 0;
       const max = volume ? 100 : 10;
-      const countDuration = volume ? 2400 : 4000;
-      const elapsed = forceFinal ? (volume ? 2660 : 5500) : Math.max(0, now - (startedAt[index] ?? now));
-      const progress = forceFinal ? 1 : clamp(elapsed / countDuration);
-      const value = forceFinal ? max : Math.round(1 + (max - 1) * easeOut(progress));
-      setDigits(panel, value, volume, elapsed);
-
+      const progress = clamp((elapsed - 400) / (volume ? 2100 : 2900));
+      setDigits(panel, 1 + (max - 1) * easeOut(progress), volume);
       const documents = panel.querySelectorAll<HTMLElement>('.challenge-document');
       documents.forEach((document, documentIndex) => {
-        let entrance: number;
+        const startAt = 400 + documentIndex * (volume ? 130 : 230);
+        const entrance = easeOut(clamp((elapsed - startAt) / (volume ? 480 : 540)));
         if (volume) {
-          const timeline = clamp(elapsed / 2400);
-          entrance = easeOut(clamp((timeline - (documentIndex / documents.length) * 0.76) / 0.2));
           const fromX = Number(document.dataset.fromX);
           const fromY = Number(document.dataset.fromY);
           const rotation = Number(document.dataset.rotation);
-          document.style.transform = `translate3d(${fromX * (1 - entrance)}px, ${fromY * (1 - entrance)}px, 0) rotate(${rotation}deg) scale(${0.94 + entrance * 0.06})`;
+          document.style.transform = `translate3d(${fromX * (1 - entrance)}px, ${fromY * (1 - entrance)}px, 0) rotate(${rotation}deg) scale(${0.91 + entrance * 0.09})`;
         } else {
-          const threshold = documentIndex / (documents.length - 1);
-          entrance = easeOut(clamp((progress - threshold * 0.86) / 0.14));
-          document.style.transform = `translate3d(0, ${(1 - entrance) * 8}px, 0) scale(${0.96 + entrance * 0.04})`;
-          const illumination = forceFinal ? 1 : easeOut(clamp((elapsed - 4200 - documentIndex * 130) / 260));
-          document.style.setProperty('--document-glow', String(illumination * 0.7));
+          document.style.transform = `translate3d(0, ${(1 - entrance) * 10}px, 0) scale(${0.94 + entrance * 0.06})`;
+          const illumination = easeOut(clamp((elapsed - 2700 - documentIndex * 100) / 550));
+          document.style.setProperty('--document-glow', String(illumination * 0.22));
         }
         document.style.opacity = String(entrance);
       });
-
-      const fill = panel.querySelector<HTMLElement>('.challenge-progress-fill');
-      if (fill) fill.style.transform = `scaleX(${forceFinal ? 1 : clamp(elapsed / (volume ? 2660 : 5500))})`;
+      panel.style.setProperty('--challenge-light', String(easeOut(clamp((elapsed - 300) / 3500))));
     };
 
     const stopFrame = () => {
       if (frame.current) cancelAnimationFrame(frame.current);
       frame.current = 0;
     };
-
+    const finish = (index: number) => {
+      completed[index] = true;
+      updateIllustration(index, CHALLENGE_DURATION);
+    };
     const animate = (now: number) => {
       frame.current = 0;
+      if (document.hidden || reducedMotion.matches) return;
       let active = false;
       for (let index = 0; index < panels.length; index += 1) {
-        if (visible[index] && startedAt[index] !== null && !completed[index]) {
-          updateIllustration(index, now);
-          const duration = index === 0 ? 2660 : 5500;
-          if (now - (startedAt[index] ?? now) >= duration) {
-            completed[index] = true;
-            updateIllustration(index, now, true);
-          } else {
-            active = true;
-          }
+        const start = startedAt[index];
+        if (!visible[index] || start === null || completed[index]) continue;
+        const elapsed = now - start;
+        if (elapsed >= CHALLENGE_DURATION) finish(index);
+        else {
+          updateIllustration(index, elapsed);
+          active = true;
         }
       }
       if (active) frame.current = requestAnimationFrame(animate);
     };
-
     const schedule = () => {
-      if (!frame.current) frame.current = requestAnimationFrame(animate);
-    };
-
-    const start = (index: number, now: number) => {
-      if (startedAt[index] !== null || completed[index]) return;
-      startedAt[index] = now;
-      updateIllustration(index, now);
-      schedule();
-    };
-
-    const startVisiblePanels = () => {
-      const now = performance.now();
-      if (desktop.matches) {
-        if (visible[0] && visible[1]) {
-          start(0, now);
-          start(1, now);
-        }
-      } else {
-        visible.forEach((isVisible, index) => {
-          if (isVisible) start(index, now);
-        });
+      if (!frame.current && !document.hidden && !reducedMotion.matches &&
+          visible.some((isVisible, index) => isVisible && !completed[index])) {
+        frame.current = requestAnimationFrame(animate);
       }
     };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const index = Number((entry.target as HTMLElement).dataset.illustrationIndex);
-        visible[index] = entry.isIntersecting;
-        if (entry.isIntersecting && !desktop.matches) start(index, performance.now());
-        if (entry.isIntersecting && startedAt[index] !== null && !completed[index]) {
-          updateIllustration(index, performance.now());
+    const startVisiblePanels = () => {
+      if (document.hidden || reducedMotion.matches) return;
+      const now = performance.now();
+      visible.forEach((isVisible, index) => {
+        if (isVisible && startedAt[index] === null && !completed[index]) {
+          // The same observer callback starts both desktop panels together.
+          // Stacked mobile panels start independently when they enter view.
+          startedAt[index] = now;
+          updateIllustration(index, 0);
         }
       });
-      startVisiblePanels();
-      if (!visible.some(Boolean)) stopFrame();
-      else schedule();
-    }, { threshold: 0.2 });
-
-    panels.forEach((panelRef) => {
-      const panel = panelRef.current;
-      if (panel) {
-        observer.observe(panel);
-        updateIllustration(Number(panel.dataset.illustrationIndex), 0);
-      }
-    });
-
+      schedule();
+    };
     const handleReducedMotion = () => {
       if (!reducedMotion.matches) return;
       stopFrame();
-      for (let index = 0; index < panels.length; index += 1) {
-        completed[index] = true;
-        updateIllustration(index, performance.now(), true);
-      }
+      panels.forEach((_, index) => finish(index));
     };
-    const handleResize = () => startVisiblePanels();
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      panels.forEach((_, index) => finish(index));
+      return;
+    }
+    // Keep the final state available without JS. Initialise the reveal only
+    // for supported, non-reduced-motion browsers.
+    panels.forEach((_, index) => updateIllustration(index, 0));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const index = Number((entry.target as HTMLElement).dataset.illustrationIndex);
+        visible[index] = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+      });
+      startVisiblePanels();
+      if (!visible.some(Boolean)) stopFrame();
+    }, { threshold: 0.2 });
+    panels.forEach((panel) => { if (panel) observer.observe(panel); });
     const handleVisibility = () => {
-      if (document.visibilityState === 'hidden') stopFrame();
-      else if (visible.some(Boolean)) schedule();
+      if (document.hidden) stopFrame();
+      else startVisiblePanels();
     };
-
     reducedMotion.addEventListener('change', handleReducedMotion);
-    window.addEventListener('resize', handleResize);
     document.addEventListener('visibilitychange', handleVisibility);
-    handleReducedMotion();
-
     return () => {
       observer.disconnect();
       reducedMotion.removeEventListener('change', handleReducedMotion);
-      window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
       stopFrame();
     };
-  }, [firstPanel, secondPanel]);
+  }, []);
   return [firstPanel, secondPanel];
 };
 
