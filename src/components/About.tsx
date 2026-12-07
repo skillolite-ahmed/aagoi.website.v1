@@ -85,8 +85,8 @@ const ChallengeIllustration: React.FC<{ structured: boolean }> = ({ structured }
   const documents = volume ? illustrationDocuments.volume : illustrationDocuments.relevant;
   const label = volume ? 'Applications' : 'Relevant Opportunities';
   const description = volume
-    ? 'Illustrative comparison: a conceptual volume-driven search with 100 or more applications.'
-    : 'Illustrative comparison: a conceptual, considered search with 20 relevant opportunities.';
+    ? 'A conceptual volume-driven search with 100 or more applications.'
+    : 'A conceptual, considered search with 20 relevant opportunities.';
 
   return (
     <div
@@ -101,7 +101,6 @@ const ChallengeIllustration: React.FC<{ structured: boolean }> = ({ structured }
         <div className="challenge-counter-group">
           <RollingDigits volume={volume} />
           <span className="challenge-counter-label">{label}</span>
-          <span className="challenge-illustration-disclosure">Illustrative comparison</span>
         </div>
         <div className="challenge-documents" data-document-kind={volume ? 'volume' : 'relevant'}>
           {documents.map((document, index) => {
@@ -347,7 +346,7 @@ export const About: React.FC = () => {
         </div>
 
         <p className="challenge-disclosure">
-          Illustrative comparison only. Actual opportunity availability and screening outcomes vary.
+          Conceptual example only. Actual opportunity availability and screening outcomes vary.
         </p>
 
         <div className="research-dimensions">
