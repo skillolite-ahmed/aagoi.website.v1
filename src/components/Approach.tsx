@@ -12,256 +12,86 @@ type Service = {
   Icon: typeof Search;
 };
 
-const OpportunityIllustration: React.FC = () => (
+// Symbolic illustrations communicate client value, not internal execution steps.
+const illustrationLabels: Record<ServiceKind, string> = {
+  opportunity: 'RELEVANCE & VALUES',
+  discovery: 'MEANINGFUL CONNECTIONS',
+  outreach: 'CLARITY & CONFIDENCE',
+  coordination: 'SUPPORT AT EVERY STEP',
+};
+
+const ServiceIllustration: React.FC<{ kind: ServiceKind }> = ({ kind }) => (
   <>
-    <svg className="service-illustration service-illustration-desktop" viewBox="0 0 440 180" role="img" aria-label="Job market opportunities are considered against experience, career direction, preferences and halal considerations to highlight relevant opportunities.">
+    <svg className="service-illustration service-value-visual" viewBox="0 0 320 126" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="service-opportunity-node-desktop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
+        <radialGradient id={`service-value-glow-${kind}`}>
+          <stop offset="0%" stopColor="#3DCCC7" stopOpacity=".24" />
+          <stop offset="100%" stopColor="#3DCCC7" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`service-value-surface-${kind}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#294C62" />
+          <stop offset="100%" stopColor="#112C40" />
         </linearGradient>
       </defs>
-      <text x="66" y="18" textAnchor="middle" className="service-svg-stage">JOB MARKET</text>
-      <text x="220" y="18" textAnchor="middle" className="service-svg-stage">YOUR CAREER</text>
-      <text x="374" y="18" textAnchor="middle" className="service-svg-stage">RELEVANCE</text>
-      <path d="M116 56H142M116 108H142M298 56H324M298 108H324" className="service-connection" />
-      <path d="M116 56H142M116 108H142M298 56H324M298 108H324" className="service-signal" />
-      <rect x="16" y="38" width="100" height="36" rx="7" fill="url(#service-opportunity-node-desktop)" className="service-node" />
-      <path d="M25 49h32M25 57h73M25 65h48" className="service-node-detail" />
-      <rect x="16" y="90" width="100" height="36" rx="7" fill="url(#service-opportunity-node-desktop)" className="service-node" />
-      <path d="M25 101h38M25 109h73M25 117h48" className="service-node-detail" />
-      <rect x="142" y="29" width="156" height="130" rx="11" fill="url(#service-opportunity-node-desktop)" className="service-node service-profile" />
-      <circle cx="220" cy="43" r="5" className="service-profile-icon" />
-      <path d="M208 57c2-7 6-10 12-10s10 3 12 10" className="service-profile-icon" />
-      <rect x="152" y="63" width="136" height="20" rx="5" className="service-profile-row service-profile-row-one" />
-      <rect x="152" y="86" width="136" height="20" rx="5" className="service-profile-row service-profile-row-two" />
-      <rect x="152" y="109" width="136" height="20" rx="5" className="service-profile-row service-profile-row-three" />
-      <rect x="152" y="132" width="136" height="20" rx="5" className="service-profile-row service-profile-row-four" />
-      <text x="220" y="77" textAnchor="middle" className="service-svg-copy">Experience</text>
-      <text x="220" y="100" textAnchor="middle" className="service-svg-copy service-svg-profile-direction">Career direction</text>
-      <text x="220" y="123" textAnchor="middle" className="service-svg-copy">Preferences</text>
-      <text x="220" y="146" textAnchor="middle" className="service-svg-copy service-svg-copy-halal">Halal considerations</text>
-      <g className="service-opportunity-result">
-        <rect x="324" y="38" width="100" height="36" rx="7" fill="url(#service-opportunity-node-desktop)" className="service-node service-node-selected service-result-one" />
-        <path d="M333 49h30M333 57h73M333 65h48" className="service-node-detail" />
-        <rect x="324" y="90" width="100" height="36" rx="7" fill="url(#service-opportunity-node-desktop)" className="service-node service-node-selected service-result-two" />
-        <path d="M333 101h36M333 109h73M333 117h48" className="service-node-detail" />
+      <ellipse cx="160" cy="63" rx="109" ry="60" fill={`url(#service-value-glow-${kind})`} className="service-value-glow" />
+      <g fill="none" stroke="#638FA5" strokeWidth="1" opacity=".28">
+        <circle cx="160" cy="63" r="53" />
+        <circle cx="160" cy="63" r="39" />
       </g>
-    </svg>
-    <svg className="service-illustration service-illustration-mobile" viewBox="0 0 320 180" role="img" aria-label="Job market opportunities are considered against experience, career direction, preferences and halal considerations to highlight relevant opportunities.">
-      <defs>
-        <linearGradient id="service-opportunity-node-mobile" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
-        </linearGradient>
-      </defs>
-      <text x="43" y="16" textAnchor="middle" className="service-svg-stage service-svg-opportunity-stage" style={{ fontSize: 11 }}>JOB MARKET</text>
-      <text x="160" y="16" textAnchor="middle" className="service-svg-stage">YOUR CAREER</text>
-      <text x="278" y="16" textAnchor="middle" className="service-svg-stage service-svg-opportunity-stage" style={{ fontSize: 11 }}>RELEVANCE</text>
-      <path d="M68 55H80M68 105H80M240 55H252M240 105H252" className="service-connection" />
-      <path d="M68 55H80M68 105H80M240 55H252M240 105H252" className="service-signal" />
-      <rect x="5" y="40" width="63" height="30" rx="6" fill="url(#service-opportunity-node-mobile)" className="service-node" />
-      <path d="M12 49h20M12 55h48M12 62h33" className="service-node-detail" />
-      <rect x="5" y="90" width="63" height="30" rx="6" fill="url(#service-opportunity-node-mobile)" className="service-node" />
-      <path d="M12 99h25M12 105h48M12 112h33" className="service-node-detail" />
-      <rect x="80" y="27" width="160" height="130" rx="10" fill="url(#service-opportunity-node-mobile)" className="service-node service-profile" />
-      <circle cx="160" cy="40" r="4.5" className="service-profile-icon" />
-      <path d="M150 52c2-6 5-9 10-9s8 3 10 9" className="service-profile-icon" />
-      <rect x="90" y="58" width="140" height="21" rx="5" className="service-profile-row service-profile-row-one" />
-      <rect x="90" y="82" width="140" height="21" rx="5" className="service-profile-row service-profile-row-two" />
-      <rect x="90" y="106" width="140" height="21" rx="5" className="service-profile-row service-profile-row-three" />
-      <rect x="90" y="130" width="140" height="21" rx="5" className="service-profile-row service-profile-row-four" />
-      <text x="160" y="73" textAnchor="middle" className="service-svg-copy">Experience</text>
-      <text x="160" y="97" textAnchor="middle" className="service-svg-copy service-svg-profile-direction">Career direction</text>
-      <text x="160" y="121" textAnchor="middle" className="service-svg-copy">Preferences</text>
-      <text x="160" y="145" textAnchor="middle" className="service-svg-copy service-svg-copy-halal">Halal considerations</text>
-      <g className="service-opportunity-result">
-        <rect x="252" y="40" width="63" height="30" rx="6" fill="url(#service-opportunity-node-mobile)" className="service-node service-node-selected service-result-one" />
-        <path d="M259 49h20M259 55h48M259 62h33" className="service-node-detail" />
-        <rect x="252" y="90" width="63" height="30" rx="6" fill="url(#service-opportunity-node-mobile)" className="service-node service-node-selected service-result-two" />
-        <path d="M259 99h25M259 105h48M259 112h33" className="service-node-detail" />
-      </g>
-    </svg>
-  </>
-);
-
-const DiscoveryIllustration: React.FC = () => (
-  <>
-    <svg className="service-illustration service-illustration-desktop" viewBox="0 0 440 180" role="img" aria-label="Discover companies, hiring teams and referrals; strategise around the right people, approach and context; connect through a meaningful professional network.">
-      <defs>
-        <linearGradient id="service-discovery-node-desktop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
-        </linearGradient>
-      </defs>
-      <text x="66" y="17" textAnchor="middle" className="service-svg-stage">DISCOVER</text>
-      <text x="220" y="17" textAnchor="middle" className="service-svg-stage">STRATEGISE</text>
-      <text x="374" y="17" textAnchor="middle" className="service-svg-stage">CONNECT</text>
-      <path d="M126 49H137L150 53.5M126 85H150M126 121H137L150 117.5M290 86H342" className="service-connection" />
-      <path d="M126 49H137L150 53.5M126 85H150M126 121H137L150 117.5M290 86H342" className="service-signal service-signal-discovery" />
-      <rect x="6" y="35" width="120" height="28" rx="7" fill="url(#service-discovery-node-desktop)" className="service-node service-discovery-chip service-discovery-chip-one" />
-      <rect x="6" y="71" width="120" height="28" rx="7" fill="url(#service-discovery-node-desktop)" className="service-node service-discovery-chip service-discovery-chip-two" />
-      <rect x="6" y="107" width="120" height="28" rx="7" fill="url(#service-discovery-node-desktop)" className="service-node service-discovery-chip service-discovery-chip-three" />
-      <text x="66" y="54" textAnchor="middle" className="service-svg-copy">Companies</text>
-      <text x="66" y="90" textAnchor="middle" className="service-svg-copy">Hiring teams</text>
-      <text x="66" y="126" textAnchor="middle" className="service-svg-copy">Referrals</text>
-      <rect x="150" y="30" width="140" height="112" rx="10" fill="url(#service-discovery-node-desktop)" className="service-node service-strategy-panel" />
-      <rect x="160" y="41" width="120" height="25" rx="6" className="service-strategy-row service-strategy-row-one" />
-      <rect x="160" y="73" width="120" height="25" rx="6" className="service-strategy-row service-strategy-row-two" />
-      <rect x="160" y="105" width="120" height="25" rx="6" className="service-strategy-row service-strategy-row-three" />
-      <text x="220" y="58" textAnchor="middle" className="service-svg-copy">Right people</text>
-      <text x="220" y="90" textAnchor="middle" className="service-svg-copy">Right approach</text>
-      <text x="220" y="122" textAnchor="middle" className="service-svg-copy">Right context</text>
-      <path d="M348 86L392 61M348 86L392 111" className="service-network-line" />
-      <path d="M348 86L392 61M348 86L392 111" className="service-network-signal" />
-      <circle cx="348" cy="86" r="6" className="service-network-node service-network-node-one" />
-      <circle cx="392" cy="61" r="6" className="service-network-node service-network-node-two" />
-      <circle cx="392" cy="111" r="6" className="service-network-node service-network-node-three" />
-      <text x="220" y="166" textAnchor="middle" className="service-svg-support">Building meaningful professional connections.</text>
-    </svg>
-    <svg className="service-illustration service-illustration-mobile" viewBox="0 0 320 190" role="img" aria-label="Discover companies, hiring teams and referrals; strategise around the right people, approach and context; connect through a meaningful professional network.">
-      <defs>
-        <linearGradient id="service-discovery-node-mobile" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
-        </linearGradient>
-      </defs>
-      <text x="50" y="17" textAnchor="middle" className="service-svg-stage">DISCOVER</text>
-      <text x="160" y="17" textAnchor="middle" className="service-svg-stage">STRATEGISE</text>
-      <text x="270" y="17" textAnchor="middle" className="service-svg-stage">CONNECT</text>
-      <path d="M92 49.5L104 51.5M92 83.5H104M92 117.5L104 115.5M216 84H237.5" className="service-connection" />
-      <path d="M92 49.5L104 51.5M92 83.5H104M92 117.5L104 115.5M216 84H237.5" className="service-signal service-signal-discovery" />
-      <rect x="8" y="36" width="84" height="27" rx="6" fill="url(#service-discovery-node-mobile)" className="service-node service-discovery-chip service-discovery-chip-one" />
-      <rect x="8" y="70" width="84" height="27" rx="6" fill="url(#service-discovery-node-mobile)" className="service-node service-discovery-chip service-discovery-chip-two" />
-      <rect x="8" y="104" width="84" height="27" rx="6" fill="url(#service-discovery-node-mobile)" className="service-node service-discovery-chip service-discovery-chip-three" />
-      <text x="50" y="54" textAnchor="middle" className="service-svg-copy">Companies</text>
-      <text x="50" y="88" textAnchor="middle" className="service-svg-copy">Hiring teams</text>
-      <text x="50" y="122" textAnchor="middle" className="service-svg-copy">Referrals</text>
-      <rect x="104" y="30" width="112" height="108" rx="9" fill="url(#service-discovery-node-mobile)" className="service-node service-strategy-panel" />
-      <rect x="111" y="39" width="98" height="25" rx="5" className="service-strategy-row service-strategy-row-one" />
-      <rect x="111" y="71" width="98" height="25" rx="5" className="service-strategy-row service-strategy-row-two" />
-      <rect x="111" y="103" width="98" height="25" rx="5" className="service-strategy-row service-strategy-row-three" />
-      <text x="160" y="56" textAnchor="middle" className="service-svg-copy">Right people</text>
-      <text x="160" y="88" textAnchor="middle" className="service-svg-copy">Right approach</text>
-      <text x="160" y="120" textAnchor="middle" className="service-svg-copy">Right context</text>
-      <path d="M243 84L290 60M243 84L290 108" className="service-network-line" />
-      <path d="M243 84L290 60M243 84L290 108" className="service-network-signal" />
-      <circle cx="243" cy="84" r="5.5" className="service-network-node service-network-node-one" />
-      <circle cx="290" cy="60" r="5.5" className="service-network-node service-network-node-two" />
-      <circle cx="290" cy="108" r="5.5" className="service-network-node service-network-node-three" />
-      <text x="160" y="170" textAnchor="middle" className="service-svg-support">Building meaningful professional connections.</text>
-    </svg>
-  </>
-);
-
-const OutreachDesktopIllustration: React.FC = () => (
-  <svg className="service-illustration service-illustration-desktop" viewBox="0 0 440 200" role="img" aria-label="Your profile, target opportunities and professional contacts connect to a personalised communication strategy. Purposeful, personalised and professional.">
-    <defs>
-      <linearGradient id="service-outreach-node-desktop" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
-      </linearGradient>
-    </defs>
-    <rect x="20" y="10" width="120" height="36" rx="7" fill="url(#service-outreach-node-desktop)" className="service-node service-context-input service-context-one" />
-    <rect x="160" y="10" width="120" height="36" rx="7" fill="url(#service-outreach-node-desktop)" className="service-node service-context-input service-context-two" />
-    <rect x="300" y="10" width="120" height="36" rx="7" fill="url(#service-outreach-node-desktop)" className="service-node service-context-input service-context-three" />
-    <text x="80" y="33" textAnchor="middle" className="service-svg-copy">Your Profile</text>
-    <text x="220" y="27" textAnchor="middle" className="service-svg-copy">
-      <tspan x="220">Target</tspan><tspan x="220" dy="13">Opportunities</tspan>
-    </text>
-    <text x="360" y="27" textAnchor="middle" className="service-svg-copy">
-      <tspan x="360">Professional</tspan><tspan x="360" dy="13">Contacts</tspan>
-    </text>
-    <path d="M80 46v13c0 5 7 7 13 7M220 46v20M360 46v13c0 5-7 7-13 7" className="service-connection" />
-    <path d="M80 46v13c0 5 7 7 13 7M220 46v20M360 46v13c0 5-7 7-13 7" className="service-signal service-signal-outreach" />
-    <rect x="25" y="66" width="390" height="104" rx="11" fill="url(#service-outreach-node-desktop)" className="service-node service-message-panel" />
-    <text x="220" y="113" textAnchor="middle" className="service-svg-stage service-strategy-title">
-      <tspan x="220">PERSONALISED</tspan>
-      <tspan x="220" dy="23">COMMUNICATION STRATEGY</tspan>
-    </text>
-    <text x="220" y="190" textAnchor="middle" className="service-svg-support">Purposeful · Personalised · Professional</text>
-  </svg>
-);
-
-const OutreachMobileIllustration: React.FC = () => (
-  <svg className="service-illustration service-illustration-mobile" viewBox="0 0 320 210" role="img" aria-label="Your profile, target opportunities and professional contacts connect to a personalised communication strategy. Purposeful, personalised and professional.">
-    <defs>
-      <linearGradient id="service-outreach-node-mobile" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
-      </linearGradient>
-    </defs>
-    <rect x="8" y="8" width="94" height="38" rx="6" fill="url(#service-outreach-node-mobile)" className="service-node service-context-input service-context-one" />
-    <rect x="113" y="8" width="94" height="38" rx="6" fill="url(#service-outreach-node-mobile)" className="service-node service-context-input service-context-two" />
-    <rect x="218" y="8" width="94" height="38" rx="6" fill="url(#service-outreach-node-mobile)" className="service-node service-context-input service-context-three" />
-    <text x="55" y="32" textAnchor="middle" className="service-svg-copy service-svg-input-label" style={{ fontSize: 12.5 }}>Your Profile</text>
-    <text x="160" y="23" textAnchor="middle" className="service-svg-copy service-svg-input-label" style={{ fontSize: 12.5 }}>
-      <tspan x="160">Target</tspan><tspan x="160" dy="13">Opportunities</tspan>
-    </text>
-    <text x="265" y="23" textAnchor="middle" className="service-svg-copy service-svg-input-label" style={{ fontSize: 12.5 }}>
-      <tspan x="265">Professional</tspan><tspan x="265" dy="13">Contacts</tspan>
-    </text>
-    <path d="M55 46v9c0 4 6 6 12 6M160 46v15M265 46v9c0 4-6 6-12 6" className="service-connection" />
-    <path d="M55 46v9c0 4 6 6 12 6M160 46v15M265 46v9c0 4-6 6-12 6" className="service-signal service-signal-outreach" />
-    <rect x="8" y="61" width="304" height="118" rx="9" fill="url(#service-outreach-node-mobile)" className="service-node service-message-panel" />
-    <text x="160" y="115" textAnchor="middle" className="service-svg-stage service-strategy-title">
-      <tspan x="160">PERSONALISED</tspan>
-      <tspan x="160" dy="23">COMMUNICATION STRATEGY</tspan>
-    </text>
-    <text x="160" y="201" textAnchor="middle" className="service-svg-support">Purposeful · Personalised · Professional</text>
-  </svg>
-);
-
-const OutreachIllustration: React.FC = () => (
-  <>
-    <OutreachDesktopIllustration />
-    <OutreachMobileIllustration />
-  </>
-);
-
-const CoordinationIllustration: React.FC<{ mobile?: boolean }> = ({ mobile = false }) => {
-  const width = mobile ? 320 : 440;
-  const center = width / 2;
-  const sideWidth = mobile ? 102 : 132;
-  const left = 5;
-  const right = width - sideWidth - 5;
-  const radius = mobile ? 39 : 48;
-  const gradientId = `service-coordination-node-${mobile ? 'mobile' : 'desktop'}`;
-  const nodes = [
-    { x: left, y: 12, lines: ['Career', 'Preparation'], phase: 'one' },
-    { x: right, y: 12, lines: ['Application', 'Support'], phase: 'two' },
-    { x: left, y: 115, lines: ['Interview', 'Preparation'], phase: 'three' },
-    { x: right, y: 115, lines: ['Progress &', 'Feedback'], phase: 'four' },
-  ];
-  const paths = `M${left + sideWidth} 35L${center} 86M${right} 35L${center} 86M${left + sideWidth} 138L${center} 86M${right} 138L${center} 86`;
-  return (
-    <svg className={`service-illustration service-illustration-${mobile ? 'mobile' : 'desktop'}`} viewBox={`0 0 ${width} 180`} role="img" aria-label="Aagoi coordinates career preparation, application support, interview preparation, and progress and feedback.">
-      <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#294C62" /><stop offset=".5" stopColor="#18384D" /><stop offset="1" stopColor="#112C40" />
-        </linearGradient>
-      </defs>
-      <path d={paths} className="service-connection" />
-      <path d={paths} className="service-signal service-signal-ecosystem" />
-      {nodes.map(({ x, y, lines, phase }) => (
-        <g className={`service-ecosystem-node service-ecosystem-node-${phase}`} key={phase}>
-          <rect x={x} y={y} width={sideWidth} height="46" rx="8" fill={`url(#${gradientId})`} className="service-node" />
-          <text x={x + sideWidth / 2} y={y + 18} textAnchor="middle" className="service-svg-ecosystem-label">{lines[0]}</text>
-          <text x={x + sideWidth / 2} y={y + 34} textAnchor="middle" className="service-svg-ecosystem-label">{lines[1]}</text>
+      {kind === 'opportunity' && (
+        <g>
+          <circle cx="160" cy="63" r="25" fill="none" stroke="#638FA5" opacity=".55" />
+          <path d="M160 9V117M106 63H214" fill="none" stroke="#638FA5" opacity=".32" />
+          <path d="M160 63L197.5 25.5A53 53 0 0 1 213 63Z" fill="#3DCCC7" opacity=".17" />
+          <circle cx="197.5" cy="25.5" r="4.5" fill="#82E6DF" />
+          <circle cx="126" cy="88" r="3" fill="#60AADE" opacity=".7" />
+          <circle cx="185" cy="99" r="3" fill="#60AADE" opacity=".7" />
+          <circle cx="160" cy="63" r="17" fill="url(#service-value-surface-opportunity)" stroke="#3DCCC7" strokeWidth="1.5" />
+          <circle cx="158" cy="61" r="6" fill="none" stroke="#82E6DF" strokeWidth="2" />
+          <path d="M162.5 65.5L168 71" stroke="#82E6DF" strokeWidth="2.2" strokeLinecap="round" />
         </g>
-      ))}
-      <circle cx={center} cy="86" r={radius} fill={`url(#${gradientId})`} className="service-node service-career-hub" />
-      <text x={center} y="83" textAnchor="middle" className="service-svg-hub-brand">Aagoi</text>
-      <text x={center} y="98" textAnchor="middle" className="service-svg-hub-copy" style={{ fontSize: mobile ? 8 : 9, letterSpacing: 0 }}>COORDINATION</text>
+      )}
+      {kind === 'discovery' && (
+        <g>
+          {[[106, 63], [133, 16], [187, 16], [214, 63], [187, 110], [133, 110]].map(([x, y]) => (
+            <g key={`${x}-${y}`}>
+              <path d={`M160 63L${x} ${y}`} fill="none" stroke="#638FA5" strokeWidth="1.4" />
+              <circle cx={x} cy={y} r="8" fill="url(#service-value-surface-discovery)" stroke="#60AADE" />
+              <circle cx={x} cy={y} r="2.8" fill="#3DCCC7" />
+            </g>
+          ))}
+          <circle cx="160" cy="63" r="25" fill="url(#service-value-surface-discovery)" stroke="#3DCCC7" strokeWidth="1.5" />
+          <circle cx="160" cy="54" r="7.5" fill="none" stroke="#82E6DF" strokeWidth="2" />
+          <path d="M145 79Q145 65 160 65Q175 65 175 79" fill="none" stroke="#82E6DF" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      )}
+      {kind === 'outreach' && (
+        <g>
+          <path d="M152 55Q152 45 163 45H209Q220 45 220 55V81Q220 92 209 92H197V104L183 92H163Q152 92 152 81Z" fill="url(#service-value-surface-outreach)" stroke="#638FA5" strokeWidth="1.5" />
+          <path d="M100 35Q100 24 112 24H166Q178 24 178 35V67Q178 78 166 78H132L118 92V78H112Q100 78 100 67Z" fill="url(#service-value-surface-outreach)" stroke="#3DCCC7" strokeWidth="1.5" />
+          {[120, 139, 158].map((x) => <circle key={x} cx={x} cy="51" r="3.8" fill="#82E6DF" />)}
+          <path d="M185 69H205M185 78H198" fill="none" stroke="#60AADE" strokeWidth="2" strokeLinecap="round" opacity=".65" />
+        </g>
+      )}
+      {kind === 'coordination' && (
+        <g>
+          <path d="M35 88C80 88 83 33 125 56S194 88 225 36S270 28 285 28" fill="none" stroke="#638FA5" strokeWidth="2" strokeLinecap="round" />
+          <path d="M35 88C80 88 83 33 125 56S194 88 225 36S270 28 285 28" fill="none" stroke="#3DCCC7" strokeWidth="1.7" strokeDasharray="4 6" strokeLinecap="round" />
+          {[[35, 88], [125, 56], [225, 36], [285, 28]].map(([x, y]) => (
+            <g key={`${x}-${y}`}>
+              <circle cx={x} cy={y} r="7" fill="#17394B" stroke="#60AADE" />
+              <circle cx={x} cy={y} r="2.8" fill="#3DCCC7" />
+            </g>
+          ))}
+          <circle cx="160" cy="63" r="26" fill="url(#service-value-surface-coordination)" stroke="#3DCCC7" strokeWidth="1.5" />
+          <path d="M160 46L175 52V64Q175 75 160 84Q145 75 145 64V52Z" fill="none" stroke="#82E6DF" strokeWidth="1.7" />
+          <path d="M152 64l6 6 11-13" fill="none" stroke="#82E6DF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
     </svg>
-  );
-};
-
-const ServiceIllustration: React.FC<{ kind: ServiceKind }> = ({ kind }) => {
-  if (kind === 'opportunity') return <OpportunityIllustration />;
-  if (kind === 'discovery') return <DiscoveryIllustration />;
-  if (kind === 'outreach') return <OutreachIllustration />;
-  return (
-    <>
-      <CoordinationIllustration />
-      <CoordinationIllustration mobile />
-    </>
-  );
-};
+    <span className="service-value-label">{illustrationLabels[kind]}</span>
+  </>
+);
 
 const services: Service[] = [
   {
@@ -293,10 +123,10 @@ const services: Service[] = [
   },
   {
     num: '04',
-    title: 'Comprehensive Career Search Support',
+    title: 'Ongoing Career Support',
     description:
-      'We coordinate your career search through personalised preparation, application guidance, progress tracking and ongoing professional support.',
-    note: 'Connected support. Structured progress.',
+      'We provide ongoing guidance throughout your career search, supporting you with resume preparation, application management, interview preparation and other essential aspects of your career journey.',
+    note: 'Clear guidance. Consistent support.',
     kind: 'coordination',
     Icon: Workflow,
   },
@@ -317,7 +147,7 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
         <h3 className="service-title">{service.title}</h3>
         <p className="service-description">{service.description}</p>
       </div>
-      <div className={`service-art service-art-${service.kind}`}>
+      <div className={`service-art service-value-art service-art-${service.kind}`}>
         <ServiceIllustration kind={service.kind} />
       </div>
       <div className="service-footer">
