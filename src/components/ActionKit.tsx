@@ -5,23 +5,23 @@ const deliverables = [
   {
     icon: FileSearch,
     title: 'Halal Screening Research',
-    description: 'Company and role research, findings, potential concerns and questions to clarify.',
+    description: 'Company and role findings, concerns and clarifications.',
     status: 'Planned early-access workflow',
   },
   {
     icon: FileText,
     title: 'Tailored ATS-Friendly Resume',
-    description: 'A resume prepared around the requirements of your client-approved vacancy.',
+    description: 'Tailored to your approved vacancy.',
   },
   {
     icon: UsersRound,
     title: 'Target Contact List',
-    description: 'Relevant hiring professionals and potential referral connections.',
+    description: 'Relevant hiring and referral contacts.',
   },
   {
     icon: MessagesSquare,
-    title: 'Customised Outreach Templates',
-    description: 'Prepared introductions, recruiter outreach, referral requests and follow-ups.',
+    title: 'Personalised Communication Support',
+    description: 'Customised message preparation and guidance.',
   },
 ];
 
@@ -31,7 +31,7 @@ export const ActionKit: React.FC = () => (
       <span className="action-kit-eyebrow">Prepared for your next opportunity</span>
       <h3 id="action-kit-title">The Aagoi Action Kit</h3>
       <p>
-        More than just a job link — relevant research and personalised preparation brought together for your next opportunity.
+        Practical materials for your next opportunity.
       </p>
       <strong>Prepared by Aagoi. Your career decisions remain yours.</strong>
     </div>

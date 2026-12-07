@@ -1825,3 +1825,13 @@ main :where(a, button):focus-visible {
 #difference .difference-copy { justify-items: center; text-align: center; }
 #difference .difference-copy > p { text-align: center; }
 .purpose-introduction { text-align: left; }
+
+/* Compact unprotected sections only; leave Hero, Purpose, Challenge and Process untouched. */
+#approach .service-art-coordination { height:12.5rem; }
+@media (max-width:899px) {
+  #approach .service-art-coordination { height:10.625rem; }
+}
+@media (min-width:640px) {
+  #approach, #difference, #audience, #early-access, #contact, #ethics { padding-block:clamp(3.75rem,6vw,5rem); }
+  #approach > div > div:first-child, #audience > div > div:first-child, #early-access > div > div:first-child { margin-bottom:clamp(2rem,3.5vw,3rem); }
+}

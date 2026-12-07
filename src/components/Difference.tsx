@@ -38,7 +38,7 @@ export const Difference: React.FC = () => {
               More Than a Conventional Job Search.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-xl">
-              We bring together halal-focused research, strategic career guidance and personalised human support to help professionals pursue opportunities that align with their experience, ambitions and values.
+              We combine halal-focused research, strategic guidance and personalised human support to align your career search with your experience, ambitions and values.
             </p>
           </div>
 

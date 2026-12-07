@@ -23,12 +23,12 @@ export const EthicalFoundation: React.FC = () => {
 
           {/* Paragraph 1 */}
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            Aagoi is built on principles of honesty, integrity, fairness and accountability, inspired by Islamic values.
+            Our Islamic values guide how we work and build trust.
           </p>
 
           {/* Paragraph 2 */}
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            These principles guide our business decisions, operations, partnerships and the support we provide.
+            They shape our decisions, partnerships and client support.
           </p>
 
           <ul className="ethics-principles" aria-label="Aagoi's guiding principles">
@@ -46,7 +46,7 @@ export const EthicalFoundation: React.FC = () => {
           {/* Closing Statement */}
           <div className="pt-4">
             <p className="text-lg sm:text-xl font-bold text-[#152D46] leading-snug">
-              Our values are rooted in Islamic principles, while our services and vision are open to everyone, regardless of background or belief.
+              Open to everyone, regardless of background or belief.
             </p>
           </div>
         </div>

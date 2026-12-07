@@ -6,7 +6,7 @@ const categories = [
     icon: Code2,
     title: 'Software & Engineering Professionals',
     subtitle: 'Technical Expertise',
-    description: 'Experienced engineers seeking relevant opportunities and considered career growth.',
+    description: 'Engineering and software development roles.',
     points: [
       'Software Engineers & Developers.',
       'Frontend, Backend & Full Stack Engineers.',
@@ -18,7 +18,7 @@ const categories = [
     icon: Database,
     title: 'Data, Cloud & IT Specialists',
     subtitle: 'Specialised Technology Roles',
-    description: 'Technology specialists exploring roles across a range of industries.',
+    description: 'Specialist roles across technology disciplines.',
     points: [
       'Data, Analytics & AI Professionals.',
       'Cloud & DevOps Engineers.',
@@ -30,7 +30,7 @@ const categories = [
     icon: UsersRound,
     title: 'Technology Managers & Leaders',
     subtitle: 'Strategic Career Moves',
-    description: 'Experienced leaders considering their next technology career move.',
+    description: 'Technical leadership and management roles.',
     points: [
       'Engineering Managers.',
       'Technical Product Managers.',
@@ -105,7 +105,7 @@ export const Audience: React.FC = () => {
               Who Is Eligible?
             </h4>
             <p className="text-sm text-[#526477] leading-relaxed">
-              5+ years of total professional work experience. Welcoming experienced technology specialists, managers and senior leaders, including professionals with 15+ years of experience.
+              5+ years of total professional work experience, including specialists, managers and senior leaders.
             </p>
           </div>
         </div>
