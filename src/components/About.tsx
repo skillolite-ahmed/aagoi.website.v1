@@ -60,7 +60,7 @@ const digitCycles = Array.from({ length: 11 }, (_, cycle) =>
 
 const RollingDigits: React.FC<{ volume: boolean }> = ({ volume }) => {
   const places = volume ? [100, 10, 1] : [10, 1];
-  const finalValue = volume ? 100 : 10;
+  const finalValue = volume ? 100 : 20;
 
   return (
     <span className="challenge-counter" data-value={finalValue} aria-hidden="true">
@@ -86,7 +86,7 @@ const ChallengeIllustration: React.FC<{ structured: boolean }> = ({ structured }
   const label = volume ? 'Applications' : 'Relevant Opportunities';
   const description = volume
     ? 'Illustrative comparison: a conceptual volume-driven search with 100 or more applications.'
-    : 'Illustrative comparison: a conceptual, considered search with 10 relevant opportunities.';
+    : 'Illustrative comparison: a conceptual, considered search with 20 relevant opportunities.';
 
   return (
     <div
@@ -162,7 +162,7 @@ const useChallengeIllustrations = () => {
       const panel = panels[index];
       if (!panel) return;
       const volume = index === 0;
-      const max = volume ? 100 : 10;
+      const max = volume ? 100 : 20;
       const progress = clamp((elapsed - 400) / (volume ? 2100 : 2900));
       setDigits(panel, 1 + (max - 1) * easeOut(progress), volume);
       const documents = panel.querySelectorAll<HTMLElement>('.challenge-document');
