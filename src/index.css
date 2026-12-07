@@ -1861,3 +1861,83 @@ main :where(a, button):focus-visible {
   0%, 100% { opacity: .65; }
   50% { opacity: 1; }
 }
+
+/* Our Principles: mobile layout improvement */
+@media (max-width: 639px) {
+  #ethics {
+    padding-block: 3rem;
+  }
+
+  #ethics .ethics-panel {
+    padding: 1.125rem;
+    border-radius: 22px;
+  }
+
+  #ethics .ethics-panel > h2 {
+    font-size: clamp(1.375rem, 5.5vw, 1.625rem);
+    line-height: 1.25;
+  }
+
+  #ethics .ethics-panel > p {
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  #ethics .ethics-panel > div:first-child {
+    margin-bottom: .875rem;
+  }
+
+  #ethics .ethics-principles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .625rem;
+    margin-top: 1.25rem;
+  }
+
+  #ethics .ethics-principles li {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .75rem;
+    padding: .75rem;
+    min-height: 0;
+    text-align: left;
+    border-radius: 12px;
+  }
+
+  #ethics .ethics-principles li > svg {
+    flex: 0 0 2.125rem;
+    width: 2.125rem;
+    height: 2.125rem;
+    padding: .45rem;
+    border-radius: 8px;
+    background: rgb(23 166 160 / 10%);
+    box-sizing: border-box;
+  }
+
+  #ethics .ethics-principles li > span {
+    flex: 1;
+    min-width: 0;
+    gap: .2rem;
+  }
+
+  #ethics .ethics-principles strong {
+    font-size: .95rem;
+    line-height: 1.4;
+  }
+
+  #ethics .ethics-principles small {
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #ethics .ethics-principles + div {
+    margin-top: 1.125rem;
+    padding-top: 1.125rem;
+  }
+
+  #ethics .ethics-panel > div:last-child p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
