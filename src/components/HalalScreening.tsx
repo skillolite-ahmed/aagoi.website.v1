@@ -60,24 +60,7 @@ export const HalalScreening: React.FC = () => (
         </div>
         <p>Findings <span>·</span> Concerns <span>·</span> Clarifications</p>
       </div>
-
-      <div className="screening-tracks">
-        <article className="screening-track-card">
-          <span className="screening-track-label">Track A</span>
-          <h3>Halal-Core Companies</h3>
-          <p>
-            For professionals seeking stricter halal criteria across company operations and individual job responsibilities. Research considers whether the employer&apos;s primary activities and relevant operations meet the selected criteria.
-          </p>
-        </article>
-        <article className="screening-track-card">
-          <span className="screening-track-label">Track B</span>
-          <h3>Role-Based Screening</h3>
-          <p>
-            For professionals considering specific roles within mainstream companies, with company activities and job responsibilities considered together in light of the preferences selected and applicable scholarly guidance.
-          </p>
-        </article>
-      </div>
-
+        
       <aside className="screening-transparency">
         <CircleHelp size={20} aria-hidden="true" />
         <p>
