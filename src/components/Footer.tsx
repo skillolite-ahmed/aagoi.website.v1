@@ -148,7 +148,7 @@ export const Footer: React.FC = () => {
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </div>
           <div className="text-center sm:text-right text-slate-400">
-            Our values are rooted in Islamic principles, while our services and vision are open to everyone, regardless of background or belief.
+            Rooted in Islamic principles. Open to everyone.
           </div>
         </div>
       </div>
