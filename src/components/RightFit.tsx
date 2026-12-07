@@ -13,6 +13,7 @@ const fitCards = [
       'You value halal or ethically aligned employment.',
       'You prefer structured, personalised career support.',
       'You can spare a few minutes each working day to review opportunities and act when needed.',
+      'You understand that your active involvement is an important part of your own career success.',
     ],
   },
   {
