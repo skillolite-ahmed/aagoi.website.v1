@@ -22,8 +22,8 @@ const references = [
   {
     type: 'Hadith · The source of our earnings',
     arabic: null,
-    translation: '“A time will come when one will not care how one gains one’s money, legally or illegally.”',
     reference: 'The Prophet Muhammad ﷺ said · Narrated by Abu Huraira · Sahih al-Bukhari 2059',
+    translation: '“A time will come when one will not care how one gains one’s money, legally or illegally.”',
     translationBy: 'English translation: Dr. M. Muhsin Khan',
     source: 'https://sunnah.com/bukhari:2059',
   },
