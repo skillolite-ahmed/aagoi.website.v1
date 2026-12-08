@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BookOpen, Quote } from 'lucide-react';
 
@@ -32,14 +33,19 @@ export const Purpose: React.FC = () => (
       <header className="purpose-header">
         <span className="purpose-eyebrow">Why We Built Aagoi</span>
         <h2>Your Career. Your Livelihood. Your Values.</h2>
+
         <div className="purpose-introduction">
           <p>
             For many Muslim professionals, a career is not only about salary, designation or professional growth. It is also about earning a halal livelihood.
           </p>
+
           <p>
             Understanding a company&apos;s activities, evaluating job responsibilities and finding suitable opportunities can be challenging, particularly while managing an existing career.
           </p>
-          <p>We built Aagoi to make this journey more informed, structured and manageable.</p>
+
+          <p>
+            We built Aagoi to make this journey more informed, structured and manageable.
+          </p>
         </div>
       </header>
 
@@ -73,11 +79,6 @@ export const Purpose: React.FC = () => (
               )}
               <span>{reference.translationBy}</span>
             </div>
-
-            <a href={reference.source} target="_blank" rel="noopener noreferrer">
-              Read the source
-              <span className="sr-only"> for {reference.reference}</span>
-            </a>
           </article>
         ))}
       </div>
