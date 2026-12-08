@@ -38,7 +38,7 @@ export const HalalScreening: React.FC = () => (
         <span className="halal-screening-eyebrow">Our Halal Screening Approach</span>
         <h2>Beyond the Job Description.</h2>
         <p>
-          Understanding whether an opportunity aligns with your halal employment preferences means considering both the company&apos;s business and the responsibilities of your specific role.
+         At Aagoi, every opportunity is screened by examining both the company's business activities and the responsibilities of the specific role to assess its alignment with halal employment principles.
         </p>
       </header>
 
