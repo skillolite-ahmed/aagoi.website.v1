@@ -3,29 +3,26 @@ import { BookOpen, Quote } from 'lucide-react';
 
 const references = [
   {
-    type: 'Quran excerpt · Halal consumption',
+    reference: 'The Quran, Surah Al-Baqarah — 2:168',
+    type: 'Halal consumption',
     arabic: 'يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا',
     translation: '“Eat from what is lawful and good on the earth”',
-    reference: 'Surah Al-Baqarah — 2:168',
-    translationBy: 'Translation: Dr. Mustafa Khattab, The Clear Quran',
-    source: 'https://quran.com/2/168',
+    translationBy: 'Translation: Dr. Mustafa Khattab',
   },
   {
-    type: 'Quran excerpt · Lawful wealth',
+    reference: 'The Quran, Surah An-Nisa — 4:29',
+    type: 'Lawful wealth',
     arabic:
       'يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَأْكُلُوا أَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ إِلَّا أَنْ تَكُونَ تِجَارَةً عَنْ تَرَاضٍ مِنْكُمْ',
     translation: '“Do not devour one another’s wealth illegally, but rather trade by mutual consent.”',
-    reference: 'Surah An-Nisa — 4:29',
-    translationBy: 'Translation: Dr. Mustafa Khattab, The Clear Quran',
-    source: 'https://quran.com/4/29',
+    translationBy: 'Translation: Dr. Mustafa Khattab',
   },
   {
+    reference: 'The Prophet Muhammad ﷺ said · Narrated by Abu Huraira · Sahih al-Bukhari 2059',
     type: 'Hadith · The source of our earnings',
     arabic: null,
-    reference: 'The Prophet Muhammad ﷺ said · Narrated by Abu Huraira · Sahih al-Bukhari 2059',
     translation: '“A time will come when one will not care how one gains one’s money, legally or illegally.”',
     translationBy: 'English translation: Dr. M. Muhsin Khan',
-    source: 'https://sunnah.com/bukhari:2059',
   },
 ];
 
