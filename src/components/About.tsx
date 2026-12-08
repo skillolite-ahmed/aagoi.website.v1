@@ -318,7 +318,7 @@ export const About: React.FC = () => {
             Finding a Job Is One Thing. Finding the Right One Is Another.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            For professionals seeking halal employment, a career decision involves more than skills, salary and designation. It also involves understanding where you work and what your work contributes to.
+           For professionals seeking halal employment, understanding whether a company's business activities and a specific role's responsibilities align with halal principles can be challenging. At the same time, finding opportunities that match their skills, experience and career aspirations adds another challenge.
           </p>
         </div>
 
