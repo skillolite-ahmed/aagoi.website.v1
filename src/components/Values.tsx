@@ -7,7 +7,7 @@ const steps = [
     icon: Compass,
     title: 'Understand Your Career & Values',
     description:
-      'We understand your technical experience, career aspirations, preferred roles, employment requirements and halal-screening preferences.',
+      'We understand your technical experience, career aspirations, preferred roles and employment requirements to identify relevant opportunities, while applying Aagoi's halal-screening standards to every vacancy.',
     detail: 'Your goals and values shape the search.',
   },
   {
