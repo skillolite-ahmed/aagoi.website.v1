@@ -98,8 +98,8 @@ const services: Service[] = [
     num: '01',
     title: 'Halal-Focused Opportunity Research',
     description:
-      'We research relevant IT opportunities based on your experience, career goals and halal employment preferences, considering both company activities and role responsibilities.',
-    note: 'Relevant opportunities. Informed decisions.',
+      'We research relevant IT opportunities based on your experience, skills and career goals. Every vacancy we identify undergoes screening of the companys business activities and the specific roles responsibilities to assess its alignment with halal employment principles.',
+    note: 'Relevant opportunities. Thoughtfully screened.',
     kind: 'opportunity',
     Icon: Search,
   },
