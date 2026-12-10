@@ -27,7 +27,7 @@ export const Difference: React.FC = () => {
               The Difference
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight">
-              What Makes Aagoi Different?
+              What Makes Amanah Careers Different?
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-xl">
               We go beyond conventional job-search approaches by connecting intelligent technology, strategic guidance and human understanding. Our focus is on relevance over volume, meaningful progress over random applications and long-term professional growth.

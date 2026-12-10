@@ -50,7 +50,7 @@ export const Audience: React.FC = () => {
             Career Support for Experienced Professionals.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            Aagoi&apos;s personalised career support is designed for professionals with 5+ years of total professional work experience who are ready to take a more considered approach to their next career move.
+            Amanah Careers&apos;s personalised career support is designed for professionals with 5+ years of total professional work experience who are ready to take a more considered approach to their next career move.
           </p>
         </div>
 
@@ -95,7 +95,7 @@ export const Audience: React.FC = () => {
               Who Is Eligible?
             </h4>
             <p className="text-sm text-[#526477] leading-relaxed">
-              Aagoi&apos;s current personalised career-support service is for professionals with 5+ years of total professional work experience. This includes experienced specialists, managers and senior leaders, including those with 15+ years of experience.
+              Amanah Careers&apos;s current personalised career-support service is for professionals with 5+ years of total professional work experience. This includes experienced specialists, managers and senior leaders, including those with 15+ years of experience.
             </p>
           </div>
         </div>

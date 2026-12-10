@@ -56,11 +56,11 @@ export const Navbar: React.FC = () => {
           <a
             href="#home"
             className="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-[#1269A8] rounded-md px-1 py-1"
-            aria-label="Aagoi - Return to top"
+            aria-label="Amanah Careers - Return to top"
           >
             <img
-              src="/aagoi-logo-transparent.png"
-              alt="Aagoi"
+              src="/amanah-careers-logo-transparent.png"
+              alt="Amanah Careers"
               className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:opacity-95"
             />
           </a>

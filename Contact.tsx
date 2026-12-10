@@ -15,7 +15,7 @@ export const Contact: React.FC = () => {
             Let&apos;s Connect.
           </h2>
           <p className="text-lg text-[#526477] leading-relaxed">
-            For general enquiries, questions or communication regarding Aagoi, please get in touch.
+            For general enquiries, questions or communication regarding Amanah Careers, please get in touch.
           </p>
         </div>
 

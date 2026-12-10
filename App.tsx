@@ -42,7 +42,7 @@ export const App: React.FC = () => {
         {/* 5. The Process (Navy) */}
         <Values />
 
-        {/* 6. What Makes Aagoi Different? (White) */}
+        {/* 6. What Makes Amanah Careers Different? (White) */}
         <Difference />
 
         {/* 7. Who We Help (Off-white) */}

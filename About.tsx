@@ -26,7 +26,7 @@ export const About: React.FC = () => {
             More Applications Do Not Always Mean Better Opportunities.
           </h2>
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            A job search can become a cycle of activity without clear direction. Aagoi helps bring greater relevance, structure and personal support to your next career move.
+            A job search can become a cycle of activity without clear direction. Amanah Careers helps bring greater relevance, structure and personal support to your next career move.
           </p>
         </div>
 
@@ -60,15 +60,15 @@ export const About: React.FC = () => {
             </div>
           </div>
 
-          {/* Column B: With Aagoi */}
+          {/* Column B: With Amanah Careers */}
           <div className="comparison-card comparison-positive bg-gradient-to-br from-white via-white to-[#F0F6FB] border-2 border-[#1269A8] rounded-2xl p-5 sm:p-9 flex flex-col justify-between relative shadow-sm">
             <div className="absolute -top-3 right-8 bg-[#1269A8] text-white text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-xs">
-              WITH AAGOI
+              WITH AMANAH CAREERS
             </div>
             <div>
               <div className="comparison-labels flex flex-wrap items-center gap-2 justify-between mb-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1269A8]">
-                  WITH AAGOI
+                  WITH AMANAH CAREERS
                 </span>
                 <span className="text-xs font-semibold text-[#087871] bg-[#17A6A0]/10 px-2.5 py-1 rounded-md">
                   A MORE FOCUSED APPROACH

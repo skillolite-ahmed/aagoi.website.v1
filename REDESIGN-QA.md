@@ -1,4 +1,6 @@
-# Aagoi — Premium Hybrid redesign: handoff and verification
+# Amanah Careers — Premium Hybrid redesign: handoff and verification
+
+> Historical redesign QA, before the brand migration. Logo, contact and metadata assertions below refer to that earlier revision, not this rebrand.
 
 ## Implemented
 - Responsive navy hero with custom career-support ecosystem and existing service labels; illustration stays visible on mobile, tablet and desktop.
