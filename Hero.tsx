@@ -104,7 +104,7 @@ export const Hero: React.FC = () => {
 
             {/* Supporting note at bottom of hero */}
             <p className="mt-6 text-xs sm:text-sm text-slate-300">
-              Aagoi is opening applications for its personalised career-support service while continuing to develop its broader career-technology ecosystem.
+              Amanah Careers is opening applications for its personalised career-support service while continuing to develop its broader career-technology ecosystem.
             </p>
           </div>
 
@@ -123,7 +123,7 @@ export const Hero: React.FC = () => {
                   <g key={d}><path d={d} stroke="#365b78" strokeWidth="1.5"/><path d={d} className="eco-flow" stroke="url(#eco-line)" strokeWidth="2" strokeDasharray="7 17"/></g>
                 ))}
               </svg>
-              <div className="eco-core"><img src="/aagoi-logo-white.png" alt=""/><span>CAREER SUPPORT</span></div>
+              <div className="eco-core"><img src="/amanah-careers-monogram-white.svg" alt=""/><span>CAREER SUPPORT</span></div>
               {[
                 { icon: Search, title: 'Opportunity Research' },
                 { icon: Network, title: 'Company & Contact Discovery' },

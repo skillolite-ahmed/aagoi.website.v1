@@ -4,13 +4,13 @@ export interface NavItem {
 }
 
 export const siteConfig = {
-  name: 'Aagoi',
+  name: 'Amanah Careers',
   tagline: 'Moving Your Career Forward.',
-  website: 'https://aagoi.in',
+  website: 'https://www.amanahcareers.com',
   status: 'EARLY ACCESS',
   introLabel: 'PERSONALISED CAREER SUPPORT',
   description:
-    'Discover Aagoi, an early-stage career-technology initiative offering personalised career support for professionals with 5+ years of total professional work experience, including managers, senior specialists and business leaders, while developing a broader connected career ecosystem.',
+    'Discover Amanah Careers, an early-stage career-technology initiative offering personalised career support for professionals with 5+ years of total professional work experience, including managers, senior specialists and business leaders, while developing a broader connected career ecosystem.',
   
   // Official Two Distinct Form Destinations
   forms: {
@@ -20,10 +20,10 @@ export const siteConfig = {
 
   // Official Verified Contact Channels
   contact: {
-    email: 'founder@aagoi.in',
+    email: 'founder@amanahcareers.com',
     phone: '+91 9707146758',
     phoneDisplay: '+91 9707146758',
-    mailto: 'mailto:founder@aagoi.in',
+    mailto: 'mailto:founder@amanahcareers.com',
     tel: 'tel:+919707146758',
   },
 
