@@ -77,7 +77,7 @@ export const EarlyAccess: React.FC = () => {
               A partnership built around your goals.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-              Aagoi takes care of the research, preparation and coordination. Your involvement helps us keep the search aligned with your goals and move forward when relevant opportunities arise.
+              Amanah Careers takes care of the research, preparation and coordination. Your involvement helps us keep the search aligned with your goals and move forward when relevant opportunities arise.
             </p>
           </div>
 
@@ -180,7 +180,7 @@ export const EarlyAccess: React.FC = () => {
                 <strong className="text-[#152D46]">Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers, and applicable exceptions are explained and agreed upon before you decide to join.
               </p>
               <p className="italic text-[#526477]">
-                <strong className="text-[#152D46] not-italic">Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
+                <strong className="text-[#152D46] not-italic">Responsible Notice:</strong> Amanah Careers does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
               </p>
             </div>
           </div>
@@ -208,7 +208,7 @@ export const EarlyAccess: React.FC = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-2xl mx-auto mb-12 relative z-10">
-              Introduce yourself through Aagoi&apos;s career-support application. Our team reviews each application individually and connects personally via WhatsApp to understand your career goals, explain how our support works, and discuss expectations before you decide to proceed.
+              Introduce yourself through Amanah Careers&apos; career-support application. Our team reviews each application individually and connects personally via WhatsApp to understand your career goals, explain how our support works, and discuss expectations before you decide to proceed.
             </p>
 
             {/* Three-step application flow */}

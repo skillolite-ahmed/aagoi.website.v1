@@ -20,7 +20,7 @@ const steps = [
     title: 'Take the Next Step Together',
     description:
       'You review opportunities, send prepared messages through your own accounts, engage with contacts, share feedback and take part in agreed next steps. We continue coordinating and supporting your progress as your search evolves.',
-    detail: 'Aagoi handles the groundwork. You remain in control.',
+    detail: 'Amanah Careers handles the groundwork. You remain in control.',
   },
 ];
 
@@ -47,7 +47,7 @@ export const Values: React.FC = () => {
             Research. Preparation. Progress.
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            A structured career-support process where Aagoi handles the groundwork, you take the next step, and both sides work together towards your career goals.
+            A structured career-support process where Amanah Careers handles the groundwork, you take the next step, and both sides work together towards your career goals.
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export const Values: React.FC = () => {
         <div className="text-center">
           <div className="inline-block bg-white/[0.06] border border-white/15 rounded-2xl px-6 py-4 sm:px-8 sm:py-5 max-w-2xl backdrop-blur-xs">
             <p className="text-base sm:text-lg font-medium text-slate-200">
-              Your career decisions remain yours. Aagoi supports — it does not decide.
+              Your career decisions remain yours. Amanah Careers supports — it does not decide.
             </p>
           </div>
         </div>

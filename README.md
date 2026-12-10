@@ -1,15 +1,14 @@
-# Aagoi — Official Website (Early Access)
+# Amanah Careers — Official Website (Early Access)
 
 > **Official Tagline:** Moving Your Career Forward.  
-> **Brand Identity:** Aagoi provides personalised halal-focused career intelligence and job-search support for experienced IT and technology professionals. Our services welcome everyone, regardless of faith or background.
+> **Brand Identity:** Amanah Careers provides personalised halal-focused career intelligence and job-search support for experienced IT and technology professionals. Our services welcome everyone, regardless of faith or background.
 
 ---
 
 ## 1. Brand Guidelines & Critical Spelling
 
-- **Official Brand Name:** `Aagoi`
-- **Spelling Requirement:** Only the first letter **A** is uppercase. Every other letter must be lowercase (`a`, `g`, `o`, `i`).
-- **Never write:** `AaGoi`, `AAGoi`, `AAGOI`, or `AaGOI`.
+- **Official Brand Name:** `Amanah Careers`
+- **Spelling Requirement:** Use `Amanah Careers` (two words, both initial letters uppercase).
 - **Palette System:**
   - Deep Navy: `#152D46`
   - Primary Blue: `#1269A8`
@@ -35,11 +34,11 @@
 ## 3. Project Structure
 
 ```text
-aagoi-website/
+amanah-careers-website/
 ├── public/
-│   ├── aagoi-logo.png             # Original official logo asset (untouched source)
-│   ├── aagoi-logo-transparent.png # Clean anti-aliased transparent wordmark
-│   ├── aagoi-logo-white.png       # High-contrast white variant for dark navy surfaces
+│   ├── amanah-careers-logo.png             # Official brand logo
+│   ├── amanah-careers-logo-transparent.png # Clean anti-aliased transparent wordmark
+│   ├── amanah-careers-logo-white.png       # High-contrast white variant for dark navy surfaces
 │   ├── favicon.svg                # Scalable vector brand favicon
 │   └── favicon.png                # PNG favicon
 ├── src/
@@ -79,8 +78,8 @@ All enquiry pathways and contact points are managed centrally in `src/config/sit
 
 - **Client Early-Access Form:** `https://forms.gle/TwFJn46dcSRjpyXh9`
 - **Partnership / Collaboration Form:** `https://forms.gle/r735TNUF4Y8gwbf79`
-- **Official Website:** `https://aagoi.in`
-- **Official Contact Email:** `founder@aagoi.in`
+- **Official Website:** `https://www.amanahcareers.com`
+- **Official Contact Email:** `founder@amanahcareers.com`
 - **Official Telephone:** `+91 9707146758`
 
 ---
@@ -127,7 +126,7 @@ git init
 git add .
 
 # 3. Create initial commit
-git commit -m "Initial commit: Aagoi career-support website"
+git commit -m "Initial commit: Amanah Careers career-support website"
 
 # 4. Set default branch to main
 git branch -M main
@@ -152,4 +151,4 @@ git push -u origin main
    - **Output Directory:** `dist`
    - **Install Command:** `npm ci`
 5. Click **Deploy**.
-6. Under **Project Settings** → **Domains**, add `aagoi.in` or your designated custom domain and follow DNS CNAME/A record configuration.
+6. Under **Project Settings** → **Domains**, add `www.amanahcareers.com` or your designated custom domain and follow DNS CNAME/A record configuration.

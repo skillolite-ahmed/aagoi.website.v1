@@ -15,7 +15,7 @@ export const EthicalFoundation: React.FC = () => {
 
           {/* Paragraph 1 */}
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
-            Aagoi is built on principles of honesty, integrity, fairness and accountability, inspired by Islamic values.
+            Amanah Careers is built on principles of honesty, integrity, fairness and accountability, inspired by Islamic values.
           </p>
 
           {/* Paragraph 2 */}

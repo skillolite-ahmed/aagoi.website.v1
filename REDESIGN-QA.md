@@ -1,4 +1,4 @@
-# Aagoi — Premium Hybrid redesign: handoff and verification
+# Amanah Careers — Premium Hybrid redesign: handoff and verification
 
 ## Implemented
 - Responsive navy hero with custom career-support ecosystem and existing service labels; illustration stays visible on mobile, tablet and desktop.
