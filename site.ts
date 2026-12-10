@@ -4,13 +4,13 @@ export interface NavItem {
 }
 
 export const siteConfig = {
-  name: 'Aagoi',
+  name: 'Amanah Careers',
   tagline: 'Moving Your Career Forward.',
-  website: 'https://aagoi.in',
+  website: 'https://www.amanahcareers.com',
   status: 'EARLY ACCESS',
   introLabel: 'PERSONALISED CAREER SUPPORT',
   description:
-    'Discover Aagoi, an early-stage career-technology initiative offering personalised career support for professionals with 5+ years of total professional work experience, including managers, senior specialists and business leaders, while developing a broader connected career ecosystem.',
+    'Personalised halal-focused career support for IT professionals with 5+ years of experience. Relevant opportunity research, strategic networking and career-search preparation. Open to everyone.',
   
   // Official Two Distinct Form Destinations
   forms: {
@@ -20,18 +20,23 @@ export const siteConfig = {
 
   // Official Verified Contact Channels
   contact: {
-    email: 'founder@aagoi.in',
+    email: 'founder@amanahcareers.com',
     phone: '+91 9707146758',
     phoneDisplay: '+91 9707146758',
-    mailto: 'mailto:founder@aagoi.in',
+    mailto: 'mailto:founder@amanahcareers.com',
     tel: 'tel:+919707146758',
   },
 
   // Navigation Links
   navItems: [
+    { label: 'Our Purpose', href: '#purpose' },
     { label: 'Our Services', href: '#approach' },
+    { label: 'Halal Screening', href: '#halal-screening' },
     { label: 'Our Process', href: '#values' },
     { label: 'Who We Help', href: '#audience' },
+    { label: 'Right Fit', href: '#right-fit' },
+    { label: 'Payment Model', href: '#payment-model' },
+    { label: 'Our Principles', href: '#ethics' },
     { label: 'Contact', href: '#contact' },
   ] as NavItem[],
 

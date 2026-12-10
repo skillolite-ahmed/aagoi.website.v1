@@ -15,7 +15,7 @@ export const Contact: React.FC = () => {
             Let&apos;s Connect.
           </h2>
           <p className="text-lg text-[#526477] leading-relaxed">
-            For general enquiries, questions or communication regarding Aagoi, please get in touch.
+            Have questions about our halal-focused career support? Get in touch with us directly.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export const Contact: React.FC = () => {
                 {siteConfig.contact.email}
               </h3>
               <p className="text-sm text-[#526477] leading-relaxed">
-                Direct channel for general enquiries, advisory feedback, and strategic introductions.
+                For enquiries, feedback and professional introductions.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#E5EAF0] flex items-center justify-between text-xs font-semibold text-[#1269A8]">
@@ -62,7 +62,7 @@ export const Contact: React.FC = () => {
                 {siteConfig.contact.phoneDisplay}
               </h3>
               <p className="text-sm text-[#526477] leading-relaxed">
-                Direct telephone line for official corporate and foundational queries.
+                For direct telephone enquiries.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#E5EAF0] flex items-center justify-between text-sm font-semibold text-[#087871]">

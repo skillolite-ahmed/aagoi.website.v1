@@ -1,59 +1,90 @@
 import React from 'react';
-import { Cpu, Compass, HeartHandshake } from 'lucide-react';
+import { Compass, Search, HeartHandshake } from 'lucide-react';
 
 const pillars = [
   {
-    title: 'Intelligent Technology',
-    icon: Cpu,
+    title: 'Halal Career Research',
+    icon: Search,
+    className: 'pillar-node-tech',
   },
   {
     title: 'Strategic Guidance',
     icon: Compass,
+    className: 'pillar-node-guidance',
   },
   {
-    title: 'Human Understanding',
+    title: 'Personalised Human Support',
     icon: HeartHandshake,
+    className: 'pillar-node-human',
   },
+];
+
+const pillarConnections = [
+  { id: 'pillar-path-tech', d: 'M260 66v76', delay: '0s' },
+  { id: 'pillar-path-guidance', d: 'M217 238l-77 76', delay: '1.6s' },
+  { id: 'pillar-path-human', d: 'M303 238l77 76', delay: '3.2s' },
 ];
 
 export const Difference: React.FC = () => {
   return (
     <section id="difference" className="py-24 bg-white border-t border-[#E5EAF0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Heading and Paragraph (18px, comfortable line length) */}
-          <div className="lg:col-span-6 space-y-6 text-left">
+        <div className="difference-layout">
+          <div className="difference-copy">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1269A8]/10 text-[#1269A8]">
               The Difference
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#152D46] tracking-tight">
-              What Makes Aagoi Different?
+              More Than a Conventional Job Search.
             </h2>
             <p className="text-base sm:text-lg text-[#526477] leading-relaxed max-w-xl">
-              We go beyond conventional job-search approaches by connecting intelligent technology, strategic guidance and human understanding. Our focus is on relevance over volume, meaningful progress over random applications and long-term professional growth.
+              We combine halal-focused research, strategic guidance and personalised human support to align your career search with your experience, ambitions and values.
             </p>
           </div>
 
-          {/* Right Column: Three ideas as large typographic rows separated by hairlines */}
-          <div className="lg:col-span-6 border-t border-[#E5EAF0] lg:border-t-0">
-            <div className="divide-y divide-[#E5EAF0]">
-              {pillars.map((pillar, idx) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={idx}
-                    className="pillar-row py-6 sm:py-8 flex items-center justify-between gap-4 group"
-                  >
-                    <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#152D46] tracking-tight transition-colors group-hover:text-[#1269A8]">
-                      {pillar.title}
-                    </span>
-                    <div className="w-10 h-10 rounded-xl bg-[#F7F9FC] border border-[#E5EAF0] text-[#1269A8] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#1269A8]/10 group-hover:border-[#1269A8]/30">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                  </div>
-                );
-              })}
+          <div className="pillar-ecosystem" role="group" aria-label="Amanah Careers's three pillars">
+            <svg className="pillar-connections" viewBox="0 0 520 390" fill="none" preserveAspectRatio="none" aria-hidden="true" data-motion-svg>
+              <defs>
+                <linearGradient id="pillar-signal-gradient" x1="120" y1="70" x2="420" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#60AADE" />
+                  <stop offset="1" stopColor="#3DCCC7" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="260" cy="195" rx="178" ry="130" className="pillar-orbit motion-animation" />
+              <ellipse cx="260" cy="195" rx="147" ry="105" className="pillar-orbit-inner" />
+              {pillarConnections.map(({ id, d, delay }) => (
+                <g key={id}>
+                  <path id={id} d={d} className="pillar-link-base" />
+                  <path d={d} className="pillar-signal motion-animation" />
+                  <circle className="pillar-traveler" r="3.5">
+                    <animateMotion dur="4.8s" begin={delay} repeatCount="indefinite">
+                      <mpath href={`#${id}`} />
+                    </animateMotion>
+                    <animate
+                      attributeName="opacity"
+                      values="0;1;1;0;0"
+                      keyTimes="0;0.08;0.72;0.9;1"
+                      dur="4.8s"
+                      begin={delay}
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                </g>
+              ))}
+            </svg>
+
+            <div className="pillar-center">
+              <span>Amanah Careers</span>
+              <small>Career Support</small>
             </div>
+            {pillars.map(({ title, icon: Icon, className }) => (
+              <div key={title} className={`pillar-node ${className}`}>
+                <span className="pillar-node-icon" aria-hidden="true">
+                  <Icon size={19} strokeWidth={1.8} />
+                </span>
+                <span className="pillar-node-title">{title}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

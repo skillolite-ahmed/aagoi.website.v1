@@ -14,11 +14,11 @@ export const Footer: React.FC = () => {
             <a
               href="#home"
               className="inline-block focus:outline-none focus:ring-2 focus:ring-[#1686D9] rounded-md"
-              aria-label="Aagoi - Return to top"
+              aria-label="Amanah Careers - Return to top"
             >
               <img
-                src="/aagoi-logo-white.png"
-                alt="Aagoi"
+                src="/amanah-careers-logo-white.png"
+                alt="Amanah Careers"
                 className="h-10 w-auto object-contain"
               />
             </a>
@@ -98,7 +98,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between text-sm text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-3.5 py-2 rounded-lg border border-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#17A6A0]"
               >
-                <span>Partner with Aagoi</span>
+                <span>Partner with Amanah Careers</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#17A6A0]" />
               </a>
             </div>
